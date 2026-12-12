@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pages — Personal Web Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171715'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f5f0' font-family='Georgia,serif' font-size='18' font-weight='700'%3EN%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      const saved = localStorage.getItem('hub_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #efede6;
+      --surface-hover: #fbfaf7;
+      --border: #e5e2d9;
+      --border-strong: #cfc9bc;
+      --ink: #171715;
+      --ink-2: #52514c;
+      --ink-3: #87857d;
+      --accent: #245742;
+      --accent-soft: rgba(36, 87, 66, 0.09);
+      --accent-border: rgba(36, 87, 66, 0.28);
+      --shadow-sm: 0 1px 2px rgba(20, 20, 18, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 20, 18, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-serif: 'Iowan Old Style', 'Georgia', 'Noto Serif TC', 'Songti TC', serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111211;
+      --surface: #181a19;
+      --surface-2: #202321;
+      --surface-hover: #1e211f;
+      --border: #282b29;
+      --border-strong: #3b403d;
+      --ink: #f1efe9;
+      --ink-2: #a8a69e;
+      --ink-3: #706f69;
+      --accent: #6dc499;
+      --accent-soft: rgba(109, 196, 153, 0.11);
+      --accent-border: rgba(109, 196, 153, 0.30);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px) 84px;
+    }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .site-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.6vw, 32px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .site-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .icon-btn.primary:hover { opacity: 0.88; color: var(--bg); }
+    .icon-btn.square { width: 38px; padding: 0; }
+    .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* Controls Bar */
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--ink-3);
+      fill: none;
+      stroke-width: 1.9;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-input::placeholder { color: var(--ink-3); }
+    .kbd-hint {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .seg-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    .sort-select {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Folder Category Pills */
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .pill-cnt {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.72;
+    }
+
+    /* Section Label */
+    .sec-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    /* Card Grid & List */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cards.list-mode {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 20px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-md);
+    }
+    .card:active { transform: translateY(0); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .card-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .card-text { min-width: 0; flex: 1; }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-desc {
+      margin: 5px 0 0;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      color: var(--ink-3);
+    }
+    .card-path {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .folder-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .file-slug {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .arrow-ico {
+      width: 15px;
+      height: 15px;
+      stroke: var(--ink-3);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.18s, stroke 0.18s;
+    }
+    .card:hover .arrow-ico {
+      transform: translate(2px, -2px);
+      stroke: var(--accent);
+    }
+
+    /* Compact List Mode */
+    .cards.list-mode .card {
+      flex-direction: row;
+      align-items: center;
+      padding: 13px 16px;
+      gap: 14px;
+    }
+    .cards.list-mode .card-top { align-items: center; flex: 1; min-width: 0; }
+    .cards.list-mode .card-mark { width: 34px; height: 34px; font-size: 14px; border-radius: 9px; margin-top: 0; }
+    .cards.list-mode .card-title { -webkit-line-clamp: 1; font-size: 15px; }
+    .cards.list-mode .card-desc { display: none; }
+    .cards.list-mode .card-foot { border-top: none; padding-top: 0; flex-shrink: 0; }
+    .cards.list-mode .file-slug { max-width: 210px; }
+
+    /* Empty / Setup Panel */
+    .panel-empty {
+      padding: 36px 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--ink-2);
+    }
+    .panel-empty h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .panel-empty p { margin: 0 auto 16px; max-width: 48ch; font-size: 14px; }
+    .panel-empty code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .repo-form {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .repo-form input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      width: 215px;
+      outline: none;
+    }
+    .repo-form input:focus { border-color: var(--accent-border); }
+
+    /* Other GitHub Pages Repos Section */
+    .other-wrap { margin-top: 38px; display: none; }
+    .other-wrap.visible { display: block; }
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .site-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.8px;
+      font-weight: 600;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .site-chip:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .site-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Loading Shimmer */
+    .skeleton {
+      height: 118px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+      border: 1px solid var(--border);
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .other-grid { grid-template-columns: 1fr; }
+      .cards.list-mode .card { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cards.list-mode .card-foot { justify-content: space-between; }
+      .kbd-hint { display: none; }
+      .btn-label-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity">
+        <div class="monogram" id="monogram">N</div>
+        <div>
+          <h1 class="site-title" id="siteTitle">njames741</h1>
+          <div class="site-sub">
+            <span class="dot"></span>
+            <span id="repoSlug">github.io</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="head-actions">
+        <a class="icon-btn primary" id="uploadBtn" href="https://github.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>上傳 HTML</span>
+        </a>
+        <button class="icon-btn square" onclick="loadAll(true)" title="重新掃描倉庫" aria-label="重新掃描">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="icon-btn square" id="themeToggle" onclick="toggleTheme()" title="切換深／淺色主題" aria-label="切換主題">
+          <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="搜尋與檢視切換">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜尋標題、描述或檔名…" oninput="render()">
+        <span class="kbd-hint">/</span>
+      </div>
+
+      <select class="sort-select" id="sortSelect" onchange="render()" aria-label="排序方式">
+        <option value="name">名稱排序</option>
+        <option value="folder">資料夾分組</option>
+        <option value="size">檔案大小</option>
+      </select>
+
+      <div class="seg-group" role="group" aria-label="檢視模式">
+        <button class="seg-btn active" id="viewGridBtn" onclick="setView('grid')" title="卡片檢視" aria-label="卡片檢視">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="seg-btn" id="viewListBtn" onclick="setView('list')" title="清單檢視" aria-label="清單檢視">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="pills" id="folderPills" aria-label="資料夾分類"></div>
+
+    <div class="sec-meta">
+      <span id="sectionLabel">Pages</span>
+      <span id="countLabel"></span>
+    </div>
+
+    <div class="cards" id="cardsGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+
+    <section class="other-wrap" id="otherSection">
+      <div class="sec-meta">
+        <span>Other GitHub Pages Sites</span>
+        <span id="otherCount"></span>
+      </div>
+      <div class="other-grid" id="otherGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    // Muted editorial palette for folder/file monograms (light & dark balanced)
+    const SWATCHES = [
+      { bg: 'rgba(36, 87, 66, 0.13)', fg: '#2b7a59' },
+      { bg: 'rgba(54, 98, 138, 0.13)', fg: '#3b7bb5' },
+      { bg: 'rgba(163, 106, 46, 0.13)', fg: '#b8762c' },
+      { bg: 'rgba(145, 72, 72, 0.13)', fg: '#b85a5a' },
+      { bg: 'rgba(84, 102, 76, 0.14)', fg: '#618253' },
+      { bg: 'rgba(92, 92, 108, 0.14)', fg: '#737794' },
+    ];
+
+    function detectContext() {
+      const host = window.location.hostname.toLowerCase();
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.slice(0, -'.github.io'.length);
+        const first = parts[0];
+        const repo = (first && !first.endsWith('.html')) ? first : `${owner}.github.io`;
+        return { owner, repo, onPages: true };
+      }
+      return {
+        owner: localStorage.getItem('hub_owner') || 'njames741',
+        repo: localStorage.getItem('hub_repo') || 'njames741.github.io',
+        onPages: false
+      };
+    }
+
+    let CTX = detectContext();
+    let ITEMS = [];
+    let ACTIVE_FOLDER = '__all__';
+    let VIEW_MODE = localStorage.getItem('hub_view') || 'grid';
+    let LOAD_FAILED = false;
+
+    function hashStr(s) {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+      return Math.abs(h);
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return '';
+      if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+      return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function prettyLabel(path) {
+      const base = path.replace(/\/index\.html?$/i, '').split('/').pop().replace(/\.html?$/i, '');
+      return base.replace(/[_-]+/g, ' ').trim() || path;
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeIcon').innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('hub_theme', next);
+      updateThemeIcon();
+    }
+
+    function setView(mode) {
+      VIEW_MODE = mode;
+      localStorage.setItem('hub_view', mode);
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      gridBtn.classList.toggle('active', mode === 'grid');
+      listBtn.classList.toggle('active', mode === 'list');
+      gridBtn.setAttribute('aria-pressed', String(mode === 'grid'));
+      listBtn.setAttribute('aria-pressed', String(mode === 'list'));
+      document.getElementById('cardsGrid').classList.toggle('list-mode', mode === 'list');
+    }
+
+    function updateHeader() {
+      const label = CTX.repo === `${CTX.owner}.github.io` ? CTX.owner : CTX.repo;
+      document.getElementById('siteTitle').textContent = label;
+      document.getElementById('monogram').textContent = (label[0] || 'P').toUpperCase();
+      document.getElementById('repoSlug').textContent = `${CTX.owner}/${CTX.repo}`;
+      document.getElementById('uploadBtn').href = `https://github.com/${CTX.owner}/${CTX.repo}/upload/main`;
+      document.title = `${label} — Pages`;
+    }
+
+    async function hydrateMeta(item) {
+      if (!CTX.onPages) return;
+      try {
+        const resp = await fetch(item.href);
+        if (!resp.ok) return;
+        const reader = resp.body && resp.body.getReader ? resp.body.getReader() : null;
+        let headChunk = '';
+        if (reader) {
+          const dec = new TextDecoder('utf-8');
+          while (headChunk.length < 12288) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            headChunk += dec.decode(value, { stream: true });
+            if (headChunk.includes('</head>')) { reader.cancel(); break; }
+          }
+        } else {
+          headChunk = (await resp.text()).slice(0, 12288);
+        }
+        const tm = headChunk.match(/<title[^>]*>([^<]+)<\/title>/i);
+        const dm = headChunk.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)
+          || headChunk.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
+        let changed = false;
+        if (tm && tm[1].trim()) { item.title = tm[1].trim(); changed = true; }
+        if (dm && dm[1].trim()) { item.desc = dm[1].trim(); changed = true; }
+        if (changed) render();
+      } catch (e) {}
+    }
+
+    function renderPills() {
+      const counts = new Map();
+      ITEMS.forEach(it => counts.set(it.folder, (counts.get(it.folder) || 0) + 1));
+      const folders = Array.from(counts.keys()).sort();
+      const box = document.getElementById('folderPills');
+      if (folders.length <= 1) {
+        box.innerHTML = '';
+        return;
+      }
+      const mk = (key, label, cnt) =>
+        `<button class="pill ${ACTIVE_FOLDER === key ? 'active' : ''}" onclick="pickFolder('${esc(key)}')">${esc(label)} <span class="pill-cnt">${cnt}</span></button>`;
+      box.innerHTML = mk('__all__', '全部', ITEMS.length) +
+        folders.map(f => mk(f, f === 'root' ? '根目錄' : f, counts.get(f))).join('');
+    }
+
+    function pickFolder(key) {
+      ACTIVE_FOLDER = key;
+      renderPills();
+      render();
+    }
+
+    function render() {
+      if (LOAD_FAILED && !ITEMS.length) return;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let list = ITEMS.filter(it => {
+        if (ACTIVE_FOLDER !== '__all__' && it.folder !== ACTIVE_FOLDER) return false;
+        if (!q) return true;
+        return it.title.toLowerCase().includes(q)
+          || it.path.toLowerCase().includes(q)
+          || (it.desc && it.desc.toLowerCase().includes(q));
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'size') return (b.size || 0) - (a.size || 0);
+        if (sortBy === 'folder') return a.folder.localeCompare(b.folder) || a.title.localeCompare(b.title, 'zh-Hant');
+        return a.title.localeCompare(b.title, 'zh-Hant');
+      });
+
+      document.getElementById('countLabel').textContent = `${list.length} / ${ITEMS.length} 頁`;
+      const grid = document.getElementById('cardsGrid');
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel-empty" style="grid-column:1/-1;"><h3>找不到符合的頁面</h3><p>試試其他關鍵字，或點右上角 <strong>上傳 HTML</strong> 把新檔案放進 <code>${esc(CTX.owner)}/${esc(CTX.repo)}</code>。</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(it => {
+        const sw = SWATCHES[hashStr(it.folder === 'root' ? it.path : it.folder) % SWATCHES.length];
+        const ch = (it.title.trim()[0] || 'H').toUpperCase();
+        const folderTag = it.folder === 'root' ? '' : `<span class="folder-badge">${esc(it.folder)}</span>`;
+        const descHtml = it.desc ? `<p class="card-desc">${esc(it.desc)}</p>` : '';
+        return `
+          <a class="card" href="${it.href}">
+            <div class="card-top">
+              <div class="card-mark" style="background:${sw.bg};color:${sw.fg};">${esc(ch)}</div>
+              <div class="card-text">
+                <h2 class="card-title">${esc(it.title)}</h2>
+                ${descHtml}
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="card-path">
+                ${folderTag}
+                <span class="file-slug">${esc(it.path)}</span>
+              </div>
+              <div class="card-right">
+                ${it.size ? `<span>${formatSize(it.size)}</span>` : ''}
+                <svg class="arrow-ico" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </div>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    async function loadOtherSites(force) {
+      const cacheKey = `hub_other_${CTX.owner}`;
+      let repos = null;
+      if (!force) {
+        try { repos = JSON.parse(sessionStorage.getItem(cacheKey)); } catch (e) {}
+      }
+      if (!repos) {
+        try {
+          const r = await fetch(`https://api.github.com/users/${CTX.owner}/repos?per_page=100&sort=updated`);
+          if (!r.ok) return;
+          const all = await r.json();
+          repos = (all || [])
+            .filter(x => x.has_pages && x.name.toLowerCase() !== CTX.repo.toLowerCase())
+            .map(x => ({
+              name: x.name,
+              desc: x.description || '',
+              url: x.name.toLowerCase() === `${CTX.owner}.github.io`
+                ? `https://${CTX.owner}.github.io/`
+                : `https://${CTX.owner}.github.io/${x.name}/`
+            }));
+          sessionStorage.setItem(cacheKey, JSON.stringify(repos));
+        } catch (e) { return; }
+      }
+      const sec = document.getElementById('otherSection');
+      if (!repos || !repos.length) {
+        sec.classList.remove('visible');
+        return;
+      }
+      sec.classList.add('visible');
+      document.getElementById('otherCount').textContent = `${repos.length} 個站點`;
+      document.getElementById('otherGrid').innerHTML = repos.map(r => `
+        <a class="site-chip" href="${r.url}" target="_blank" rel="noopener" title="${esc(r.desc || r.name)}">
+          <span>${esc(r.name)}</span>
+          <svg class="arrow-ico" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>`).join('');
+    }
+
+    function showSamplePreview() {
+      LOAD_FAILED = false;
+      ITEMS = [
+        { path: 'games/poe2_1_0_plant_oracle_guide.html', folder: 'games', title: 'PoE 2 1.0 植物天啟先知（Plant Oracle）圖文實戰攻略', desc: '分章節技能插槽串法、4 張實機天賦／昇華樹、未切割寶石速查與商店掃貨 Regex。', size: 1562000, href: '#sample-poe2' },
+        { path: 'travel/okayama_5days.html', folder: 'travel', title: '岡山・倉敷五日自由行互動行程表', desc: 'JR 票券、每日動線地圖、餐廳備案與雨天替代景點整理。', size: 284000, href: '#sample-travel' },
+        { path: 'finance/retirement_monte_carlo.html', folder: 'finance', title: '退休提領率蒙地卡羅模擬器', desc: '動態調整股債配置、通膨假設與 30 年存活率分布視覺化工具。', size: 96000, href: '#sample-finance' },
+        { path: 'sports/marathon_pacing.html', folder: 'sports', title: '半馬／全馬配速與心率區間分析', desc: '依近期課表數據估算配速策略與補給時間點。', size: 74000, href: '#sample-sports' },
+      ];
+      ACTIVE_FOLDER = '__all__';
+      document.getElementById('sectionLabel').textContent = 'Pages · 排版預覽範例（上傳到 GitHub 後自動換成真實檔案）';
+      renderPills();
+      render();
+    }
+
+    async function loadAll(force = false) {
+      updateHeader();
+      LOAD_FAILED = false;
+      document.getElementById('sectionLabel').textContent = 'Pages';
+      const grid = document.getElementById('cardsGrid');
+      const cacheKey = `hub_tree_${CTX.owner}_${CTX.repo}`;
+
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            ITEMS = JSON.parse(cached);
+            renderPills();
+            render();
+            ITEMS.forEach(hydrateMeta);
+            loadOtherSites(false);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      grid.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${CTX.owner}/${CTX.repo}/git/trees/HEAD?recursive=1`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const basePath = CTX.repo.toLowerCase() === `${CTX.owner}.github.io` ? '/' : `/${CTX.repo}/`;
+
+        ITEMS = (data.tree || [])
+          .filter(f => f.type === 'blob' && /\.html?$/i.test(f.path) && f.path.toLowerCase() !== 'index.html')
+          .map(f => {
+            const segs = f.path.split('/');
+            const folder = segs.length > 1 ? segs[0] : 'root';
+            const encoded = segs.map(encodeURIComponent).join('/');
+            return {
+              path: f.path,
+              folder,
+              title: prettyLabel(f.path),
+              desc: '',
+              size: f.size || 0,
+              href: CTX.onPages ? basePath + encoded : `https://${CTX.owner}.github.io${basePath}${encoded}`
+            };
+          });
+
+        sessionStorage.setItem(cacheKey, JSON.stringify(ITEMS));
+        ACTIVE_FOLDER = '__all__';
+        renderPills();
+        render();
+        ITEMS.forEach(hydrateMeta);
+        loadOtherSites(force);
+      } catch (err) {
+        LOAD_FAILED = true;
+        ITEMS = [];
+        document.getElementById('folderPills').innerHTML = '';
+        document.getElementById('countLabel').textContent = '';
+        grid.innerHTML = `
+          <div class="panel-empty" style="grid-column:1/-1;">
+            <h3>等待連接 GitHub Pages 倉庫</h3>
+            <p>把這份 <code>index.html</code> 與任何想發佈的 <code>.html</code> 檔案一起放進公開倉庫 <code>${esc(CTX.owner)}/${esc(CTX.repo)}</code>，開啟 GitHub Pages 後這裡就會自動掃描並生成整潔的網頁目錄（子資料夾也會自動變成分類標籤）。</p>
+            <div class="repo-form">
+              <input id="fOwner" value="${esc(CTX.owner)}" placeholder="GitHub 帳號">
+              <input id="fRepo" value="${esc(CTX.repo)}" placeholder="Repo 名稱">
+              <button class="icon-btn primary" onclick="applyRepo()">讀取預覽</button>
+              <button class="icon-btn" onclick="showSamplePreview()">預覽排版範例</button>
+            </div>
+          </div>`;
+        loadOtherSites(force);
+      }
+    }
+
+    function applyRepo() {
+      const o = document.getElementById('fOwner').value.trim();
+      const r = document.getElementById('fRepo').value.trim();
+      if (!o || !r) return;
+      localStorage.setItem('hub_owner', o);
+      localStorage.setItem('hub_repo', r);
+      CTX = { owner: o, repo: r, onPages: false };
+      loadAll(true);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+    });
+
+    updateThemeIcon();
+    setView(VIEW_MODE);
+    loadAll(false);
+  </script>
+</body>
+</html>
