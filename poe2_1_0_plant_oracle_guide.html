@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE 2 1.0 植物天啟先知（Plant Oracle）開荒速查攻略</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Utilitarian-Balanced · PoE 2 1.0 Plant Oracle Quick-Reference Guide (zero AI images; direct links to real Mobalytics tree & PoE2DB gem pages)
+     * Hero: Answer-first headline + deck + 4-item verdict strip + clickable TOC
+     * Section order: Uncut Skill & Spirit Gem Tier Priority Table -> Uncut Support Gem Tier 1-4 Priority & Final Links Table -> Full-bleed Combat Loop & 1.0 Pitfalls Band -> Why Physical takes Spell Damage -> 3-Stage Passive Tree Pathing + Real Tree Links -> Ascendancy Order & Respec -> Gear & Vendor Regex Table -> Sources
+     * Fonts: Noto Serif TC (headline & callouts) · Noto Sans TC (body) · JetBrains Mono (English names, tiers & regex)
+     * Palette: Crisp Gallery White (#FFFFFF) + Cool Sage Mist Band (#EDF5F0) + Deep Forest Emerald (#0F5132) & Storm Indigo (#25206B)
+     * Image radius: N/A (text & tables) · Emphasis moment: Headline · Signature element: Full-bleed Combat Loop & Pitfalls Band · Charts: None
+     */
+
+    :root {
+      --paper: #FFFFFF;
+      --band: #EDF5F0;
+      --ink: #111815;
+      --ink2: #333F3A;
+      --mute: #4A5751;
+      --hair: #D2DDD7;
+      --accent: #157347;
+      --accent-text: #0F5132;
+      --accent-2: #3730A3;
+      --accent-2-text: #25206B;
+      --warn-text: #700F2C;
+      --warn-bg: #FCE8EC;
+      --plant-bg: #E6F4EC;
+      --plant-text: #0A3D26;
+      --storm-bg: #EAE8FA;
+      --storm-text: #25206B;
+      --spirit-bg: #FEF3C7;
+      --spirit-text: #5C3108;
+      --pad-x: clamp(24px, 7.5vw, 108px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      padding: 56px var(--pad-x) 88px;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    header, section, nav.toc {
+      grid-column: 1 / -1;
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .deck {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink2);
+      max-width: 72ch;
+      margin: 0 0 22px;
+    }
+
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+      padding: 15px 0;
+      margin-bottom: 18px;
+    }
+
+    .verdict-item dt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mute);
+      margin-bottom: 4px;
+    }
+
+    .verdict-item dd {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .verdict-item dd.em {
+      color: var(--accent-text);
+    }
+
+    /* Clickable Table of Contents */
+    nav.toc {
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .toc-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mute);
+      margin: 0 0 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .toc-list a {
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .toc-list a:hover {
+      border-bottom-color: var(--accent-text);
+    }
+
+    /* Sections */
+    .sec {
+      margin-top: 60px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 14px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 26px 0 10px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink2);
+    }
+
+    .measure {
+      max-width: 72ch;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    /* Open Multi-Column Strips (0 cards) */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 18px;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 26px;
+      margin-top: 18px;
+    }
+
+    .cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 22px;
+      margin-top: 18px;
+    }
+
+    .col-item {
+      border-top: 1px solid var(--hair);
+      padding-top: 14px;
+    }
+
+    .col-item.accent-top {
+      border-top: 3px solid var(--accent);
+    }
+
+    .col-item.storm-top {
+      border-top: 3px solid var(--accent-2);
+    }
+
+    .col-item.warn-top {
+      border-top: 3px solid var(--warn-text);
+    }
+
+    .col-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .col-title.ok { color: var(--accent-text); }
+    .col-title.no { color: var(--warn-text); }
+
+    .col-item p {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+
+    .col-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Inline color-coded skill & tier tags (high contrast >= 9:1) */
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      vertical-align: middle;
+      margin-right: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-plant { background: var(--plant-bg); color: var(--plant-text); }
+    .tag-storm { background: var(--storm-bg); color: var(--storm-text); }
+    .tag-boss { background: var(--warn-bg); color: var(--warn-text); }
+    .tag-spirit { background: var(--spirit-bg); color: var(--spirit-text); }
+
+    .prio {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-right: 4px;
+    }
+
+    .en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+
+    .node-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-2-text);
+    }
+
+    .gem-chain {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gem-sep {
+      color: var(--accent-text);
+      font-weight: 700;
+      margin: 0 3px;
+    }
+
+    .subnote {
+      display: block;
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 3px;
+    }
+
+    /* Open Tables (max 3, no zebra stripes) */
+    .table-wrap {
+      overflow: visible;
+      margin-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    thead th {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mute);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 10px 12px 10px 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      border-bottom: 1px solid var(--hair);
+      padding: 12px 12px 12px 0;
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .tier-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tier-list li {
+      margin-bottom: 6px;
+    }
+
+    .tier-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Full-Bleed Signature Band (max 1) */
+    .band {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 46px var(--pad-x);
+      background: var(--band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 22px;
+    }
+
+    .band-left { grid-column: 1 / 5; }
+    .band-right { grid-column: 5 / -1; }
+
+    .callout-quote {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--warn-text);
+      border-left: 4px solid var(--warn-text);
+      padding-left: 14px;
+      margin: 18px 0 0;
+    }
+
+    /* Asymmetric Split */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 20px;
+    }
+
+    .split-head { grid-column: 1 / 5; }
+    .split-body { grid-column: 5 / -1; }
+
+    /* Ordered Steps */
+    ol.steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 11px 0 11px 32px;
+      border-top: 1px solid var(--hair);
+      color: var(--ink2);
+    }
+
+    ol.steps li:first-child {
+      border-top: 2px solid var(--ink);
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-text);
+      width: 24px;
+    }
+
+    ol.steps strong { color: var(--ink); }
+
+    ul.clean-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+
+    ul.clean-list li { margin-bottom: 7px; }
+    ul.clean-list strong { color: var(--ink); }
+
+    /* Direct external tool links strip */
+    .link-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Regex code block */
+    .regex-block {
+      margin-top: 14px;
+      padding: 14px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .regex-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    pre.regex {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    ol.sources {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    ol.sources li { margin-bottom: 6px; }
+
+    @media screen and (max-width: 860px) {
+      .verdict-strip, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols-2, .band-grid, .split { grid-template-columns: 1fr; }
+      .band-left, .band-right, .split-head, .split-body { grid-column: 1 / -1; }
+    }
+
+    @media screen and (max-width: 720px) {
+      .table-wrap { overflow-x: auto; }
+      .verdict-strip, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .verdict-strip, .cols-2, .cols-3, .cols-4 { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PoE 2 1.0 植物天啟先知：寶石分等切法、天賦與配裝速查</h1>
+      <p class="deck">
+        專為 1.0 正式版整理的德魯伊「植物天啟先知（Plant Oracle）」實戰手冊。直接按未切割寶石等級列出「拿到該先切哪一顆」，搭配最終技能串法、三階段天賦搜尋關鍵字與真實線上天賦盤直達連結。
+      </p>
+
+      <dl class="verdict-strip">
+        <div class="verdict-item">
+          <dt>職業與昇華</dt>
+          <dd class="em">德魯伊 → 天啟先知 (Oracle)</dd>
+        </div>
+        <div class="verdict-item">
+          <dt>傷害屬性</dt>
+          <dd>物理法術（吃法傷不吃攻傷）</dd>
+        </div>
+        <div class="verdict-item">
+          <dt>戰鬥形態與武器</dt>
+          <dd>全程人形態 · 長杖或法杖＋法器</dd>
+        </div>
+        <div class="verdict-item">
+          <dt>技能升級順序</dt>
+          <dd>纏繞 ＞ 藤蔓 ＞ 骨暴風 ＞ 雷暴</dd>
+        </div>
+      </dl>
+
+      <nav class="toc" aria-label="目錄">
+        <p class="toc-label">快速跳轉目錄</p>
+        <ul class="toc-list">
+          <li><a href="#skill-spirit-tiers">技能／精魂寶石分等優先切法</a></li>
+          <li><a href="#support-tiers">輔助寶石 Tier 1–4 優先切法</a></li>
+          <li><a href="#spirit-budget">精魂取得支線與分配</a></li>
+          <li><a href="#rotation">清圖手法與 1.0 避坑</a></li>
+          <li><a href="#mechanics">物理為何吃法傷</a></li>
+          <li><a href="#passive-tree">天賦走法與真實天賦盤</a></li>
+          <li><a href="#ascendancy-respec">昇華順序與更換教學</a></li>
+          <li><a href="#gear-regex">武器詞綴與商店字串</a></li>
+          <li><a href="#sources">參考來源</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Section 1: Table 1 — Uncut Skill & Spirit Gems by Exact Level -->
+    <section id="skill-spirit-tiers" class="sec">
+      <h2>未切割「技能／精魂寶石」分等級優先切法</h2>
+      <p class="measure">
+        打到未切割寶石時直接照下表順序切：<strong>先切齊該等級必備新技能，多出來的同級或更高級技能石一律優先升級「纏繞」</strong>。點擊技能英文名可直接開 PoE2DB 查看真實遊戲圖示與數值。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%;">未切割寶石等級</th>
+              <th style="width: 45%;">優先切割順序（含所屬分類頁籤）</th>
+              <th style="width: 38%;">用途與替換時機</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><span class="tag tag-plant">技能</span>Lv 1<br><span class="subnote">Act 1 開局</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>纏繞</strong> <a class="en" href="https://poe2db.tw/tw/Entangle" target="_blank" rel="noopener noreferrer">Entangle</a>（原始 Primal）</li>
+                  <li><strong>傳染</strong> <a class="en" href="https://poe2db.tw/tw/Contagion" target="_blank" rel="noopener noreferrer">Contagion</a>（秘術 Occult）</li>
+                  <li><strong>火山</strong> <a class="en" href="https://poe2db.tw/tw/Volcano" target="_blank" rel="noopener noreferrer">Volcano</a>（原始 Primal，開局任務贈送）</li>
+                  <li><em>選配：</em><strong>寒霜爆</strong> <a class="en" href="https://poe2db.tw/tw/Frost_Bomb" target="_blank" rel="noopener noreferrer">Frost Bomb</a>（元素 Elemental）</li>
+                </ol>
+              </td>
+              <td>纏繞＋傳染負責前期清整群怪；火山按住集氣打第一章前期王。多餘的 1–2 級石拿去升纏繞。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-plant">技能</span>Lv 3<br><span class="subnote">Act 1 中段</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><em>選配跑圖：</em><strong>撲擊</strong> <a class="en" href="https://poe2db.tw/tw/Pounce" target="_blank" rel="noopener noreferrer">Pounce</a>（原始 Primal）</li>
+                  <li>其餘全拿來<strong>升級纏繞</strong></li>
+                </ol>
+              </td>
+              <td>武器組 2 放任意變形魔符即可用撲擊變狼跳圖趕路；懶得切武器可完全跳過。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-boss">技能</span>Lv 5<br><span class="subnote">約 Lv 14 劊子手後</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>骨暴風</strong> <a class="en" href="https://poe2db.tw/tw/Bonestorm" target="_blank" rel="noopener noreferrer">Bonestorm</a>（秘術 Occult）</li>
+                  <li><strong>閃電風暴</strong> <a class="en" href="https://poe2db.tw/tw/Thunderstorm" target="_blank" rel="noopener noreferrer">Thunderstorm</a>（原始 Primal）</li>
+                </ol>
+              </td>
+              <td>如果打 Act 1 尾王前只有 1 顆 5 級石，<strong>優先切骨暴風</strong>（取代火山與寒霜爆，集氣秒王）；第 2 顆 5 級石立刻切閃電風暴開始澆水。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-plant">技能</span>Lv 7<br><span class="subnote">Act 2–3</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li>優先<strong>升級纏繞 ＞ 骨暴風 ＞ 閃電風暴</strong></li>
+                  <li><em>若開褻瀆光環：</em><strong>時空鎖鍊</strong> <a class="en" href="https://poe2db.tw/tw/Temporal_Chains" target="_blank" rel="noopener noreferrer">Temporal Chains</a>（秘術 Occult）</li>
+                </ol>
+              </td>
+              <td>無必切輸出新技能，把等級全灌給主技拉高基礎傷害。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-boss">技能</span>Lv 9+<br><span class="subnote">Lv 31 / Act 3 起</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>藤蔓痛打</strong> <a class="en" href="https://poe2db.tw/tw/Thrashing_Vines" target="_blank" rel="noopener noreferrer">Thrashing Vines</a>（原始 Primal）</li>
+                  <li>之後所有 Lv 10+ 技能石依序升級：<strong>纏繞 ＞ 藤蔓痛打 ＞ 閃電風暴</strong></li>
+                </ol>
+              </td>
+              <td>藤蔓痛打正式取代骨暴風打王。進圖改 CoC 後，<strong>閃電風暴最終等級建議停在 18 等</strong>（含裝備 +等級），穩感電又最省魔。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-spirit">精魂</span>Lv 4<br><span class="subnote">Act 1 迷霧之王</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>貪婪蟲群</strong> <a class="en" href="https://poe2db.tw/tw/Ravenous_Swarm" target="_blank" rel="noopener noreferrer">Ravenous Swarm</a>（秘術 Occult，30 精魂）</li>
+                  <li><strong>耗損</strong> <a class="en" href="https://poe2db.tw/tw/Attrition" target="_blank" rel="noopener noreferrer">Attrition</a>（十字弓 Crossbow 頁籤，30 精魂）</li>
+                  <li><strong>復原</strong> <a class="en" href="https://poe2db.tw/tw/Convalescence" target="_blank" rel="noopener noreferrer">Convalescence</a>（秘術／元素頁籤）</li>
+                </ol>
+              </td>
+              <td>第一顆精魂石必切<strong>貪婪蟲群</strong>（1.0 不再過期，常駐破甲）；Act 3 多 30 精魂補<strong>耗損</strong>搶王傷；Act 5–6 轉能盾後再補<strong>復原</strong>回盾。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-spirit">精魂</span>Lv 8<br><span class="subnote">Act 3 選配</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><em>控場流選配：</em><strong>褻瀆</strong> <a class="en" href="https://poe2db.tw/tw/Blasphemy" target="_blank" rel="noopener noreferrer">Blasphemy</a>（秘術 Occult）</li>
+                </ol>
+              </td>
+              <td>串入時空鎖鍊讓周圍怪全緩速；偏好極致輸出則開貪婪蟲群＋耗損即可，可跳過褻瀆。</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-storm">精魂</span>Lv 14<br><span class="subnote">Lv 58 / Act 5–6</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>暴擊時施放</strong> <a class="en" href="https://poe2db.tw/tw/Cast_on_Critical" target="_blank" rel="noopener noreferrer">Cast on Critical</a>（秘術 Occult，100 精魂）</li>
+                </ol>
+              </td>
+              <td>點出昇華「必然結果」並湊滿 100 精魂後必切，將閃電風暴串進去實現<strong>一鍵自動澆水</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Table 2 — Uncut Support Gems Tier 1-4 Priority -->
+    <section id="support-tiers" class="sec">
+      <h2>未切割「輔助寶石」Tier 1–4 優先切法與最終串法</h2>
+      <p class="measure">
+        1.0 正式版已移除「分岔裂縫（Branching Fissures）」，請改用 <strong>快速施法 I</strong> 或 <strong>劇變 I</strong>。每打到一階新的輔助寶石，照下表編號從 1 開始切最順手。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 16%;">輔助寶石階級</th>
+              <th style="width: 46%;">優先切割順序（編號＝先後順序）</th>
+              <th style="width: 38%;">裝在哪顆技能與效果重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><span class="tag tag-plant">Tier 1</span>1 階輔助<br><span class="subnote">Act 1 全程</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>釋放</strong> <span class="en">Unleash</span> → 給<strong>纏繞</strong></li>
+                  <li><strong>野性殘暴 I</strong> <span class="en">Brutality I</span> 或 <strong>快速施法 I</strong> <span class="en">Rapid Casting I</span> → 給<strong>纏繞</strong></li>
+                  <li><strong>腐蝕</strong> <span class="en">Corrosion</span> → 給<strong>貪婪蟲群</strong>（拿到蟲群立刻優先切！）</li>
+                  <li><strong>萌芽 I</strong> <span class="en">Burgeon I</span> ＋ <strong>精準破壞</strong> <span class="en">Controlled Destruction</span> → 給<strong>火山→骨暴風</strong></li>
+                  <li><strong>劇毒遞增</strong> <span class="en">Escalating Poison</span> → 給<strong>貪婪蟲群</strong></li>
+                  <li><strong>延長持續時間 I</strong> <span class="en">Prolonged Duration I</span> → 給<strong>閃電風暴</strong></li>
+                  <li><strong>極速苦痛 I</strong> <span class="en">Swift Affliction I</span> → 給<strong>傳染</strong></li>
+                </ol>
+              </td>
+              <td>
+                <strong>避坑提醒：</strong>如果武器或飾品有「附加額外閃電／元素傷」，纏繞第 2 洞務必選<strong>快速施法 I</strong>，不要用野性殘暴（會把元素傷歸零）。想多一道裂縫覆蓋也可補切 Tier 1 的 <strong>劇變 I</strong> <span class="en">Upheaval I</span>。
+              </td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-boss">Tier 2</span>2 階輔助<br><span class="subnote">Act 2 / Lv 16+</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>飛速生長 I</strong> <span class="en">Accelerated Growth I</span> → <strong>絕對第一順位！</strong>給<strong>纏繞</strong></li>
+                  <li><strong>細思施法</strong> <span class="en">Considered Casting</span> → 給<strong>藤蔓痛打</strong></li>
+                  <li>第 2 顆 <strong>飛速生長 I</strong> → 給<strong>藤蔓痛打</strong></li>
+                </ol>
+              </td>
+              <td>
+                <strong>植物流真正起飛點：</strong>纏繞裝上飛速生長 I 後，被閃電風暴澆水會連續長出爆炸花朵（1.0 基礎物理傷強化至 20 等 150–225），清圖與打王傷害暴增。
+              </td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-storm">Tier 3</span>3 階輔助<br><span class="subnote">Act 3–4 / ilvl 33+</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>惡性生長</strong> <span class="en">Malignant Growth</span>（原飛速生長 II）→ 給<strong>藤蔓痛打</strong>（選配）</li>
+                  <li>視缺口補範圍或感電類進階輔助 → 給<strong>閃電風暴</strong></li>
+                </ol>
+              </td>
+              <td>
+                1.0 的惡性生長改為 3 秒後 2.5 公尺大爆炸（不再致盲），適合站樁打王的藤蔓痛打；清圖主力「纏繞」多數人仍保留 <strong>飛速生長 I</strong> 以求更快出傷。
+              </td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="tag tag-spirit">Tier 4</span>4 階輔助<br><span class="subnote">Act 4–6 / ilvl 45+</span></td>
+              <td>
+                <ol class="tier-list">
+                  <li><strong>效率 II</strong> <span class="en">Efficiency II</span> → <strong>第一順位！</strong>給<strong>纏繞</strong>（第 4 洞必串）</li>
+                  <li>第 2 顆 <strong>效率 II</strong> → 給<strong>暴擊時施放</strong>內的閃電風暴減耗</li>
+                </ol>
+              </td>
+              <td>
+                大幅壓低魔力消耗（注意：效率不能串在保留精魂的光環上，只能串在耗魔的主動技與觸發法術上）。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Act 4–6 成型期最終串法速覽</h3>
+      <div class="cols-2">
+        <div class="col-item accent-top">
+          <p class="col-title">主力輸出串法</p>
+          <p><strong>纏繞（4–5 洞）：</strong><span class="gem-chain">飛速生長 I</span><span class="gem-sep">＋</span><span class="gem-chain">釋放</span><span class="gem-sep">＋</span><span class="gem-chain">快速施法 I</span>（或劇變 I）<span class="gem-sep">＋</span><span class="gem-chain">效率 II</span></p>
+          <p><strong>藤蔓痛打（4 洞）：</strong><span class="gem-chain">飛速生長 I</span>（或惡性生長）<span class="gem-sep">＋</span><span class="gem-chain">細思施法</span><span class="gem-sep">＋</span><span class="gem-chain">精準破壞</span></p>
+        </div>
+        <div class="col-item storm-top">
+          <p class="col-title">精魂與副手串法</p>
+          <p><strong>暴擊時施放：</strong><span class="gem-chain">閃電風暴（控在 18 等）</span><span class="gem-sep">＋</span><span class="gem-chain">效率 II</span><span class="gem-sep">＋</span>持續時間／感電輔助</p>
+          <p><strong>貪婪蟲群：</strong><span class="gem-chain">腐蝕</span><span class="gem-sep">＋</span><span class="gem-chain">劇毒遞增</span> ｜ <strong>武器組 2：</strong>鳴響長杖（咒符之力）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.5: Spirit Quests & Budget Allocation -->
+    <section id="spirit-budget" class="sec">
+      <h2>1.0 精魂取得支線與各階段分配（30 → 60 → 100 → 130+）</h2>
+      <p class="measure">
+        角色出生只有 0 精魂，跑完 1.0 六章劇情必解三個支線共拿 <strong>100 永久精魂</strong>。進入終局若想同時開啟「暴擊時施放（100）」與「貪婪蟲群／復原（30）」，需從裝備再補至少 +30 精魂。
+      </p>
+
+      <h3>劇情免費 100 永久精魂支線清單</h3>
+      <ol class="steps">
+        <li><strong>Act 1 — 弗雷索恩（Freythorn）｜+30 精魂：</strong>啟動儀式祭壇擊殺 <strong>迷霧之王（The King in the Mists）</strong>，右鍵使用掉落頭骨（同時送第 1 顆 Lv 4 未切割精魂寶石）。</li>
+        <li><strong>Act 3 — 阿扎克沼澤（The Azak Bog）｜+30 精魂（累計 60）：</strong>擊殺 <strong>沼澤女巫（Ignagduk, The Bog Witch）</strong>，使用掉落頭骨（必掉未切割精魂寶石）。</li>
+        <li><strong>Act 5 支線獎勵｜+40 精魂（累計 100）：</strong>1.0 移除過渡章節後，最後 +40 永久精魂已整合至第五章支線獎勵，切勿漏解。</li>
+      </ol>
+
+      <h3>植物天啟先知：四階段精魂預算配置</h3>
+      <div class="cols-4">
+        <div class="col-item accent-top">
+          <p class="col-title"><span class="tag tag-spirit">30 精魂</span>Act 1–2</p>
+          <p>單開 <strong>貪婪蟲群（30）</strong> ＋ 腐蝕 ＋ 劇毒遞增，靠近菁英與頭目自動常駐破甲。</p>
+        </div>
+        <div class="col-item accent-top">
+          <p class="col-title"><span class="tag tag-spirit">60 精魂</span>Act 3–4</p>
+          <p><strong>輸出向（推）：</strong>貪婪蟲群（30）＋ <strong>耗損（30）</strong>。<br><strong>控場向：</strong>改開 <strong>褻瀆（60）</strong>＋時空鎖鍊緩速全場（先關蟲群）。</p>
+        </div>
+        <div class="col-item storm-top">
+          <p class="col-title"><span class="tag tag-storm">100 精魂</span>Act 5–6 進圖</p>
+          <p>拿到 Lv 14 精魂石且點出「必然結果」後，單開 <strong>暴擊時施放（100）</strong> 串閃電風暴，啟動一鍵自動澆水。</p>
+        </div>
+        <div class="col-item warn-top">
+          <p class="col-title"><span class="tag tag-boss">130+ 精魂</span>終局成型</p>
+          <p>靠裝備補 +30 以上精魂，同時開 <strong>暴擊時施放（100）</strong> ＋ <strong>貪婪蟲群（30）</strong> 或 <strong>復原（30）</strong> 一鍵回盾。</p>
+        </div>
+      </div>
+
+      <div class="cols-2" style="margin-top:22px;">
+        <div class="col-item">
+          <p class="col-title">超過 100 精魂怎麼撐？</p>
+          <p>優先從 <strong>項鍊</strong> 或 <strong>胸甲</strong> 找 <strong>+30～+50 精魂</strong> 詞綴（不犧牲武器法傷）；過渡期真的缺精魂時，可暫時拿「單手法杖＋<strong>權杖（Sceptre）</strong>」直接多 100 基礎精魂，等湊齊裝再換回法器。</p>
+        </div>
+        <div class="col-item warn-top">
+          <p class="col-title no">精魂輔助避坑提醒</p>
+          <p><strong>清晰 I（+10 精魂）</strong>、<strong>活力 I（+20 精魂）</strong> 等精魂輔助寶石會額外吃掉你的精魂上限；開荒期精魂剛好卡在 30／60／100 時先別亂串，以免光環開不起來。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Full-Bleed Signature Band (Combat Loop & Pitfalls) -->
+    <section id="rotation" class="sec band">
+      <div class="band-grid">
+        <div class="band-left">
+          <h2>清圖與打王手法：別犯這兩個最常見錯誤</h2>
+          <p>
+            植物流的輸出邏輯就是「鋪裂縫 → 澆水過度生長 → 開花連續爆炸」。把這四步節奏練熟，六章劇情幾乎不會卡關。
+          </p>
+          <p class="callout-quote">
+            絕對不要狂按「藤蔓痛打」！它有同時存在上限，連按只會蓋掉舊藤蔓、瞬間抽乾魔力又掉 DPS。
+          </p>
+        </div>
+        <div class="band-right">
+          <ol class="steps">
+            <li><strong>Act 1 清圖：</strong>對殘血小怪放一次 <strong>傳染</strong>，接著丟 <strong>纏繞</strong>，怪一死就整群連鎖融化；打王長按 <strong>火山／骨暴風</strong> 集滿再轟。</li>
+            <li><strong>Act 2–6 清圖：</strong>往怪的移動路徑前方丟 <strong>纏繞</strong> 讓怪自己踩進來；還沒裝 CoC 前遇到金怪手動補一下 <strong>閃電風暴</strong> 澆水引爆。</li>
+            <li><strong>CoC 一鍵模式：</strong>點出「必然結果」並將閃電風暴串進 <strong>暴擊時施放</strong> 後，刷圖只要按 <strong>纏繞</strong> 就會自動落雷澆水、連鎖爆炸。</li>
+            <li><strong>王戰循環：</strong>武器組 2 插 <strong>咒符之力</strong> → 丟 <strong>閃電風暴</strong> → 放 <strong>1 次藤蔓痛打</strong> → 連打 <strong>3 次纏繞</strong>，等藤蔓快結束再重複循環。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Mechanics (Why Physical uses Spell Damage) -->
+    <section id="mechanics" class="sec">
+      <h2>機制速懂：纏繞是物理，為什麼要撐法傷？</h2>
+      <p class="measure">
+        PoE 2 的傷害分<strong>「施放方式（攻擊 vs. 法術）」</strong>與<strong>「傷害屬性（物理／元素／混沌）」</strong>兩個維度。<strong>纏繞（Entangle）</strong>標籤為<strong>法術（Spell）＋物理（Physical）＋範圍（AoE）</strong>——它是造成物理傷害的法術，不是揮武器砍人的攻擊。
+      </p>
+
+      <div class="cols-2">
+        <div class="col-item accent-top">
+          <p class="col-title ok">吃得到（優先挑這些詞綴與天賦）</p>
+          <ul class="clean-list">
+            <li><strong>+物理法術／所有法術技能等級</strong>（增傷最大，第一優先）</li>
+            <li><strong>法術傷害 %</strong>、<strong>物理傷害 %</strong>、<strong>物理法術傷害 %</strong></li>
+            <li><strong>範圍傷害 %</strong>、<strong>施法速度 %</strong>、<strong>暴擊率／暴擊傷害</strong></li>
+            <li><strong>附加額外閃電傷害</strong>（幫觸發感電增傷）</li>
+          </ul>
+        </div>
+        <div class="col-item warn-top">
+          <p class="col-title no">吃不到（對纏繞完全無效）</p>
+          <ul class="clean-list">
+            <li><strong>武器本身面板物理點傷</strong>（只給近戰／弓箭攻擊技能用）</li>
+            <li><strong>攻擊傷害 %</strong>、<strong>近戰傷害 %</strong>、<strong>變形攻擊傷害 %</strong></li>
+            <li><strong>攻擊速度 %</strong>（法術只吃施法速度）</li>
+            <li><strong>物理攻擊魔力偷取</strong>（法術回魔靠魔力回復與祕能波動）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Passive Tree 3-Stage Pathing + Direct Real Tree Links -->
+    <section id="passive-tree" class="sec">
+      <h2>開圖拓荒天賦三階段走法與真實互動天賦盤</h2>
+      <p class="measure">
+        從德魯伊起點（天賦盤左上區域）走<strong>法術／植物圈 → 往上方女巫與法師區延伸（補施速、回魔與能量護盾）</strong>，不走近戰或變形分支。遊戲內按天賦盤右上角搜尋欄輸入下方英文節點名就會發光標記。
+      </p>
+
+      <div class="cols-3">
+        <div class="col-item accent-top">
+          <p class="col-title">階段一：Act 1–2 直衝荒野湧浪</p>
+          <p>起點拿法傷與範圍大點：<span class="node-code">Relentless Vindicator</span>、<span class="node-code">Radial Force</span>、<span class="node-code">Bolstering Presence</span>、<span class="node-code">Lasting Incantations</span>、<span class="node-code">Wasting Casts</span>。</p>
+          <p><strong>第一核心質變（約 Lv 20）：</strong>直衝 <span class="node-code">Wildsurge Incantation</span>（荒野湧浪咒語，植物與風暴 +50% 更多傷、耗魔減半），接著拿旁邊的 <span class="node-code">Boundless Growth</span>（20% 直接過度生長）與 <span class="node-code">Constricting</span>。</p>
+        </div>
+        <div class="col-item storm-top">
+          <p class="col-title">階段二：Act 3–4 補物法與回魔</p>
+          <p>往上方延伸拿祕能波動回魔圈：<span class="node-code">Arcane Nature</span>、<span class="node-code">Aspiring Genius</span>（暴擊給祕能波動，改善缺魔）。</p>
+          <p>補物理法術與破甲：<span class="node-code">Dangerous Blossom</span>（10% 額外物理傷）、<span class="node-code">Desensitisation</span>、<span class="node-code">Ossification</span>、<span class="node-code">Shredding Force</span>。過路小點優先選<strong>智慧（Int）</strong>。</p>
+        </div>
+        <div class="col-item">
+          <p class="col-title">階段三：Act 5–6 ＆ 進圖轉能盾</p>
+          <p>進輿圖前補<strong>能量護盾</strong>大點：<span class="node-code">Heavy Buffer</span>、<span class="node-code">Mind Eraser</span>，並補上 <span class="node-code">Return to Nature</span> 與 <span class="node-code">Cut to the Bone</span>。</p>
+          <p>點出第四昇華 <strong>交織現實</strong> 後，可直接跳點關鍵天賦周圍大點；若有往右側靠可搜 1.0 新大點 <span class="node-code">Spring Forest</span>（喝藥水讓周圍植物過度生長）。</p>
+        </div>
+      </div>
+
+      <div class="link-strip">
+        <span>真實互動天賦盤直達：</span>
+        <a href="https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide" target="_blank" rel="noopener noreferrer">Raxxanterax 1.0 分章互動天賦樹（Mobalytics）</a>
+        <a href="https://mobalytics.gg/poe-2/builds/plant-oracle-druid" target="_blank" rel="noopener noreferrer">Scorp 1.0 分章互動天賦樹（Mobalytics）</a>
+        <a href="https://poe2db.tw/tw/Passive_Skill_Tree" target="_blank" rel="noopener noreferrer">PoE2DB 繁體中文互動天賦模擬器</a>
+      </div>
+    </section>
+
+    <!-- Section 6: Ascendancy Order & How to Respec -->
+    <section id="ascendancy-respec" class="sec">
+      <div class="split">
+        <div class="split-head">
+          <h2>昇華順序與「後悔換薩滿」操作教學</h2>
+          <p>
+            先選天啟先知（Oracle）完全不用怕綁死：PoE 2 1.0 支援<strong>同基礎職業內自由更換昇華</strong>（天啟先知 ↔ 薩滿），保留等級與裝備，只需通關對應試煉並花金幣洗點即可。
+          </p>
+        </div>
+        <div class="split-body">
+          <h3 style="margin-top:0;">天啟先知（Oracle）四次昇華順序</h3>
+          <ol class="steps">
+            <li><strong>第一昇華（Act 2 絲克瑪試煉）— 未見之路 <span class="en">The Unseen Path</span>：</strong>揭露並解鎖天啟先知專屬隱藏天賦點，額外送 1 點天賦。</li>
+            <li><strong>第二昇華（Act 3 混沌試煉）— 兩害取輕 <span class="en">The Lesser Harm</span> 或 必然結果 <span class="en">Forced Outcome</span>：</strong>求穩防暴斃優先「兩害取輕」（敵人暴擊與傷害改不幸運）；想提早啟動 CoC 自動澆水先點「必然結果」。</li>
+            <li><strong>第三昇華 — 補齊必然結果／兩害取輕：</strong>把第二昇華沒點的那顆補齊。</li>
+            <li><strong>第四昇華（終局）— 交織現實 <span class="en">Entwined Realities</span>：</strong>直接點取已配置關鍵天賦周圍的大點，省下大量過路點。</li>
+          </ol>
+
+          <h3>之後想換「薩滿（Shaman）」怎麼操作？</h3>
+          <ol class="steps">
+            <li><strong>準備足夠金幣：</strong>費用等於洗掉目前所有已點昇華天賦的金幣總額。</li>
+            <li><strong>打完對應進度的試煉：</strong>已拿 2 點昇華打 1 層絲克瑪或 4 關混沌；4 點打 2 層絲克瑪或 4 關混沌；8 點全滿需通關 4 層絲克瑪或終極試煉大師。</li>
+            <li><strong>在最終獎勵房洗空昇華點：</strong>找 <strong>芭芭拉（Balbala）</strong> 或 <strong>試煉大師（Trialmaster）</strong> 退還全部昇華點數至 0。</li>
+            <li><strong>點擊昇華祭壇重選：</strong>互動 <strong>昇華祭壇（Altar of Ascension）</strong> 選「更換昇華」改選薩滿，再把點數重新點上即可。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Table 3 — Gear & Vendor Regex -->
+    <section id="gear-regex" class="sec">
+      <h2>武器選擇、詞綴優先度與商店掃貨字串</h2>
+      <p class="measure">
+        戰鬥全程人形態施法，主力武器拿<strong>雙手長杖（Staff）</strong>或<strong>法杖（Wand）＋法器（Focus）</strong>。開荒期哪組詞綴好就用哪組，中後期通常轉法杖＋法器來撐能量護盾。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">裝備部位</th>
+              <th style="width: 48%;">詞綴優先順序（由高到低）</th>
+              <th style="width: 30%;">開荒階段提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>武器組 1<br><span class="en">Staff / Wand + Focus</span></td>
+              <td><strong>+物理法術／所有法術技能等級</strong> ＞ 法術／物理法術傷害 % ＞ 施法速度 ＞ 附加額外閃電傷害 ＞ 暴擊詞綴</td>
+              <td>Act 1 至少湊到 +1～+2 技能等級；完全無視武器面板物理攻擊點傷與攻速。</td>
+            </tr>
+            <tr>
+              <td>武器組 2<br><span class="en">Talisman / Chiming Staff</span></td>
+              <td><strong>趕路派：</strong>任意變形魔符（配撲擊跳圖）<br><strong>打王派：</strong>鳴響長杖（白嫖咒符之力）</td>
+              <td>戰鬥全程人形態，不需在武器組 2 投資傷害詞綴；技能面板記得鎖定主技僅用武器組 1。</td>
+            </tr>
+            <tr>
+              <td>項鍊與戒指<br><span class="en">Amulet &amp; Rings</span></td>
+              <td><strong>項鍊：</strong>+法術技能等級、精魂、施法速度、生命／抗性<br><strong>戒指：</strong>元素抗性、最大生命、魔力回復、施法速度</td>
+              <td>缺魔力回復優先從戒指與項鍊補；進圖後需拉高混沌抗性。</td>
+            </tr>
+            <tr>
+              <td>防具與鞋子<br><span class="en">Armour &amp; Boots</span></td>
+              <td><strong>鞋子：</strong>移動速度（第一優先）＞ 生命 ＞ 抗性<br><strong>頭／衣／手／腰帶：</strong>元素抗性 ＞ 最大生命 ＞ 護甲／能量護盾</td>
+              <td><strong>Act 1 尾王前務必撐高冰冷抗性</strong>，迷霧之王任務獎勵記得拿藍玉護符（Sapphire Charm）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="regex-block">
+        <p class="regex-label">Raxxanterax 1.0 商店掃貨 Regex（連同引號完整複製貼到 NPC 搜尋欄，自動高亮＋法術等級、跑速、精魂、施速與生命裝備）</p>
+        <pre class="regex">"y: (r|m)" "\d+% i.+mov|ph.*da|ell.*ge$|^\+.*l sp.*ls$|^\+.*al sp.*ls$|spiri|st spe|\d.+life" "s: (am|ri|be|wa|st|gl|boo|bod|he|fo)"</pre>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section id="sources" class="sec">
+      <h2>參考來源</h2>
+      <ol class="sources">
+        <li><a href="https://pathofexile2.com/news/683" target="_blank" rel="noopener noreferrer">Grinding Gear Games — Content Update 1.0.0 Official Patch Notes</a>（2026-12-08）</li>
+        <li><a href="https://poe2db.tw/Uncut_Skill_Gem" target="_blank" rel="noopener noreferrer">PoE2DB — Uncut Skill Gem / Spirit Gem / Support Gem 階級與技能資料</a></li>
+        <li><a href="https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide" target="_blank" rel="noopener noreferrer">Mobalytics — Raxxanterax's 1.0 Plant Oracle Druid Leveling Build Guide</a>（2026-12-11）</li>
+        <li><a href="https://mobalytics.gg/poe-2/builds/plant-oracle-druid" target="_blank" rel="noopener noreferrer">Mobalytics — Scorp's 1.0 Ultimate Plants Leveling Build</a>（2026-12-11）</li>
+        <li><a href="https://mobalytics.gg/poe-2/guides/respec-ascendancy" target="_blank" rel="noopener noreferrer">Mobalytics — Can You Change Ascendancy in PoE 2? (1.0)</a></li>
+        <li><a href="https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign" target="_blank" rel="noopener noreferrer">Maxroll — Permanent Stats From The Campaign (PoE 2 1.0 永久精魂與天賦獎勵清單)</a></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
