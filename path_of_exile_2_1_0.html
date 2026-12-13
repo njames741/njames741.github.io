@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path of Exile 2 (1.0) 破到哪看到哪：六章拓荒順路攻略</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian + Gaming Reference · full-bleed dark slate hero band · TOC -> Compact 6-Act Overview -> Self-contained Acts 1-6 (inline Resistance Prep + Route + Inline Choices) -> Traditional Chinese Bug Guide -> Quick Tips -> Sources · Plus Jakarta Sans + Noto Sans TC + JetBrains Mono · Crisp Gallery White (#FFFFFF) + Deep Slate Hero (#0F172A) + Semantic Color-Coded Accents · 0px radius · zero images/SVGs (user preference) · 2 open tables */
+
+    :root {
+      --paper: #FFFFFF;
+      --band-bg: #0F172A;
+      --band-ink: #F8FAFC;
+      --band-mute: #CBD5E1;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --hair-light: #E2E8F0;
+
+      /* Semantic color-coding (AAA 7:1 text variants + crisp accent bars) */
+      --spirit: #6D28D9;
+      --spirit-bg: #F5F3FF;
+      --spirit-text: #4C1D95;
+
+      --passive: #B45309;
+      --passive-bg: #FFFBEB;
+      --passive-text: #78350F;
+
+      --stat: #047857;
+      --stat-bg: #ECFDF5;
+      --stat-text: #064E3B;
+
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-text: #7F1D1D;
+
+      --util: #0369A1;
+      --util-bg: #F0F9FF;
+      --util-text: #0C4A6E;
+
+      --prep: #0F766E;
+      --prep-bg: #F0FDFA;
+      --prep-text: #134E4A;
+
+      --accent: #0369A1;
+      --accent-text: #0C4A6E;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 var(--pad-x) 92px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-bleed Hero Band (max 1 band) */
+    .hero-band {
+      background: var(--band-bg);
+      color: var(--band-ink);
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 52px var(--pad-x) 44px;
+      border-bottom: 4px solid var(--passive);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+      color: var(--band-ink);
+    }
+
+    .deck {
+      margin: 0 0 24px;
+      max-width: 70ch;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--band-mute);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid #334155;
+    }
+
+    .stat-num {
+      font-family: "Plus Jakarta Sans", "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+
+    .stat-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--band-mute);
+      line-height: 1.45;
+    }
+
+    /* Clickable TOC bar */
+    .toc-nav {
+      margin-top: 28px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hair);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .toc-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .toc-nav a {
+      color: var(--accent-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: var(--util-bg);
+      border-left: 3px solid var(--util);
+      transition: background 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      background: #E0F2FE;
+      text-decoration: underline;
+    }
+
+    .toc-nav a.toc-warn {
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    .toc-nav a.toc-warn:hover {
+      background: #FEE2E2;
+    }
+
+    /* Color legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hair-light);
+      font-size: 13px;
+      color: var(--ink2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .sw-prep { background: var(--prep); }
+    .sw-spirit { background: var(--spirit); }
+    .sw-passive { background: var(--passive); }
+    .sw-stat { background: var(--stat); }
+    .sw-danger { background: var(--danger); }
+    .sw-util { background: var(--util); }
+
+    /* Sections */
+    section {
+      margin-top: 56px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--ink2);
+      max-width: 70ch;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-band strong {
+      color: #FFFFFF;
+    }
+
+    code, .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Open highlight strips (left accent bar, zero card box) */
+    .verdict-strip {
+      margin: 20px 0 0;
+      padding: 14px 20px;
+      border-left: 4px solid var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .verdict-strip p {
+      margin: 0;
+      max-width: none;
+      color: var(--danger-text);
+      font-size: 15px;
+    }
+
+    .tip-strip {
+      margin: 20px 0 0;
+      padding: 14px 20px;
+      border-left: 4px solid var(--util);
+      background: var(--util-bg);
+    }
+
+    .tip-strip p {
+      margin: 0;
+      max-width: none;
+      color: var(--util-text);
+      font-size: 15px;
+    }
+
+    /* Open Tables (max 2 in this report, no zebra stripes) */
+    .table-wrap {
+      margin-top: 18px;
+      overflow: visible;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    thead th {
+      text-align: left;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--hair-light);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .num-cell {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    /* Inline Semantic Badges (AAA 7:1 contrast) */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      vertical-align: baseline;
+    }
+
+    .tag-spirit {
+      background: var(--spirit-bg);
+      color: var(--spirit-text);
+      border-left: 3px solid var(--spirit);
+    }
+
+    .tag-passive {
+      background: var(--passive-bg);
+      color: var(--passive-text);
+      border-left: 3px solid var(--passive);
+    }
+
+    .tag-stat {
+      background: var(--stat-bg);
+      color: var(--stat-text);
+      border-left: 3px solid var(--stat);
+    }
+
+    .tag-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-left: 3px solid var(--danger);
+    }
+
+    .tag-util {
+      background: var(--util-bg);
+      color: var(--util-text);
+      border-left: 3px solid var(--util);
+    }
+
+    .tag-prep {
+      background: var(--prep-bg);
+      color: var(--prep-text);
+      border-left: 3px solid var(--prep);
+    }
+
+    /* Act Blocks (self-contained: header + resistance prep strip + route list + inline choices) */
+    .act-block {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 4px solid var(--ink);
+    }
+
+    .act-1 { border-top-color: #0369A1; }
+    .act-2 { border-top-color: #B45309; }
+    .act-3 { border-top-color: #047857; }
+    .act-4 { border-top-color: #0F766E; }
+    .act-5 { border-top-color: #6D28D9; }
+    .act-6 { border-top-color: #B91C1C; }
+
+    .act-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin-bottom: 12px;
+    }
+
+    .act-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .act-meta {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    /* Inline Resistance & Gear Prep Strip per Act */
+    .prep-strip {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 8px 20px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: var(--prep-bg);
+      border-left: 4px solid var(--prep);
+      align-items: baseline;
+    }
+
+    .prep-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--prep-text);
+      white-space: nowrap;
+    }
+
+    .prep-body {
+      font-size: 14.5px;
+      color: var(--prep-text);
+      line-height: 1.55;
+    }
+
+    .prep-body strong {
+      color: var(--prep-text);
+    }
+
+    /* Route Checklist */
+    .route-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .route-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px 24px;
+      padding: 12px 12px 12px 14px;
+      border-bottom: 1px solid var(--hair-light);
+      border-left: 4px solid var(--hair);
+      align-items: baseline;
+    }
+
+    .route-item.is-spirit { border-left-color: var(--spirit); background: #FAF8FF; }
+    .route-item.is-passive { border-left-color: var(--passive); }
+    .route-item.is-stat { border-left-color: var(--stat); }
+    .route-item.is-danger { border-left-color: var(--danger); background: #FFF8F8; }
+    .route-item.is-util { border-left-color: var(--util); }
+
+    .zone-name {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .zone-en {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    .route-detail {
+      color: var(--ink2);
+      font-size: 15px;
+    }
+
+    .route-detail .tag {
+      margin-right: 6px;
+    }
+
+    /* Inline Choice Guide inside the exact Act/Zone row */
+    .choice-inline {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--danger);
+      background: #FFFFFF;
+      border-top: 1px solid var(--hair-light);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .choice-inline.is-swappable {
+      border-left-color: var(--stat);
+      background: #F8FFFC;
+    }
+
+    .choice-row {
+      margin: 4px 0;
+      color: var(--ink2);
+    }
+
+    .choice-pick {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--hair);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .choice-warn {
+      margin-top: 6px;
+      color: var(--danger-text);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* 2-column open strip for quick tips */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .split-col ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--ink2);
+    }
+
+    .split-col li {
+      margin-bottom: 8px;
+    }
+
+    /* Sources list */
+    .sources-list {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      font-size: 14px;
+      color: var(--ink2);
+    }
+
+    .sources-list li {
+      margin-bottom: 6px;
+    }
+
+    @media screen and (max-width: 780px) {
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .prep-strip,
+      .route-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+      .route-item, .prep-strip, .choice-inline, .hero-stats, .split-grid { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-bleed Hero Band -->
+  <header class="hero-band">
+    <div class="hero-inner">
+      <h1>PoE 2 1.0 六章拓荒順路速查（破到哪看到哪）</h1>
+      <p class="deck">
+        適用 2026 年 12 月 11 日正式上市的 <strong>1.0.0 版本（Conquerors of Wraeclast 賽季）</strong>。完整六大章節取代舊版間章，每一章開頭直接標出<strong>該章抗性準備</strong>，並在對應地圖內嵌<strong>必拿獎勵與抉擇推薦</strong>，推圖時不用上下來回翻表。
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">Act 1–6</div>
+          <div class="stat-desc">完整六章（Lv 1–64），每過一章全元素抗 -10%（通關累計 -60%）</div>
+        </div>
+        <div>
+          <div class="stat-num">+100 精魂</div>
+          <div class="stat-desc">Act 1 (+30)、Act 3 (+30)、Act 5 枯萎地穴 (+40) 絕對必拿</div>
+        </div>
+        <div>
+          <div class="stat-num">3 處鎖死</div>
+          <div class="stat-desc">Act 3 劇毒藥水、Act 4 刺青與鯊魚鰭，1.0 仍無法反悔重選</div>
+        </div>
+        <div>
+          <div class="stat-num">繁中仍須防雷</div>
+          <div class="stat-desc">劇毒藥水舊錯譯已修，但 1.0 仍有漏譯、ERROR 與換界石階級錯位</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clickable Table of Contents -->
+  <nav class="toc-nav" aria-label="章節快速跳轉">
+    <span class="toc-label">推到哪點哪：</span>
+    <a href="#act1">Act 1 奧格姆</a>
+    <a href="#act2">Act 2 沙漠</a>
+    <a href="#act3">Act 3 叢林</a>
+    <a href="#act4">Act 4 群島</a>
+    <a href="#act5">Act 5 奧瑞亞(新)</a>
+    <a href="#act6">Act 6 夢境(新)</a>
+    <a href="#zh-bugs" class="toc-warn">國際服繁中 Bug</a>
+    <a href="#overview">六章總覽</a>
+  </nav>
+
+  <!-- Semantic Color Legend -->
+  <div class="legend-strip" aria-label="色塊分類說明">
+    <span class="legend-item"><span class="swatch sw-prep"></span>青綠：該章抗性與尾王準備</span>
+    <span class="legend-item"><span class="swatch sw-spirit"></span>紫色：永久精魂（必拿）</span>
+    <span class="legend-item"><span class="swatch sw-passive"></span>琥珀金：天賦點 / 昇華試煉</span>
+    <span class="legend-item"><span class="swatch sw-stat"></span>深綠：永久抗性 / 血魔 / 可更換抉擇</span>
+    <span class="legend-item"><span class="swatch sw-danger"></span>赤紅：永久鎖死抉擇 / 翻譯防雷</span>
+    <span class="legend-item"><span class="swatch sw-util"></span>青藍：功能台解鎖 / 免費通貨</span>
+  </div>
+
+  <main>
+
+    <!-- Main Play-As-You-Go Section: Acts 1 to 6 -->
+    <section id="route" style="margin-top: 32px;">
+
+      <!-- ACT 1 -->
+      <div class="act-block act-1" id="act1" style="margin-top: 12px;">
+        <div class="act-header">
+          <h2 class="act-title">Act 1｜奧格姆領地</h2>
+          <span class="act-meta">Lv 1–15 · 城鎮：皆伐營地 · 尾王：吉恩諾伯爵</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>優先撐冰冷抗性（Cold）</strong>（尾王吉恩諾伯爵主打冰傷與物理流血）。先在皆伐拿永久 +10% 冰抗，進宅第前盡量透過藍寶石戒指、冰抗符文或解凍護符把冰抗拉高，體感難度差非常多。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-stat">
+            <div class="zone-name">皆伐<span class="zone-en">Clearfell</span></div>
+            <div class="route-detail"><span class="tag tag-stat">+10% 冰冷抗性</span> 擊殺選修王 <strong>腐敗獸群・貝伊拉 (Beira)</strong>。順路解救賽季 NPC 瓦里克 (Varric) 啟動 1.0 賽季補給箱。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">獵場<span class="zone-en">Hunting Grounds</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 擊殺 <strong>鴉鈴 (The Crowbell)</strong>。此區上方直通「弗雷索恩」，務必順路進去別走過頭。</div>
+          </li>
+          <li class="route-item is-spirit">
+            <div class="zone-name">弗雷索恩（選修）<span class="zone-en">Freythorn</span></div>
+            <div class="route-detail"><span class="tag tag-spirit">+30 精魂</span> 清完 3 座小祭壇與大祭壇擊殺 <strong>迷霧之王 (The King in the Mists)</strong>，右鍵消耗「寶石綻放頭骨」並拿 Lv4 精魂寶石。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">奧格姆農地<span class="zone-en">Ogham Farmlands</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 進烏娜小屋撿 <strong>烏娜的魯特琴 (Una's Lute)</strong>，回城交給烏娜。</div>
+          </li>
+          <li class="route-item is-util">
+            <div class="zone-name">奧格姆村<span class="zone-en">Ogham Village</span></div>
+            <div class="route-detail"><span class="tag tag-util">解鎖回收台</span> 撿取 <strong>倫利的鍛造工具 (Smithing Tools)</strong>（1.0 在皆伐治好黑衣幽魂後即可提前接任務）。解鎖後有品質裝備一律拿去拆磨刀石／護甲片。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">奧格姆宅第<span class="zone-en">Ogham Manor</span></div>
+            <div class="route-detail"><span class="tag tag-stat">+20 最大生命</span> 在教堂擊殺選修王 <strong>存活儀式・燭光 (Candlemass)</strong> 吃精華；最後擊殺尾王吉恩諾伯爵進 Act 2。</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ACT 2 -->
+      <div class="act-block act-2" id="act2">
+        <div class="act-header">
+          <h2 class="act-title">Act 2｜瓦斯堤里沙漠</h2>
+          <span class="act-meta">Lv 16–31 · 城鎮：阿杜拉商隊 · 尾王：賈嫚拉（無畏艦）</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>過章節全元素抗 -10%；本章優先撐滿閃電抗性（Lightning）＋ 備妥基礎火抗與回血藥劑</strong>。尾王賈嫚拉以高壓電傷與物理斬擊為主（弱冰），進無畏艦前務必先去戴斯哈尖塔拿永久 +10% 電抗、插電抗符文並塞滿護符欄。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-passive">
+            <div class="zone-name">叛徒之路<span class="zone-en">Traitor's Passage</span></div>
+            <div class="route-detail"><span class="tag tag-passive">第 1 次昇華</span> 擊殺 <strong>叛徒芭芭拉 (Balbala)</strong> 拿巨靈之幣，前往絲克瑪試煉（Lv22）完成一昇。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">凱斯<span class="zone-en">Keth</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 擊殺 <strong>異界干擾女王・卡巴拉 (Kabala)</strong>；此區小怪隨機掉落 <strong>卡巴拉氏族聖物</strong>，務必撿起。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">骨坑 → 泰坦之谷<span class="zone-en">The Bone Pits → Valley of the Titans</span></div>
+            <div class="route-detail">
+              <span class="tag tag-stat">+1 護符欄位</span> <span class="tag tag-stat">可隨時免費更換</span> 在骨坑刷怪撿 <strong>太陽氏族聖物</strong>，帶兩塊聖物回泰坦之谷傳點旁祭壇放入解鎖護符欄與二選一加成：
+              <div class="choice-inline is-swappable">
+                <div class="choice-row"><strong>① 護符充能獲取 +30%</strong> ｜ <strong>② 藥劑魔力恢復 +15%</strong></div>
+                <div class="choice-pick">推薦：拓荒前期缺魔先選 <strong>② 藥劑回魔</strong>；進異界或魔力夠用後，隨時回傳點旁祭壇改選 <strong>① 護符充能</strong>（1.0 最多可開到 6 格護符，後期價值更高）。</div>
+              </div>
+            </div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">戴斯哈<span class="zone-en">Deshar</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 找戰死部下屍體撿 <strong>最後的信 (Final Letter)</strong>，回城交給夏布林 (Shambrin)。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">戴斯哈尖塔<span class="zone-en">The Spires of Deshar</span></div>
+            <div class="route-detail"><span class="tag tag-stat">+10% 閃電抗性</span> 互動 <strong>卡洛翰的姊妹 (Sisters of Garukhan)</strong> 石像神龕拿電抗；補好電抗後上無畏艦擊殺尾王賈嫚拉。</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ACT 3 -->
+      <div class="act-block act-3" id="act3">
+        <div class="act-header">
+          <h2 class="act-title">Act 3｜瓦爾叢林</h2>
+          <span class="act-meta">Lv 33–45 · 城鎮：金字塔營地 · 尾王：多里亞尼</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>過章節累計全元素抗 -20%；本章優先撐火焰抗性（Fire）＋ 備妥混沌／毒素防護</strong>。打奧札爾的毒蛇納普阿齊 (Viper Napuatzi) 吃重毒與混傷（帶解毒護符或混抗）；進尾王多里亞尼前先在機械迷城拿 +10% 火抗並顧好電抗。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-util">
+            <div class="zone-name">風沙沼澤<span class="zone-en">Sandswept Marsh</span></div>
+            <div class="route-detail"><span class="tag tag-util">免費工匠石</span> 找到阿札克薩滿營地打開籃子，白嫖 1 顆低階工匠石（開三孔大幅提升拓荒輸出）。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">叢林遺跡<span class="zone-en">Jungle Ruins</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 擊殺 <strong>神威銀拳 (Mighty Silverfist)</strong>。</div>
+          </li>
+          <li class="route-item is-danger">
+            <div class="zone-name">劇毒墓穴<span class="zone-en">Venom Crypts</span></div>
+            <div class="route-detail">
+              <span class="tag tag-danger">永久鎖死不可更改</span> 撿取 <strong>屍蛇毒液</strong> 回城交給瑟維 (Servi) 進行劇毒藥水三選一：
+              <div class="choice-inline">
+                <div class="choice-row"><strong>① 岩石 (Stone)：+25% 暈眩門檻</strong> ｜ <strong>② 帷幕 (Veil)：+30% 元素異常門檻</strong> ｜ <strong>③ 明晰 (Clarity)：+25% 魔力回復率</strong></div>
+                <div class="choice-pick">推薦：<strong>絕大多數流派首選 ① 暈眩門檻</strong>（PoE 2 被打暈最容易暴斃，ES／遠程流派幾乎必拿）；僅重度堆魔／極缺魔流派選 <strong>③ 魔力回復率</strong>；怕冰凍感電次選 ②。</div>
+                <div class="choice-warn">繁中防雷提醒：舊版曾把 ② 誤譯為「技能速度」，雖已修正但因永久鎖死，點下去前務必確認字面為「暈眩 / 元素異常 / 魔力回復」，有異狀直接切英文再選！</div>
+              </div>
+            </div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">奇美拉濕地<span class="zone-en">Chimeral Wetlands</span></div>
+            <div class="route-detail"><span class="tag tag-passive">第 2 次昇華</span> 擊殺奇美拉取得刻印通牒，前往混沌神殿（Lv38，四關試煉）完成二昇。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">吉卡尼機械迷城<span class="zone-en">Jiquani's Machinarium</span></div>
+            <div class="route-detail"><span class="tag tag-stat">+10% 火焰抗性</span> 擊殺選修王 <strong>遺忘的黑顎 (Blackjaw)</strong>。</div>
+          </li>
+          <li class="route-item is-spirit">
+            <div class="zone-name">阿札克泥沼<span class="zone-en">The Azak Bog</span></div>
+            <div class="route-detail"><span class="tag tag-spirit">+30 精魂</span> 擊殺 <strong>沼澤女巫・伊格納杜克 (Ignagduk)</strong>，右鍵消耗「寶石腐朽頭骨」（累計 60 精魂）。</div>
+          </li>
+          <li class="route-item is-util">
+            <div class="zone-name">熔火寶庫<span class="zone-en">The Molten Vault</span></div>
+            <div class="route-detail"><span class="tag tag-util">解鎖重鑄台</span> 擊殺鍛造大師 Mektul 回城回報奧斯華，解鎖三合一重鑄台。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">奧札爾 → 阿戈拉<span class="zone-en">Utzaal → Aggorat</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 刷怪掉落 <strong>犧牲之心 (Sacrificial Heart)</strong>，在阿戈拉血祭壇放上並以匕首刺穿；隨後進黑暗密室擊殺尾王多里亞尼。</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ACT 4 -->
+      <div class="act-block act-4" id="act4">
+        <div class="act-header">
+          <h2 class="act-title">Act 4｜卡魯群島（推薦順路航行順序）</h2>
+          <span class="act-meta">Lv 46–53 · 城鎮：金斯馬奇 · 尾王：塔瓦凱</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>過章節累計全元素抗 -30%；本章重點為混沌抗性（Chaos）＋ 跑速鞋 ＋ 異常護符</strong>。打歌唱洞窟 Diamora 帶<strong>解凍護符與冰抗</strong>；打白銀亞馬 (Yama) 吃重物理與混傷且需要<strong>高跑速鞋</strong>跑柱子；打阿拉斯塔 Torvian 與尾王塔瓦凱備好<strong>火抗、防流血與穩定回血手段</strong>。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-util">
+            <div class="zone-name">血親之島<span class="zone-en">Isle of Kin</span></div>
+            <div class="route-detail"><span class="tag tag-util">工匠石 / 高階符文</span> 摸化石區拿低階工匠石；選修王盲眼巨獸掉空白高階符文（找丹尼格換指定符文）。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">凱奇灣 → 旅程終點<span class="zone-en">Kedge Bay → Journey's End</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 擊殺哈特林船長與恐懼具象 (Omniphobia) 後，回城找圖金 (Tujen) 領天賦點與未切割技能寶石。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">廢棄監獄<span class="zone-en">Abandoned Prison</span></div>
+            <div class="route-detail">
+              <span class="tag tag-stat">藥劑恢復 +30%</span> <span class="tag tag-stat">可隨時免費更換</span> 在教堂找 <strong>正義女神 (Goddess of Justice)</strong> 二選一：
+              <div class="choice-inline is-swappable">
+                <div class="choice-row"><strong>① 生命藥劑恢復 +30%</strong> ｜ <strong>② 魔力藥劑恢復 +30%</strong></div>
+                <div class="choice-pick">推薦：血量／近戰流選 <strong>① 血水</strong>，高耗魔法系選 <strong>② 魔水</strong>；隨時可回教堂免費切換。</div>
+              </div>
+            </div>
+          </li>
+          <li class="route-item is-danger">
+            <div class="zone-name">瓦卡帕努島 → 歌唱洞窟<span class="zone-en">Whakapanu Island → Singing Caverns</span></div>
+            <div class="route-detail">
+              <span class="tag tag-danger">永久鎖死不可更改</span> 擊殺選修王 <strong>大白鯊 (Great White One)</strong> 撿鯊魚鰭回碼頭找 Kaimana 選防禦課程；洞窟打完 Diamora 記得救出籠中 Matiki 解鎖下一座島。
+              <div class="choice-inline">
+                <div class="choice-row"><strong>① 卡歐姆課程 (Kaom)：+30% 護甲、閃避與能量護盾</strong><br><strong>② 拉奇亞塔課程 (Rakiata)：護甲套用元素傷 / 閃避獲得偏斜 / 加快 ES 充能</strong></div>
+                <div class="choice-pick">推薦：<strong>最穩健通用首選 ① 卡歐姆課程</strong>（直接放大基礎三防池，任何流派都受益）；僅特定高投資護甲轉元素或純充能 ES 玩法選 ②。</div>
+              </div>
+            </div>
+          </li>
+          <li class="route-item is-danger">
+            <div class="zone-name">希涅寇拉之眼 → 亡者大廳<span class="zone-en">Eye of Hinekora → Halls of the Dead</span></div>
+            <div class="route-detail">
+              <span class="tag tag-danger">3 刺青永久鎖死</span> <span class="tag tag-stat">+5% 最大魔力</span> <span class="tag tag-passive">+2 天賦點</span>
+              依序完成三座試煉領刺青 → 尾端傳點旁「靜謐大廳 (Silent Hall)」互動拿 <strong>+5% 最大魔力</strong> → 擊殺白銀亞馬 (Yama) 拿銀幣進先祖試煉找納瓦利領天賦點。
+              <div class="choice-inline">
+                <div class="choice-row"><strong>Tawhoa：</strong>+5 敏 或 +5% 電抗 ｜ <strong>Tasalio：</strong>+5 智 或 +5% 冰抗 ｜ <strong>Ngamahu：</strong>+5 力 或 +5% 火抗</div>
+                <div class="choice-pick">推薦：<strong>一般流派強烈建議三座全選 +5% 單抗</strong>（後面 Act 5–6 與異界降抗懲罰極高，省裝備詞綴價值最大）；僅在卡死裝備／寶石屬性門檻或堆屬性流派時選 +5 屬性。</div>
+              </div>
+            </div>
+          </li>
+          <li class="route-item is-util">
+            <div class="zone-name">阿拉斯塔 → 恩加卡努<span class="zone-en">Arastas → Ngakanu</span></div>
+            <div class="route-detail"><span class="tag tag-util">免費 3 富豪 + 3 崇高</span> 在阿拉斯塔順手敲響晨鐘與暮鐘白嫖 6 顆通貨；最後在部落之心擊殺尾王塔瓦凱前往 Act 5。</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ACT 5 -->
+      <div class="act-block act-5" id="act5">
+        <div class="act-header">
+          <h2 class="act-title">Act 5｜奧瑞亞（1.0 全新章節）</h2>
+          <span class="act-meta">Lv 54–60 · 城鎮：藏身處 (The Hideaway) · 17 張地圖 · 尾王：救世主魯梅里烏斯</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>過章節累計全元素抗 -40%；本章起務必把三元素抗拉高（盡量往 60%–75% 靠）並帶 20%–30% 混沌抗性</strong>。奧瑞亞貧民窟與暮光秩序邪教徒混傷與元素爆發高，若抗性掉到負數極易被白怪群秒殺；進門前先在城鎮把裝備符文與抗性戒指換齊。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-spirit">
+            <div class="zone-name">枯萎地穴（選修）<span class="zone-en">Blighted Crypt (Lv 58)</span></div>
+            <div class="route-detail"><span class="tag tag-spirit">+40 精魂</span> 完成選修支線 <code>The Blighted</code> 並擊殺 Heart of the Blight，取得 <strong>寶石殼頭骨 (Gemcrust Skull)</strong>（原間章 3 的 +40 精魂已移至此處，全劇情精魂補滿 100）。</div>
+          </li>
+          <li class="route-item is-stat">
+            <div class="zone-name">水井補給支線<span class="zone-en">Restoring the Supply</span></div>
+            <div class="route-detail"><span class="tag tag-stat">+5% 最大生命</span> 完成 Elwynian 與水井支線，飲用神秘藥瓶 (Mysterious Vial) 獲得永久最大生命加成。</div>
+          </li>
+          <li class="route-item is-passive">
+            <div class="zone-name">親愛的維羅妮卡支線<span class="zone-en">Dear Veronica</span></div>
+            <div class="route-detail"><span class="tag tag-passive">+2 天賦點</span> 召喚 Cedrus 完成支線取得專精之書。</div>
+          </li>
+          <li class="route-item is-util">
+            <div class="zone-name">救世主廣場（尾王）<span class="zone-en">Square of the Saviour (Lv 60)</span></div>
+            <div class="route-detail"><span class="tag tag-util">開服推圖提示</span> 擊殺 <strong>救世主魯梅里烏斯 (Lumerius)</strong> 通關（1.0 劇情中沒有奇塔弗王戰）。跑貧民窟、富人莊園、神殿區與大競技場時，留意大地圖帶 <strong>+ 號</strong>圖示與選修圖（如 <code>Den of Pleasure</code>）確認不漏獎勵。</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ACT 6 -->
+      <div class="act-block act-6" id="act6">
+        <div class="act-header">
+          <h2 class="act-title">Act 6｜夢境與巨獸（1.0 全新終章）</h2>
+          <span class="act-meta">Lv 61–64 · 城鎮：殘存之地 · 7 張地圖 · 最終王：巨獸 (The Beast)</span>
+        </div>
+
+        <div class="prep-strip">
+          <div class="prep-label">本章抗性與準備</div>
+          <div class="prep-body">
+            <strong>過章節累計全元素抗 -50%（通關進異界為 -60%）；建議進最終戰前「三元素抗滿 75%」＋ 至少 2,500 以上有效血盾池 ＋ 洗出解流血／解暈生命藥劑</strong>。狹窄走廊與環境傷害多，切忌負抗硬扛。
+          </div>
+        </div>
+
+        <ul class="route-list">
+          <li class="route-item is-util">
+            <div class="zone-name">腐化荒原 → 四大夢境<span class="zone-en">Corrupted Expanse → 4 Dreams (Lv 61–63)</span></div>
+            <div class="route-detail"><span class="tag tag-util">緊湊終章</span> 依序進入阿薩拉、多里亞尼、塔瓦凱（Lv61）與奧莉安娜（Lv63）四場夢境完成解救任務，路線單純無複雜繞路。</div>
+          </li>
+          <li class="route-item is-danger">
+            <div class="zone-name">巨獸領域 → 夢魘核心<span class="zone-en">Domain of the Beast → Nexus of Nightmare (Lv 64)</span></div>
+            <div class="route-detail"><span class="tag tag-danger">最終決戰</span> 擊殺最終頭目 <strong>巨獸 (The Beast)</strong> 即完成六章主線，直接銜接 1.0 異界終局與賽季勢力選擇（Act 5–6 沒有新昇華試煉，三、四昇皆在異界完成）。</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section: Traditional Chinese Localization Bugs (Table 1 of 2) -->
+    <section id="zh-bugs">
+      <h2>國際服繁體中文顯示 Bug 實況與避雷對策</h2>
+      <p>
+        搶先體驗最著名的「顯示與實效不符」重災區是 <strong>Act 3 劇毒藥水</strong>（舊版誤將異常門檻翻成技能速度），該處雖已修正，但截至 2026 年 12 月 1.0 上線，<strong>國際服官方繁中仍有多類會影響刷圖與配裝判斷的顯示錯誤</strong>：
+      </p>
+
+      <div class="verdict-strip">
+        <p>
+          <strong>零風險避雷守則：</strong>點擊 Act 3 劇毒藥水、Act 4 刺青與鯊魚鰭等<strong>不可逆獎勵</strong>前，若中文描述怪異請先切英文核對；進異界刷 T6–T10 換界石時，務必改看<strong>怪物等級（Area Level）</strong>而非中文階級名稱。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>問題類型</th>
+              <th>實際遊戲內狀況</th>
+              <th>影響程度</th>
+              <th>對應處理方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Act 3 劇毒藥水錯譯</strong></td>
+              <td>早期誤顯示「技能速度」，後續版本已修正為暈眩門檻／元素異常門檻／魔力回復率</td>
+              <td><span class="tag tag-stat">已修正須複核</span></td>
+              <td>領取前對照本頁 Act 3 區段確認字面，有異狀即切英文介面核對。</td>
+            </tr>
+            <tr>
+              <td><strong>換界石階級錯位</strong></td>
+              <td>繁中資料缺漏導致 <strong>T6–T10 地圖名稱錯位顯示成「階級 1–5」</strong></td>
+              <td><span class="tag tag-danger">高風險踩雷</span></td>
+              <td>刷圖只認<strong>怪物等級</strong>，避免誤把 T6 當 T1 進場暴斃。</td>
+            </tr>
+            <tr>
+              <td><strong>#ERROR! 與數值錯位</strong></td>
+              <td>部分詞綴（如信仰稜鏡、地圖怪物抗性）顯示 <code>#ERROR!</code>，或百分比遺漏、低血藥劑語序倒裝</td>
+              <td><span class="tag tag-danger">中～高風險</span></td>
+              <td>看到 <code>#ERROR!</code> 或語意不通時，切英文或查 <code>poe2db</code> 確認真實詞綴。</td>
+            </tr>
+            <tr>
+              <td><strong>大段漏譯與連結失效</strong></td>
+              <td>異界天賦樹、碑牌 (Tablet)、新輔助寶石常整段顯示英文，或 Tooltip 點不開</td>
+              <td><span class="tag tag-util">影響閱讀</span></td>
+              <td>不影響實際數值生效；巴哈 PoE 2 板有玩家維護的 1.0 一鍵繁中修正補丁（12/12 已更新），但修改 <code>Content.ggpk</code> 屬改檔行為，需自行評估風險。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section: Compact 6-Act Overview + Speed Tips (Table 2 of 2) -->
+    <section id="overview">
+      <h2>六章速查總覽與拓荒提速習慣</h2>
+      <p>
+        1.0 移除舊版 3 個間章與奇瑪七柱祝福，改為完整六章直通異界。新賽季補給箱在每張圖都會出現，想衝進度可順手開就好，不用在低等圖戀戰。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>章節</th>
+              <th>區域等級</th>
+              <th>抗性扣減</th>
+              <th>本章必補抗性重點</th>
+              <th>永久戰力重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Act 1</strong></td>
+              <td class="num-cell">Lv 1–15</td>
+              <td class="num-cell">0%</td>
+              <td>冰冷抗性（吉恩諾）</td>
+              <td><span class="tag tag-spirit">+30 精魂</span> <span class="tag tag-passive">+4 天賦</span> <span class="tag tag-stat">+10% 冰抗 / +20 血</span></td>
+            </tr>
+            <tr>
+              <td><strong>Act 2</strong></td>
+              <td class="num-cell">Lv 16–31</td>
+              <td class="num-cell">-10%</td>
+              <td>閃電抗性（賈嫚拉）</td>
+              <td><span class="tag tag-passive">+4 天賦 / 1 昇</span> <span class="tag tag-stat">+10% 電抗 / +1 護符欄</span></td>
+            </tr>
+            <tr>
+              <td><strong>Act 3</strong></td>
+              <td class="num-cell">Lv 33–45</td>
+              <td class="num-cell">-20%</td>
+              <td>火焰＋混沌（毒蛇／多里亞尼）</td>
+              <td><span class="tag tag-spirit">+30 精魂</span> <span class="tag tag-passive">+4 天賦 / 2 昇</span> <span class="tag tag-stat">+10% 火抗</span> <span class="tag tag-danger">劇毒藥水</span></td>
+            </tr>
+            <tr>
+              <td><strong>Act 4</strong></td>
+              <td class="num-cell">Lv 46–53</td>
+              <td class="num-cell">-30%</td>
+              <td>混沌＋解凍＋火抗＋跑速鞋</td>
+              <td><span class="tag tag-passive">+4 天賦</span> <span class="tag tag-stat">+5% 魔 / 藥劑+30%</span> <span class="tag tag-danger">3 刺青 / 鯊魚鰭</span></td>
+            </tr>
+            <tr>
+              <td><strong>Act 5</strong></td>
+              <td class="num-cell">Lv 54–60</td>
+              <td class="num-cell">-40%</td>
+              <td>三元素抗拉高＋20–30% 混抗</td>
+              <td><span class="tag tag-spirit">+40 精魂</span> <span class="tag tag-passive">+2 天賦以上</span> <span class="tag tag-stat">+5% 生命</span></td>
+            </tr>
+            <tr>
+              <td><strong>Act 6</strong></td>
+              <td class="num-cell">Lv 61–64</td>
+              <td class="num-cell">-50% → -60%</td>
+              <td>三抗滿 75%＋2500+ 有效血盾</td>
+              <td>四大夢境直推巨獸，通關直進異界</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid">
+        <div class="split-col">
+          <h3>城鎮與裝備順手動作</h3>
+          <ul>
+            <li><strong>每升一等逛一次商店</strong>：優先找跑速鞋、高點傷／法術等級武器與補抗裝。</li>
+            <li><strong>品質裝備進回收台</strong>：磨刀石與護甲片留著強化主力裝；無品質黃裝找黑衣幽魂免費鑑定後賣金幣。</li>
+            <li><strong>善用大地圖城鎮圖示</strong>：直接傳回城鎮免跑傳送點，省下大量時間。</li>
+          </ul>
+        </div>
+        <div class="split-col">
+          <h3>1.0 系統小提醒</h3>
+          <ul>
+            <li><strong>善用 1.0 護符與藥劑強化</strong>：護符上限已開放至最多 6 格，打王前把解凍／解毒／抗性護符塞滿。</li>
+            <li><strong>技能隨時找黑衣幽魂重塑</strong>：拓荒期想換技能可直接花金幣重塑寶石。</li>
+            <li><strong>Act 5–6 清掉帶「+」號圖示</strong>：1.0 剛上線，大地圖上有「+」號的支線都代表永久獎勵，順路打掉不留遺憾。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section id="sources">
+      <h2>資料來源</h2>
+      <ol class="sources-list">
+        <li><a href="https://store.steampowered.com/news/app/2694490/view/698783137904199598" target="_blank" rel="noopener noreferrer">Path of Exile 2: 1.0 Full Release FAQ — Steam News (2026-12-07)</a></li>
+        <li><a href="https://outputlag.com/guides/path-of-exile-2-1-0-campaign-acts-zones-bosses/" target="_blank" rel="noopener noreferrer">PoE2 1.0 Campaign: All 6 Acts, Zones, Bosses, Levels — Output Lag (2026-12-12)</a></li>
+        <li><a href="https://outputlag.com/guides/path-of-exile-2-how-to-increase-spirit-1-0/" target="_blank" rel="noopener noreferrer">Path of Exile 2 Spirit Guide: How to Increase Spirit in 1.0 — Output Lag (2026-12-12)</a></li>
+        <li><a href="https://conquestcapped.com/guides/path-of-exile-2/campaign/" target="_blank" rel="noopener noreferrer">PoE 2 Campaign Guide — All 6 Acts, Rewards &amp; Trials in 1.0 — ConquestCapped (2026-12-11)</a></li>
+        <li><a href="https://conquestcapped.com/guides/path-of-exile-2/act-4/" target="_blank" rel="noopener noreferrer">PoE 2 Act 4 Guide — Island Route, Rewards &amp; Bosses — ConquestCapped (2026-12-12)</a></li>
+        <li><a href="https://conquestcapped.com/guides/path-of-exile-2/jamanra/" target="_blank" rel="noopener noreferrer">PoE 2 Jamanra, the Abomination Boss Guide — ConquestCapped (2026-12-12)</a></li>
+        <li><a href="https://www.mtmmo.com/news/2374--poe-2-10-fast-leveling-campaign--atlas-progression-guide" target="_blank" rel="noopener noreferrer">PoE 2 1.0 Fast Leveling, Campaign &amp; Atlas Progression Guide — Mtmmo (2026-12-07)</a></li>
+        <li><a href="https://forum.gamer.com.tw/C.php?bsn=82273&snA=3232" target="_blank" rel="noopener noreferrer">【工具】PoE2 繁體中文翻譯修正／特效修正補丁（1.0 更新紀錄）— 巴哈姆特 PoE 2 哈啦板 (2026-12-12)</a></li>
+      </ol>
+    </section>
+
+  </main>
+</body>
+</html>
