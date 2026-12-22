@@ -823,8 +823,8 @@
             <div class="vv">Cheap 121 點 → 砍 20 點廢暴傷/純盾</div>
           </div>
           <div class="verdict-box">
-            <div class="vl">衰敗（Corrosion）開關</div>
-            <div class="vv gold">過三昇點「首道毒刺」後才插纏繞</div>
+            <div class="vl">衰敗（Corrosion）與三昇藍點</div>
+            <div class="vv gold">已過三昇：Lv 78 直接點首道毒刺＋風暴之力＋同袍情誼！</div>
           </div>
         </div>
       </div>
@@ -842,38 +842,54 @@
       </div>
 
       <div class="tabs" id="treeTabs">
-        <button class="tab-btn active gold-tab" onclick="switchTab('tree', 't78', this)">⚡ Lv 78 低配雙傳奇主盤（101 點・含紅虛線砍點對照）</button>
-        <button class="tab-btn sky-tab" onclick="switchTab('tree', 't85', this)">🔮 三昇「未見之道」完全體（118 點・四藍圈開衰敗破甲）</button>
-        <button class="tab-btn" onclick="switchTab('tree', 'tasc', this)">🌟 天啟先知（Oracle）1.0 真實昇華順序</button>
+        <button class="tab-btn active sky-tab" onclick="switchTab('tree', 't78_asc3', this)">🔮 Lv 78 三昇「未見之道」101 點主盤（★含首道毒刺＋風暴之力＋同袍情誼）</button>
+        <button class="tab-btn gold-tab" onclick="switchTab('tree', 't78', this)">⚡ Lv 78 二昇過渡盤（101 點・尚未開未見之道用）</button>
+        <button class="tab-btn" onclick="switchTab('tree', 't85', this)">🌟 Lv 90+ 終局完全體（118 點・四藍圈＋夜之噬＋雙防全補滿）</button>
+        <button class="tab-btn" onclick="switchTab('tree', 'tasc', this)">🏛️ 天啟先知（Oracle）1.0 真實昇華順序</button>
       </div>
 
-      <!-- TREE 1: LV 78 (101 PTS) -->
-      <div class="tab-panel active" data-group="tree" data-panel="t78">
-        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'Lv 78 低配雙傳奇主盤（101 點・Cheap 走線免 3D 塗油 × 捕嘯者＋驚懼之拳）')">
-          <img src="assets/plant_oracle_budget/lv78_tree_core.webp" decoding="async" alt="PoE 2 1.0 Lv 78 低配植物天啟先知真實天賦樹（101 點）">
-          <span class="zoom-hint">🔍 點擊全螢幕放大檢視（2400×1480 原圖）</span>
+      <!-- TREE 0 (DEFAULT): LV 78 ASC 3 (101 PTS WITH FIRST STING + POWER OF THE STORM + COMRADERY) -->
+      <div class="tab-panel active" data-group="tree" data-panel="t78_asc3">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'Lv 78 三昇「未見之道」101 點主盤（直接點出首道毒刺＋風暴之力＋同袍情誼！）')">
+          <img src="assets/plant_oracle_budget/lv78_tree_asc3_101.webp" decoding="async" alt="PoE 2 1.0 Lv 78 三昇未見之道 101 點主盤（含首道毒刺、風暴之力、同袍情誼）">
+          <span class="zoom-hint">🔍 點擊全螢幕放大檢視（2400×1480 原圖・已移開全部標註零遮擋）</span>
         </div>
         <div class="tree-toolbar">
           <div style="font-size:13.6px;color:var(--text-2);">
-            <strong>101 點實算構成（Lv 78 = 77 升級＋24 劇情書）：</strong>
-            金色主線 96 點（含 <code>墓園之觸 / 葬骨 / 骨化 / 折磨 / 刀刀見骨 / 冶鍊之意 / 突發升級 / 奧術本質 / 雜草叢生</code>）＋ 左下翠綠 4 點甲盾雙防（<code>自然精華＋森林壁壘</code>）＋ 1 點順路珠寶洞 ＝ <strong>剛剛好 101 點</strong>！
+            <strong>★ 已過第 3 昇華「未見之道」的 Lv 78 必用主盤（剛剛好 101 點，算上未見之道前置送的 +1 點還多 1 點自由點！）：</strong>
+            先暫讓 <code>冶鍊之意 (4)</code>＋<code>左下雙防 (4)</code>＋<code>突發升級 (3)</code>，立刻換進三顆神級藍點：<strong>① 首道毒刺 (3點，纏繞直接開插衰敗瞬破甲！)</strong> ＋ <strong>② 同袍情誼 (4點，+75% 全域傷害連蟲群都吃！)</strong> ＋ <strong>③ 風暴之力 (4點，+50% 傷＆+40% CoC 能量！)</strong>！Lv 79→84 接著衝 <strong>夜之噬 (6點)</strong>，Lv 85+ 再把讓路的 11 點補滿成 118 點完全體！
           </div>
-          <a class="btn btn-gold" href="https://poe2db.tw/tw/passive-skill-tree/AAAABwsBAGUDiAAABZkAAAyzAAANkAAAEsoAABTCAAAWkQAAF3gAABlaAAAa8gAAG9gAAB5mAAAifwAAIuoAACMxAAAnkwAAKI4AACieAAAr8AAALZ8AADCOAAAwrgAAMjMAADOxAAA1gAAANwIAADjPAAA7TAAAO7cAAD2mAAA-DQAAQVEAAEIsAABEbQAARLAAAET3AABHXgAATaEAAFATAABRcAAAUv0AAFRAAABoOgAAavwAAG1iAABttwAAbx4AAG-iAABxFgAAcVEAAHHDAABx3AAAc9QAAHceAAB6BgAAfU4AAH3CAAB97wAAfm8AAH77AAB_1wAAf-kAAIWLAACGFwAAhm8AAIgYAACL9wAAkugAAKKtAACtzwAArr0AAK9IAACzMgAAtdoAALXsAAC2JAAAtuMAAL0DAAC9qAAAvmAAAL6lAADA0wAAwWgAAMMSAADDpAAAw7gAAMV-AADO8QAA0RQAANVwAADYfgAA4vAAAONHAADlGwAA5-IAAO5yAADu-wAA8AQAAPHRAAD01QAA-ysAAA==" target="_blank" rel="noopener">🌐 開啟 PoE2DB Lv 78 互動天賦盤（已預點 101 點）↗</a>
+          <a class="btn btn-sky" href="https://poe2db.tw/tw/passive-skill-tree/AAAABwsBAGUDiAAABZkAAAyzAAASygAAEwkAABTCAAAXeAAAF8gAABryAAAb2AAAHmYAACLqAAAjMQAAJ5MAACiOAAAr8AAALZ8AADCOAAAwrgAAMUIAADGLAAAyMwAAM7EAADWAAAA4zwAAO0wAADu3AAA83AAAPaYAAD4NAABBUQAAQiwAAERtAABEsAAARPcAAEdeAABQEwAAUXAAAFL9AABUQAAAYvkAAGr8AABtYgAAbbcAAG8eAABvogAAcVEAAHHDAABx3AAAc9QAAHceAAB5AwAAegYAAH1OAAB9wgAAfe8AAH5vAAB--wAAf9cAAH_pAACFiwAAhhcAAIZvAACIGAAAiK4AAIv3AACS6AAArc8AAK69AACvSAAAszIAALXaAAC17AAAtiQAALbjAAC9AwAAvagAAL5gAAC-pQAAwAEAAMDTAADBaAAAwxIAAMOkAADDuAAAxX4AAM7xAADRFAAA1XAAANh-AADi8AAA40cAAOfiAADucgAA7vsAAPAEAADwHwAA8dEAAPIZAAD01QAA-ysAAA==" target="_blank" rel="noopener">🌐 開啟 PoE2DB Lv 78 三昇 101 點互動盤 ↗</a>
         </div>
       </div>
 
-      <!-- TREE 2: ASCENDANCY 3 (118 PTS) -->
+      <!-- TREE 1: LV 78 ASC 2 (101 PTS) -->
+      <div class="tab-panel" data-group="tree" data-panel="t78">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'Lv 78 二昇過渡盤（101 點・尚未開第 3 昇華未見之道用）')">
+          <img src="assets/plant_oracle_budget/lv78_tree_core.webp" decoding="async" alt="PoE 2 1.0 Lv 78 二昇過渡植物天啟先知真實天賦樹（101 點）">
+          <span class="zoom-hint">🔍 點擊全螢幕放大檢視（2400×1480 原圖・零遮擋）</span>
+        </div>
+        <div class="tree-toolbar">
+          <div style="font-size:13.6px;color:var(--text-2);">
+            <strong>還沒過第 3 昇華（只有 4 點昇華、看不到藍點）時才用這盤（101 點）：</strong>
+            金色主線 96 點（含 <code>墓園之觸 / 葬骨 / 骨化 / 折磨 / 刀刀見骨 / 冶鍊之意 / 突發升級 / 奧術本質 / 雜草叢生</code>）＋ 左下翠綠 4 點甲盾雙防（<code>自然精華＋森林壁壘</code>）＋ 1 點順路珠寶洞 ＝ <strong>101 點</strong>（一旦過第 3 昇華請立刻切回左邊「三昇 101 點主盤」）。
+          </div>
+          <a class="btn btn-gold" href="https://poe2db.tw/tw/passive-skill-tree/AAAABwsBAGUDiAAABZkAAAyzAAANkAAAEsoAABTCAAAWkQAAF3gAABlaAAAa8gAAG9gAAB5mAAAifwAAIuoAACMxAAAnkwAAKI4AACieAAAr8AAALZ8AADCOAAAwrgAAMjMAADOxAAA1gAAANwIAADjPAAA7TAAAO7cAAD2mAAA-DQAAQVEAAEIsAABEbQAARLAAAET3AABHXgAATaEAAFATAABRcAAAUv0AAFRAAABoOgAAavwAAG1iAABttwAAbx4AAG-iAABxFgAAcVEAAHHDAABx3AAAc9QAAHceAAB6BgAAfU4AAH3CAAB97wAAfm8AAH77AAB_1wAAf-kAAIWLAACGFwAAhm8AAIgYAACL9wAAkugAAKKtAACtzwAArr0AAK9IAACzMgAAtdoAALXsAAC2JAAAtuMAAL0DAAC9qAAAvmAAAL6lAADA0wAAwWgAAMMSAADDpAAAw7gAAMV-AADO8QAA0RQAANVwAADYfgAA4vAAAONHAADlGwAA5-IAAO5yAADu-wAA8AQAAPHRAAD01QAA-ysAAA==" target="_blank" rel="noopener">🌐 開啟 PoE2DB 二昇 101 點互動盤 ↗</a>
+        </div>
+      </div>
+
+      <!-- TREE 2: LV 90+ FULL ASCENDANCY 3 (118 PTS) -->
       <div class="tab-panel" data-group="tree" data-panel="t85">
-        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, '三昇「未見之道」延伸完全體（118 點・四藍圈開衰敗破甲＋夜之噬混傷）')">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'Lv 90+ 終局三昇完全體（118 點・四藍圈＋夜之噬混傷＋雙防全補滿）')">
           <img src="assets/plant_oracle_budget/lv85_tree_asc3.webp" decoding="async" alt="PoE 2 1.0 三昇未見之道天啟四藍圈真實天賦樹（118 點）">
-          <span class="zoom-hint">🔍 點擊全螢幕放大檢視（2400×1480 原圖）</span>
+          <span class="zoom-hint">🔍 點擊全螢幕放大檢視（2400×1480 原圖・零遮擋）</span>
         </div>
         <div class="tree-toolbar">
           <div style="font-size:13.6px;color:var(--text-2);">
-            <strong>過第 3 昇華解鎖「未見之道」後（+17 點 → 累計 118 點）：</strong>
-            依序點出 <strong>① 首道毒刺（3 點，纏繞正式插衰敗！）</strong> → <strong>② 同袍情誼（4 點，+75% 全傷含蟲群）</strong> → <strong>③ 風暴之力（4 點，+50% 傷＆CoC 能量）</strong> → <strong>④ 夜之噬（6 點，+12% 額外混沌傷，記得輔助換野性殘暴 II）</strong>！
+            <strong>從 Lv 78 三昇 101 點主盤一路升級補滿（101 → 118 點）：</strong>
+            <strong>Lv 79→84 先衝「夜之噬（6 點，+12% 額外混沌傷，記得把純粹殘暴換回野性殘暴 II！）」</strong> → Lv 85+ 再依序補回 <code>突發升級 (3)</code> → <code>自然精華＋森林壁壘 (4)</code> → <code>冶鍊之意 (4)</code>！
           </div>
-          <a class="btn btn-sky" href="https://poe2db.tw/tw/passive-skill-tree/AAAABwsBAHYDiAAABZkAAAyzAAANkAAAEsoAABMJAAAUwgAAFpEAABd4AAAXyAAAGVoAABryAAAb2AAAHmYAACJ_AAAi6gAAIzEAACeTAAAojgAAKJ4AACvwAAAtnwAAMI4AADCuAAAxQgAAMYsAADIzAAAzsQAANYAAADcCAAA4zwAAO0wAADu3AAA83AAAPaYAAD4NAABBUQAAQiwAAERtAABEsAAARPcAAEVBAABHXgAATaEAAFATAABRcAAAUv0AAFRAAABi-QAAaDoAAGr8AABtYgAAbbcAAG8eAABvogAAcRYAAHFRAABxwwAAcdwAAHPUAAB3HgAAeQMAAHoGAAB9TgAAfcIAAH3vAAB-bwAAfvsAAH_XAAB_6QAAhYsAAIYXAACGbwAAiBgAAIiuAACL9wAAkugAAJfIAACirQAArc8AAK69AACvSAAAszIAALXaAAC17AAAtiQAALbjAAC9AwAAvagAAL5gAAC-pQAAwAEAAMDNAADA0wAAwWgAAMMSAADDpAAAw7gAAMV-AADO8QAA0RQAANVwAADYfgAA2xoAANySAADi8AAA40cAAOUbAADnAAAA5-IAAO5yAADu-wAA8AQAAPAfAADx0QAA8hkAAPTVAAD7KwAA" target="_blank" rel="noopener">🌐 開啟 PoE2DB 三昇完全體互動盤（已預點 118 點）↗</a>
+          <a class="btn btn-sky" href="https://poe2db.tw/tw/passive-skill-tree/AAAABwsBAHYDiAAABZkAAAyzAAANkAAAEsoAABMJAAAUwgAAFpEAABd4AAAXyAAAGVoAABryAAAb2AAAHmYAACJ_AAAi6gAAIzEAACeTAAAojgAAKJ4AACvwAAAtnwAAMI4AADCuAAAxQgAAMYsAADIzAAAzsQAANYAAADcCAAA4zwAAO0wAADu3AAA83AAAPaYAAD4NAABBUQAAQiwAAERtAABEsAAARPcAAEVBAABHXgAATaEAAFATAABRcAAAUv0AAFRAAABi-QAAaDoAAGr8AABtYgAAbbcAAG8eAABvogAAcRYAAHFRAABxwwAAcdwAAHPUAAB3HgAAeQMAAHoGAAB9TgAAfcIAAH3vAAB-bwAAfvsAAH_XAAB_6QAAhYsAAIYXAACGbwAAiBgAAIiuAACL9wAAkugAAJfIAACirQAArc8AAK69AACvSAAAszIAALXaAAC17AAAtiQAALbjAAC9AwAAvagAAL5gAAC-pQAAwAEAAMDNAADA0wAAwWgAAMMSAADDpAAAw7gAAMV-AADO8QAA0RQAANVwAADYfgAA2xoAANySAADi8AAA40cAAOUbAADnAAAA5-IAAO5yAADu-wAA8AQAAPAfAADx0QAA8hkAAPTVAAD7KwAA" target="_blank" rel="noopener">🌐 開啟 PoE2DB 118 點完全體互動盤 ↗</a>
         </div>
       </div>
 
@@ -1167,12 +1183,12 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('skill', 's2', this)">⚡ 二昇現況（4 昇華・未點首道毒刺）</button>
-        <button class="tab-btn sky-tab" onclick="switchTab('skill', 's3', this)">🔮 三昇完全體（6 昇華・點出首道毒刺＋夜之噬）</button>
+        <button class="tab-btn active sky-tab" onclick="switchTab('skill', 's3', this)">🔮 三昇已點「首道毒刺」（★Lv 78 已過三昇用這套！）</button>
+        <button class="tab-btn" onclick="switchTab('skill', 's2', this)">⚡ 二昇過渡（4 昇華・未開未見之道時用）</button>
       </div>
 
       <!-- STAGE 2 SKILLS -->
-      <div class="tab-panel active" data-group="skill" data-panel="s2">
+      <div class="tab-panel" data-group="skill" data-panel="s2">
         <div class="skill-stack">
           <div class="skill-row is-primary">
             <div class="active-gem">
@@ -1302,13 +1318,13 @@
         </div>
       </div>
 
-      <!-- STAGE 3 SKILLS -->
-      <div class="tab-panel" data-group="skill" data-panel="s3">
+      <!-- STAGE 3 SKILLS (DEFAULT FOR LV 78 ASC 3) -->
+      <div class="tab-panel active" data-group="skill" data-panel="s3">
         <div class="mini-box sky" style="margin-bottom:14px;">
-          <h4>🔮 過第 3 昇華並點出「首道毒刺 ＋ 夜之噬」後，只改這 2 處！</h4>
+          <h4>🔮 Lv 78 已過第 3 昇華「未見之道」點出「首道毒刺」必用串法！</h4>
           <ol>
-            <li><strong>纏繞插上 <img src="assets/plant_oracle/i16.webp" decoding="async" alt="衰敗" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> 衰敗（Corrosion）：</strong>靠 <code>首道毒刺</code> 讓高傷纏繞第一下上物理大毒 → 衰敗瞬破王甲，且 1.0 對中毒目標抽穿刺還會觸發額外物理爆炸！</li>
-            <li><strong>全部把 <code>純粹殘暴</code> 換成 <img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> 野性殘暴 II：</strong>因為純粹殘暴會禁混沌傷、把「夜之噬 (+12% 額外混沌傷)」吃掉；野性殘暴 II 不禁混沌傷完美雙吃！</li>
+            <li><strong>纏繞直接插 <img src="assets/plant_oracle/i16.webp" decoding="async" alt="衰敗" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> 衰敗（Corrosion）：</strong>靠 <code>首道毒刺</code> 讓高傷纏繞第一下上物理大毒 → 衰敗瞬破王甲，且 1.0 對中毒目標抽穿刺還會觸發額外物理爆炸！</li>
+            <li><strong>純粹殘暴 ⇄ 野性殘暴 II 切換時機：</strong>Lv 78 還沒點出 <code>夜之噬 (+12% 額外混沌傷)</code> 前，物理增傷洞可先用 <strong>純粹殘暴（+30% 更多傷）</strong>；等 Lv 79→84 點出 <strong>夜之噬</strong> 後，全部換回 <img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>野性殘暴 II</strong> 才不會把混沌傷吃掉！</li>
           </ol>
         </div>
 
