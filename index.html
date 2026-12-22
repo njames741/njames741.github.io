@@ -874,28 +874,31 @@
       const grid = document.getElementById('cardsGrid');
       const cacheKey = `hub_tree_${CTX.owner}_${CTX.repo}`;
 
+      let hadCache = false;
       if (!force) {
         try {
           const cached = sessionStorage.getItem(cacheKey);
           if (cached) {
             ITEMS = JSON.parse(cached);
+            hadCache = true;
             renderPills();
             render();
             ITEMS.forEach(hydrateMeta);
             loadOtherSites(false);
-            return;
           }
         } catch (e) {}
       }
 
-      grid.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+      if (!hadCache) {
+        grid.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+      }
       try {
-        const resp = await fetch(`https://api.github.com/repos/${CTX.owner}/${CTX.repo}/git/trees/HEAD?recursive=1`);
+        const resp = await fetch(`https://api.github.com/repos/${CTX.owner}/${CTX.repo}/git/trees/HEAD?recursive=1`, { cache: 'no-store' });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         const basePath = CTX.repo.toLowerCase() === `${CTX.owner}.github.io` ? '/' : `/${CTX.repo}/`;
 
-        ITEMS = (data.tree || [])
+        const freshItems = (data.tree || [])
           .filter(f => f.type === 'blob' && /\.html?$/i.test(f.path) && f.path.toLowerCase() !== 'index.html')
           .map(f => {
             const segs = f.path.split('/');
@@ -911,13 +914,19 @@
             };
           });
 
-        sessionStorage.setItem(cacheKey, JSON.stringify(ITEMS));
-        ACTIVE_FOLDER = '__all__';
-        renderPills();
-        render();
-        ITEMS.forEach(hydrateMeta);
+        const prevKey = ITEMS.map(x => `${x.path}:${x.size}`).sort().join('|');
+        const nextKey = freshItems.map(x => `${x.path}:${x.size}`).sort().join('|');
+        sessionStorage.setItem(cacheKey, JSON.stringify(freshItems));
+        if (!hadCache || force || prevKey !== nextKey) {
+          ITEMS = freshItems;
+          if (!hadCache || force) ACTIVE_FOLDER = '__all__';
+          renderPills();
+          render();
+          ITEMS.forEach(hydrateMeta);
+        }
         loadOtherSites(force);
       } catch (err) {
+        if (hadCache) return;
         LOAD_FAILED = true;
         ITEMS = [];
         document.getElementById('folderPills').innerHTML = '';
