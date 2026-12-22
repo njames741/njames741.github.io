@@ -547,6 +547,27 @@
     }
     .sup-chip.hl { border-color: var(--emerald-border); background: var(--emerald-soft); }
     .sup-chip.warn-c { border-color: var(--gold-border); background: var(--gold-soft); }
+    .prio-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 5px;
+      background: rgba(224, 185, 106, 0.16);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sup-chip.hl .prio-num {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
     .sup-chip img {
       width: 28px;
       height: 28px;
@@ -1140,8 +1161,8 @@
     <section id="skills" class="sec">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title"><span class="sec-num">03</span>實機寶石插槽串法（二昇現況 ⇄ 三昇完全體切換）</h2>
-          <p class="sec-sub">全實機 1.0 技能與輔助圖示；已將 Raxx Cheap 稀有杖版修正為 <strong>捕嘯者＋驚懼之拳穿刺專用版</strong>（1.0 可跨技能重複插同名輔助）。</p>
+          <h2 class="sec-title"><span class="sec-num">03</span>實機寶石插槽串法（嚴格由左至右 #1 → #5 優先序）</h2>
+          <p class="sec-sub">全實機 1.0 技能與輔助圖示；<strong>每顆輔助已按 1.0 實算效益由左到右編號 <code>#1 → #5</code></strong>——你目前開了幾洞，就從左邊依序插滿幾顆！工匠石優先給 <strong>纏繞 / 藤蔓痛打</strong> 開第 4 洞（永恆尖嘯由長杖自帶免費洞）。</p>
         </div>
       </div>
 
@@ -1163,17 +1184,17 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle/i4.webp" decoding="async" alt="飛速生長"><div>飛速生長<span class="en-mini">Accelerated Growth</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#1</span><img src="assets/plant_oracle/i4.webp" decoding="async" alt="飛速生長"><div>飛速生長<span class="en-mini">Accelerated Growth (清圖核心)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/zenith_ii.webp" decoding="async" alt="極盛 II"><div>極盛 II<span class="en-mini">Zenith II (魔&gt;90%)</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#2</span><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality (+30%無條件) / Brutality II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality / Brutality II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle_budget/zenith_ii.webp" decoding="async" alt="極盛 II"><div>極盛 II<span class="en-mini">Zenith II (+30%傷＆省魔・魔&gt;90%)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft (平均+18%物傷)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#5</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery (+1等≈+13%)</span></div></div>
             </div>
-            <div class="skill-note">⚠️ <strong>二昇避坑：</strong>還沒過三昇點出「首道毒刺」前<strong>絕不插衰敗（Corrosion）</strong>！也絕對不要插「精準破壞」（會禁暴廢掉整套系統）。</div>
+            <div class="skill-note">⚠️ <strong>少洞與避坑說明：</strong>若還沒拉維安加之泉、魔力常掉到 90% 以下，<code>#3</code> 與 <code>#4</code> 可對調先插 <strong>分量</strong>。尚未點三昇「首道毒刺」前<strong>絕不插衰敗（Corrosion）</strong>，也絕不插「精準破壞」（禁暴廢整套）。</div>
           </div>
 
           <div class="skill-row is-boss">
@@ -1186,38 +1207,38 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle/i21.webp" decoding="async" alt="疾速施法 II"><div>疾速施法 II<span class="en-mini">Rapid Casting II (1.0 加速抽打)</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#1</span><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality (+30%傷＆穿刺基數)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i33.webp" decoding="async" alt="集中範圍"><div>集中範圍<span class="en-mini">Concentrated Area</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#2</span><img src="assets/plant_oracle/i33.webp" decoding="async" alt="集中範圍"><div>集中範圍<span class="en-mini">Concentrated Area (+30%傷・不加魔耗)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality / Brutality II</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#3</span><img src="assets/plant_oracle/i21.webp" decoding="async" alt="疾速施法 II"><div>疾速施法 II<span class="en-mini">Rapid Casting II (1.0 加速抽打頻率)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft (平均+18%物傷)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#5</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery (+1等≈+13%)</span></div></div>
             </div>
-            <div class="skill-note">💡 20% 品質讓過度生長藤蔓再多 <strong>+20% 更多傷害</strong>；打王時中鍵按 <img src="assets/plant_oracle/i6.webp" decoding="async" alt="釋放" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>釋放（Unleash）</strong> 增幅，且千萬別連按藤蔓蓋掉舊的！</div>
+            <div class="skill-note">💡 20% 品質讓過度生長藤蔓再多 <strong>+20% 更多傷害</strong>；只有 2 洞時插 <code>#1 純粹殘暴 + #2 集中範圍</code> 直接吃滿 <strong>×1.69 倍率</strong>！⚠️ <strong>1.0 實機更正：</strong>藤蔓痛打<strong>沒有</strong>「可重複（Repeatable）」標籤，<strong>吃不到</strong>捕嘯者內建的「釋放（Unleash）」，且上限只有 1 塊區域，千萬別連按蓋掉舊的！</div>
           </div>
 
           <div class="skill-row is-staff">
             <div class="active-gem">
               <img class="gem-ico" src="assets/plant_oracle_budget/eternal_screams.webp" decoding="async" alt="永恆尖嘯">
               <div>
-                <div class="gem-title">永恆尖嘯 <span class="badge badge-purple">捕嘯者內建 4 洞</span></div>
+                <div class="gem-title">永恆尖嘯 <span class="badge badge-purple">捕嘯者內建免費洞</span></div>
                 <div class="gem-sub">Eternal Screams · 每 0.5s 抽 2 穿刺</div>
               </div>
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality / Brutality II</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#1</span><img src="assets/plant_oracle_budget/pure_brutality.webp" decoding="async" alt="純粹殘暴"><div>純粹殘暴 / 野性殘暴 II<span class="en-mini">Pure Brutality (+30%傷) / Brutality II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft (平均+18%全程吃)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery (+1等全程吃)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle_budget/execute_ii.webp" decoding="async" alt="處刑 II"><div>處刑 II（打王）或 骨片爆炸（清圖）<span class="en-mini">Execute II / Bone Shrapnel</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/execute_ii.webp" decoding="async" alt="處刑 II"><div>處刑 II（打王）或 骨片爆炸（清圖）<span class="en-mini">Execute II (低血+50%) / Bone Shrapnel</span></div></div>
             </div>
-            <div class="skill-note">💡 依 PoE2DB 1.0，永恆尖嘯無範圍標籤且屬被觸發技能，<strong>不能插集中範圍與細思施法</strong>。愛刷圖連鎖炸屏可把第 4 洞換 <img src="assets/plant_oracle_budget/bone_shrapnel.webp" decoding="async" alt="骨片爆炸" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>骨片爆炸</strong>。</div>
+            <div class="skill-note">💡 依 PoE2DB 1.0，永恆尖嘯無範圍標籤且屬被觸發技能，<strong>不能插集中範圍與細思施法</strong>；低 ilvl 長杖若只有 3 洞，照左至右插前 3 顆即可。愛刷圖連鎖炸屏可把第 4 洞換 <img src="assets/plant_oracle_budget/bone_shrapnel.webp" decoding="async" alt="骨片爆炸" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>骨片爆炸</strong>。</div>
           </div>
 
           <div class="skill-row is-storm">
@@ -1225,20 +1246,20 @@
               <img class="gem-ico" src="assets/plant_oracle/i5.webp" decoding="async" alt="暴擊時施放">
               <div>
                 <div class="gem-title">暴擊時施放 <span class="badge badge-sky">100 精魂</span></div>
-                <div class="gem-sub">Cast on Critical · 切 Lv 5 省魔!</div>
+                <div class="gem-sub">Cast on Critical · 3 洞就畢業</div>
               </div>
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle/i3.webp" decoding="async" alt="閃電風暴"><div>Lv 5 閃電風暴<span class="en-mini">Thunderstorm Lv 5 (只澆水最省魔)</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#1</span><img src="assets/plant_oracle/i3.webp" decoding="async" alt="閃電風暴"><div>Lv 5 閃電風暴<span class="en-mini">Thunderstorm Lv 5 (必插・最省魔)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i26.webp" decoding="async" alt="效率 II"><div>效率 II<span class="en-mini">Efficiency II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle/i26.webp" decoding="async" alt="效率 II"><div>效率 II<span class="en-mini">Efficiency II (-40%耗魔保極盛)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/magnified_area_ii.webp" decoding="async" alt="增幅範圍 II"><div>增幅範圍 II<span class="en-mini">Magnified Area II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle_budget/boundless_energy_ii.webp" decoding="async" alt="無盡能量 II"><div>無盡能量 II<span class="en-mini">Boundless Energy II (+45%能量)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/boundless_energy_ii.webp" decoding="async" alt="無盡能量 II"><div>無盡能量 II<span class="en-mini">Boundless Energy II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/magnified_area_ii.webp" decoding="async" alt="增幅範圍 II"><div>增幅範圍 II<span class="en-mini">Magnified Area II (有4洞再補)</span></div></div>
             </div>
-            <div class="skill-note">🎯 <strong>捕嘯者專屬省魔秘訣：</strong>因為不造成元素傷無法感電，<strong>千萬別切 18 等也別插「感電」</strong>！直接切 5 等閃電風暴，耗魔大降、魔力常駐 90%+ 穩吃極盛 II！</div>
+            <div class="skill-note">🎯 <strong>捕嘯者專屬省魔秘訣：</strong>因不造成元素傷無法感電，<strong>千萬別切 18 等也別插「感電」</strong>！只有 2 洞就插 <code>Lv 5 閃電風暴 + 效率 II</code>，3 洞補 <code>無盡能量 II</code> 加快下雨頻率，第 4 洞才插會加 130% 耗魔的 <code>增幅範圍 II</code>。</div>
           </div>
 
           <div class="skill-row is-spirit">
@@ -1246,18 +1267,18 @@
               <img class="gem-ico" src="assets/plant_oracle/i15.webp" decoding="async" alt="貪婪蟲群">
               <div>
                 <div class="gem-title">貪婪蟲群 <span class="badge badge-amber">30 精魂 ★必開</span></div>
-                <div class="gem-sub">Ravenous Swarm · 總計 130 精魂</div>
+                <div class="gem-sub">Ravenous Swarm · 2 洞即可開轉</div>
               </div>
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle_budget/excision.webp" decoding="async" alt="剜除"><div>剜除 ★穿刺核心<span class="en-mini">Excision (每擊多抽 1 穿刺)</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#1</span><img src="assets/plant_oracle_budget/excision.webp" decoding="async" alt="剜除"><div>剜除 ★穿刺核心<span class="en-mini">Excision (每擊多抽 1 穿刺)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/rapid_attacks_ii.webp" decoding="async" alt="疾速攻擊 II"><div>疾速攻擊 II<span class="en-mini">Rapid Attacks II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle_budget/rapid_attacks_ii.webp" decoding="async" alt="疾速攻擊 II"><div>疾速攻擊 II<span class="en-mini">Rapid Attacks II (+20%攻速)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/armour_demolisher_ii.webp" decoding="async" alt="護甲破壞者 II"><div>護甲破壞者 II → 厄羅克的鍛鍊<span class="en-mini">Armour Demolisher II → Uruk's Smelting</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle_budget/armour_demolisher_ii.webp" decoding="async" alt="護甲破壞者 II"><div>護甲破壞者 II → 厄羅克的鍛鍊<span class="en-mini">Armour Demolisher II → Uruk's Smelting</span></div></div>
             </div>
-            <div class="skill-note">💡 沒有貪婪蟲群＋剜除貼王，驚懼之拳疊出來的穿刺一半抽不出來！日後有預算把第 3 洞換成血脈輔助 <img src="assets/plant_oracle_budget/uruks_smelting.webp" decoding="async" alt="厄羅克的鍛鍊" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>厄羅克的鍛鍊</strong>（完全破甲永久讓王多吃 20% 物理傷）。</div>
+            <div class="skill-note">💡 沒有貪婪蟲群＋剜除貼王，驚懼之拳疊出來的穿刺一半抽不出來！基礎 2 洞插 <code>#1 剜除 + #2 疾速攻擊 II</code> 就有 90% 威力；開第 3 洞補 <code>護甲破壞者 II</code>（蟲群 1.0 本身攻擊就會破甲），日後有預算換 <img src="assets/plant_oracle_budget/uruks_smelting.webp" decoding="async" alt="厄羅克的鍛鍊" style="display:inline;width:18px;height:18px;vertical-align:middle;border-radius:4px;"> <strong>厄羅克的鍛鍊</strong>（完全破甲永久讓王多吃 20% 物理傷）。</div>
           </div>
 
           <div class="skill-row">
@@ -1265,16 +1286,16 @@
               <img class="gem-ico" src="assets/plant_oracle_budget/vulnerability.webp" decoding="async" alt="脆弱">
               <div>
                 <div class="gem-title">脆弱 <span class="badge">王戰選配詛咒</span></div>
-                <div class="gem-sub">Vulnerability</div>
+                <div class="gem-sub">Vulnerability · 2 洞就夠用</div>
               </div>
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heightened_curse.webp" decoding="async" alt="增強詛咒"><div>增強詛咒<span class="en-mini">Heightened Curse</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#1</span><img src="assets/plant_oracle_budget/heightened_curse.webp" decoding="async" alt="增強詛咒"><div>增強詛咒<span class="en-mini">Heightened Curse (+25%幅度)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i22.webp" decoding="async" alt="延長持續時間"><div>延長持續時間<span class="en-mini">Prolonged Duration</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle/i22.webp" decoding="async" alt="延長持續時間"><div>延長持續時間 II<span class="en-mini">Prolonged Duration II (+35%秒數)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i26.webp" decoding="async" alt="效率 II"><div>效率 II<span class="en-mini">Efficiency II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle/i26.webp" decoding="async" alt="效率 II"><div>效率 II<span class="en-mini">Efficiency II (-40%耗魔)</span></div></div>
             </div>
           </div>
         </div>
@@ -1301,15 +1322,15 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle/i16.webp" decoding="async" alt="衰敗"><div>衰敗 ★瞬破王甲<span class="en-mini">Corrosion (30% 毒傷破甲)</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#1</span><img src="assets/plant_oracle/i4.webp" decoding="async" alt="飛速生長"><div>飛速生長<span class="en-mini">Accelerated Growth (清圖核心)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i4.webp" decoding="async" alt="飛速生長"><div>飛速生長<span class="en-mini">Accelerated Growth</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#2</span><img src="assets/plant_oracle/i16.webp" decoding="async" alt="衰敗"><div>衰敗 ★瞬破王甲<span class="en-mini">Corrosion (30% 毒傷破甲)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II（必換！）<span class="en-mini">Brutality II (相容夜之噬混傷)</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#3</span><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II（必換！）<span class="en-mini">Brutality II (相容夜之噬混傷)</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#5</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
             </div>
           </div>
 
@@ -1323,15 +1344,15 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle/i21.webp" decoding="async" alt="疾速施法 II"><div>疾速施法 II<span class="en-mini">Rapid Casting II</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#1</span><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II<span class="en-mini">Brutality II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i33.webp" decoding="async" alt="集中範圍"><div>集中範圍<span class="en-mini">Concentrated Area</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#2</span><img src="assets/plant_oracle/i33.webp" decoding="async" alt="集中範圍"><div>集中範圍<span class="en-mini">Concentrated Area</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II<span class="en-mini">Brutality II</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#3</span><img src="assets/plant_oracle/i21.webp" decoding="async" alt="疾速施法 II"><div>疾速施法 II<span class="en-mini">Rapid Casting II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#5</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
             </div>
           </div>
 
@@ -1345,13 +1366,13 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip warn-c"><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II<span class="en-mini">Brutality II</span></div></div>
+              <div class="sup-chip warn-c"><span class="prio-num">#1</span><img src="assets/plant_oracle/i7.webp" decoding="async" alt="野性殘暴 II"><div>野性殘暴 II<span class="en-mini">Brutality II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle_budget/heft.webp" decoding="async" alt="分量"><div>分量<span class="en-mini">Heft</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#3</span><img src="assets/plant_oracle/i32.webp" decoding="async" alt="物理專精"><div>物理專精<span class="en-mini">Physical Mastery</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle_budget/bone_shrapnel.webp" decoding="async" alt="骨片爆炸"><div>骨片爆炸（清圖）或 處刑 II（打王）<span class="en-mini">Bone Shrapnel / Execute II</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#4</span><img src="assets/plant_oracle_budget/bone_shrapnel.webp" decoding="async" alt="骨片爆炸"><div>骨片爆炸（清圖）或 處刑 II（打王）<span class="en-mini">Bone Shrapnel / Execute II</span></div></div>
             </div>
           </div>
 
@@ -1365,11 +1386,11 @@
             </div>
             <div class="link-chain">
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle_budget/excision.webp" decoding="async" alt="剜除"><div>剜除<span class="en-mini">Excision</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#1</span><img src="assets/plant_oracle_budget/excision.webp" decoding="async" alt="剜除"><div>剜除<span class="en-mini">Excision</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip"><img src="assets/plant_oracle_budget/rapid_attacks_ii.webp" decoding="async" alt="疾速攻擊 II"><div>疾速攻擊 II<span class="en-mini">Rapid Attacks II</span></div></div>
+              <div class="sup-chip"><span class="prio-num">#2</span><img src="assets/plant_oracle_budget/rapid_attacks_ii.webp" decoding="async" alt="疾速攻擊 II"><div>疾速攻擊 II<span class="en-mini">Rapid Attacks II</span></div></div>
               <span class="link-plus">＋</span>
-              <div class="sup-chip hl"><img src="assets/plant_oracle_budget/uruks_smelting.webp" decoding="async" alt="厄羅克的鍛鍊"><div>厄羅克的鍛鍊<span class="en-mini">Uruk's Smelting (+20% 易傷)</span></div></div>
+              <div class="sup-chip hl"><span class="prio-num">#3</span><img src="assets/plant_oracle_budget/uruks_smelting.webp" decoding="async" alt="厄羅克的鍛鍊"><div>厄羅克的鍛鍊<span class="en-mini">Uruk's Smelting (+20% 易傷)</span></div></div>
             </div>
           </div>
         </div>
@@ -1510,8 +1531,8 @@
           <h3>⚔️ 1.0 雙傳奇穿刺王戰節奏</h3>
           <ol>
             <li><strong>開王：</strong>有帶詛咒先按 1 下 <strong>脆弱</strong>（副手有鳴響長杖可先踩一圈 <strong>咒符之力</strong>）。</li>
-            <li><strong>爆發起手：</strong>中鍵按 <strong>釋放（Unleash）</strong> → 放 <strong>1 次藤蔓痛打</strong>（<strong>絕不連按！</strong>連按會蓋掉剛長出來的藤蔓）。</li>
-            <li><strong>標準循環「1 藤蔓：3 纏繞」：</strong>放完 1 次藤蔓連丟 <strong>3 次纏繞</strong>（CoC Lv 5 自動澆水＋驚懼之拳疊穿刺＋釘身觸發永恆尖嘯）。</li>
+            <li><strong>放藤蔓痛打：</strong>對王腳下放 <strong>1 次藤蔓痛打</strong>（<strong>絕不連按！</strong>連按會蓋掉剛長出來的藤蔓；且藤蔓無「可重複」標籤，<strong>不用也不吃釋放</strong>）。</li>
+            <li><strong>標準循環「1 藤蔓：3 纏繞」：</strong>放完 1 次藤蔓連丟 <strong>3 次纏繞</strong>（CoC Lv 5 自動澆水＋驚懼之拳疊穿刺＋釘身觸發永恆尖嘯）。<em>※ 長杖自帶的「釋放（Unleash）」只對 <strong>纏繞</strong> 有效（1 下噴 3 條裂縫、無減傷但有 0.75s 施法與 ~10s 冷卻），只在王開打前想一次鋪 3 條纏繞時可選按，平常嫌卡手完全可以不按！</em></li>
             <li><strong>★秒王最大秘訣：貼近一點！</strong>王被釘身平靜變木樁後，走到中近距離讓 <strong>貪婪蟲群（剜除）咬得到王</strong>，穿刺狂抽出來血條才會整塊蒸發！</li>
           </ol>
           <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--emerald-border);font-size:13px;">
