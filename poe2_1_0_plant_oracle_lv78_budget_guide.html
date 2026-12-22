@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PoE 2 1.0 植物天啟先知 Lv 78 低配雙傳奇（捕嘯者＋驚懼之拳）互動實戰攻略：免 3D 塗油 Cheap 101 點天賦取捨、二昇／三昇串法切換、130 精魂穿刺引擎與王戰自檢清單。">
+  <title>PoE 2 1.0 低配植物天啟先知（Lv 78 捕嘯者＋驚懼之拳）實戰攻略</title>
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --bg-elev: #111917;
+      --bg-card: #15201d;
+      --bg-soft: #1a2723;
+      --bg-chip: #1e2d28;
+      --border: #263831;
+      --border-strong: #375146;
+      --text: #eff5f2;
+      --text-2: #bdd0c7;
+      --text-mute: #829a8f;
+      --gold: #e0b96a;
+      --gold-soft: rgba(224, 185, 106, 0.14);
+      --gold-border: rgba(224, 185, 106, 0.45);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.13);
+      --emerald-border: rgba(52, 211, 153, 0.42);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+      --sky-border: rgba(56, 189, 248, 0.42);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --amber-border: rgba(251, 191, 36, 0.42);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --purple-border: rgba(192, 132, 252, 0.44);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.42);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --radius: 14px;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7f5;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eaf1ed;
+      --bg-chip: #e2ece6;
+      --border: #d0dfd6;
+      --border-strong: #a7c2b3;
+      --text: #111c17;
+      --text-2: #2f4239;
+      --text-mute: #566e63;
+      --gold: #8c5e14;
+      --gold-soft: rgba(180, 128, 32, 0.11);
+      --gold-border: rgba(180, 128, 32, 0.42);
+      --emerald: #0b6e46;
+      --emerald-soft: rgba(16, 130, 82, 0.10);
+      --emerald-border: rgba(16, 130, 82, 0.36);
+      --sky: #0369a1;
+      --sky-soft: rgba(3, 105, 161, 0.10);
+      --sky-border: rgba(3, 105, 161, 0.36);
+      --amber: #9a5b08;
+      --amber-soft: rgba(180, 110, 10, 0.10);
+      --amber-border: rgba(180, 110, 10, 0.38);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.10);
+      --purple-border: rgba(126, 34, 206, 0.36);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.09);
+      --danger-border: rgba(185, 28, 28, 0.36);
+      --shadow: 0 6px 20px rgba(15, 32, 24, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald-border);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--text-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--bg-soft); color: var(--text); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--bg-chip); border-color: var(--gold-border); text-decoration: none; }
+    .btn-gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+    .btn-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: radial-gradient(circle at 86% 18%, rgba(52, 211, 153, 0.16), transparent 46%),
+                  radial-gradient(circle at 12% 85%, rgba(224, 185, 106, 0.13), transparent 48%),
+                  #0d1513;
+      box-shadow: var(--shadow);
+      padding: 30px 30px 26px;
+      color: #f1f6f3;
+    }
+    .hero-kicker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+    .badge-gold { background: rgba(224, 185, 106, 0.2); color: #f4d896; border: 1px solid rgba(224, 185, 106, 0.45); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.42); }
+    .badge-sky { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.42); }
+    .badge-purple { background: rgba(192, 132, 252, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.44); }
+    .badge-amber { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.42); }
+    .badge-danger { background: rgba(248, 113, 113, 0.18); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.42); }
+
+    html[data-theme="light"] .sec .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    html[data-theme="light"] .sec .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    html[data-theme="light"] .sec .badge-sky { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
+    html[data-theme="light"] .sec .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    html[data-theme="light"] .sec .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    html[data-theme="light"] .sec .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.4vw, 36px);
+      font-weight: 900;
+      line-height: 1.24;
+      margin: 0 0 10px;
+      color: #fdf8eb;
+    }
+    .hero-deck {
+      margin: 0 0 20px;
+      max-width: 72ch;
+      font-size: 15px;
+      color: #c8dad2;
+    }
+
+    .combo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(10, 17, 15, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-bottom: 18px;
+    }
+    .combo-step {
+      flex: 1 1 190px;
+      background: rgba(24, 37, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .combo-step strong { display: block; font-size: 13.5px; color: #f6fbf8; margin-bottom: 2px; }
+    .combo-step span { display: block; font-size: 12.2px; color: #a7c0b5; line-height: 1.35; }
+    .combo-arrow { font-weight: 900; font-size: 18px; color: #e0b96a; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .verdict-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 24, 21, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .verdict-box .vl { font-size: 12px; font-weight: 700; color: #9ab3a7; margin-bottom: 3px; }
+    .verdict-box .vv { font-size: 14px; font-weight: 700; color: #f6fbf8; }
+    .verdict-box .vv.gold { color: #f4d896; }
+    .verdict-box .vv.emerald { color: #6ee7b7; }
+
+    /* Sections */
+    .sec { margin-top: 40px; scroll-margin-top: 72px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sec-sub { margin: 4px 0 0; color: var(--text-mute); font-size: 13.8px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .mini-box {
+      padding: 15px 17px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .mini-box h3, .mini-box h4 { margin: 0 0 8px; font-size: 15px; color: var(--gold); }
+    .mini-box.tip { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .mini-box.tip h3, .mini-box.tip h4 { color: var(--emerald); }
+    .mini-box.warn { background: var(--danger-soft); border-color: var(--danger-border); }
+    .mini-box.warn h3, .mini-box.warn h4 { color: var(--danger); }
+    .mini-box.sky { background: var(--sky-soft); border-color: var(--sky-border); }
+    .mini-box.sky h3, .mini-box.sky h4 { color: var(--sky); }
+    .mini-box p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+    .mini-box p:last-child { margin-bottom: 0; }
+    .mini-box ul, .mini-box ol { margin: 0; padding-left: 19px; color: var(--text-2); font-size: 14px; }
+    .mini-box li { margin-bottom: 6px; }
+    .mini-box li:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table.poe-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--bg-card);
+    }
+    table.poe-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.poe-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-2);
+    }
+    table.poe-table tr:last-child td { border-bottom: none; }
+    table.poe-table tr:hover td { background: color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .tab-btn.active { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .tab-btn.active.gold-tab { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+    .tab-btn.active.danger-tab { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .tab-btn.active.purple-tab { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Node Cards */
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .node-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .node-card.status-keep { border-left: 3.5px solid var(--emerald); }
+    .node-card.status-drop { border-left: 3.5px solid var(--danger); background: color-mix(in srgb, var(--danger-soft) 45%, var(--bg-elev)); }
+    .node-card.status-asc3 { border-left: 3.5px solid var(--purple); background: color-mix(in srgb, var(--purple-soft) 45%, var(--bg-elev)); }
+    .node-card.status-opt { border-left: 3.5px solid var(--amber); }
+
+    .node-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .node-name { font-weight: 800; font-size: 15px; color: var(--text); line-height: 1.3; }
+    .node-en { font-family: var(--font-mono); font-size: 11.8px; color: var(--text-mute); margin-top: 2px; }
+    .node-stats { font-size: 13.2px; color: var(--text-2); line-height: 1.5; }
+    .node-reason { font-size: 12.8px; color: var(--text-mute); padding-top: 6px; border-top: 1px dashed var(--border); }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .copy-mini {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .copy-mini:hover { border-color: var(--emerald-border); color: var(--emerald); }
+
+    /* Skill Rows */
+    .skill-stack { display: flex; flex-direction: column; gap: 12px; }
+    .skill-row {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .skill-row.is-primary { border-left: 3.5px solid var(--emerald); }
+    .skill-row.is-boss { border-left: 3.5px solid var(--danger); }
+    .skill-row.is-spirit { border-left: 3.5px solid var(--amber); }
+    .skill-row.is-storm { border-left: 3.5px solid var(--sky); }
+    .skill-row.is-staff { border-left: 3.5px solid var(--purple); }
+    .skill-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .skill-title { font-weight: 800; font-size: 15.5px; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gem-en { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); font-weight: 500; }
+    .link-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .link-plus { color: var(--gold); font-weight: 900; }
+    .sup-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sup-chip.highlight { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
+    .sup-chip.warn-chip { border-color: var(--gold-border); background: var(--gold-soft); color: var(--gold); }
+    .sup-chip small { display: block; font-size: 11px; font-weight: 500; color: var(--text-mute); font-family: var(--font-mono); }
+    .skill-note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13.2px; color: var(--text-2); }
+
+    /* Interactive Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+    .check-item:hover { border-color: var(--gold-border); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked { opacity: 0.65; border-color: var(--emerald-border); }
+    .check-item.checked strong { text-decoration: line-through; }
+    .check-item strong { display: block; color: var(--text); font-size: 14.2px; }
+    .check-item span { display: block; color: var(--text-2); font-size: 13px; margin-top: 2px; }
+
+    /* Points Meter */
+    .points-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pbox {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .pbox .pl { font-size: 12px; color: var(--text-mute); font-weight: 700; }
+    .pbox .pv { font-size: 20px; font-weight: 900; font-family: var(--font-mono); color: var(--gold); margin-top: 2px; }
+    .pbox .pv.em { color: var(--emerald); }
+    .pbox .pv.rd { color: var(--danger); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      background: #10251d;
+      color: #a7f3d0;
+      border: 1px solid #34d399;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-chip);
+      color: var(--gold);
+    }
+
+    @media (max-width: 920px) {
+      .verdict-grid, .points-strip, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .verdict-grid, .points-strip, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot">🌿</span>
+        <span>PoE 2 1.0 低配植物天啟（Lv 78 雙傳奇版）</span>
+      </div>
+      <nav class="nav-links" aria-label="章節跳轉">
+        <a href="#verdict">能否運轉</a>
+        <a href="#passive">Lv78 天賦取捨</a>
+        <a href="#skills">技能＆精魂</a>
+        <a href="#bossing">王戰與自檢</a>
+        <a href="#gear">裝備與升級</a>
+      </nav>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ 淺色</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="badge badge-gold">Path of Exile 2 · 1.0 瓦爾克拉斯征服者</span>
+        <span class="badge badge-emerald">Lv 78（101 點）專屬剪裁</span>
+        <span class="badge badge-purple">捕嘯者 ＋ 驚懼之拳 雙傳奇穿刺引擎</span>
+        <span class="badge badge-sky">免 3D 塗油・免高暴率・免天價 +等級</span>
+      </div>
+      <h1>低配「Cheap 走線 × 雙傳奇穿刺」植物天啟先知實戰手冊</h1>
+      <p class="hero-deck">
+        專為 <strong>78 等、沒塗墓園之觸、沒高暴率裝、沒買高價 +法術等級符文／靈魂核心</strong> 的混搭進度設計。保留 Raxx <code>Cheap</code> 免塗油走線，補上 <code>捕嘯者＋驚懼之拳</code> 的正確技能串法與 101 點精準砍點順序，把打王傷害直接拉起來。
+      </p>
+
+      <div class="combo-bar" aria-label="雙傳奇穿刺秒王連鎖">
+        <div class="combo-step">
+          <strong>① 二昇「強制結果」100% 必暴</strong>
+          <span>就算面板只有 10%～11% 暴率，所有「暴擊時觸發」一樣 100% 發動</span>
+        </div>
+        <span class="combo-arrow">→</span>
+        <div class="combo-step">
+          <strong>② 驚懼之拳狂疊穿刺 ＋ 墓園之觸釘身</strong>
+          <span>纏繞／藤蔓每下必暴＝必疊物理穿刺＋快速把王釘身平靜變木樁</span>
+        </div>
+        <span class="combo-arrow">→</span>
+        <div class="combo-step">
+          <strong>③ 蟲群（剜除）＋ 永恆尖嘯狂抽穿刺</strong>
+          <span>貼近頭目讓蟲群＋每 0.5 秒尖嘯連續抽出巨額物理穿刺傷害</span>
+        </div>
+        <span class="combo-arrow">⇒</span>
+        <div class="combo-step" style="border-color: rgba(56,189,248,0.5);">
+          <strong>④ CoC Lv 5 閃電風暴省魔澆水</strong>
+          <span>捕嘯者不感電直接切 5 等省巨量魔力，全自動開花爆破</span>
+        </div>
+      </div>
+
+      <div class="verdict-grid">
+        <div class="verdict-box">
+          <div class="vl">核心結論</div>
+          <div class="vv emerald">✅ 完全能順轉！100% 不靠暴率裝</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">精魂配置（130+）</div>
+          <div class="vv gold">CoC（100）＋ 貪婪蟲群（30）</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">Lv 78 天賦剪裁</div>
+          <div class="vv">Cheap 121 點 → 砍 20 點廢暴傷/純盾</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">關鍵避坑</div>
+          <div class="vv gold">未點三昇「首道毒刺」前絕不插衰敗</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CAN IT WORK? -->
+    <section id="verdict" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">01</span>三個疑問一次解答：低配混搭為什麼能順轉？</h2>
+          <p class="sec-sub">對照 PoE2DB 1.0 與 Raxx Cheap / Endgame 兩版原始差異，先把幾個最容易混淆的觀念釐清。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-box tip">
+          <h3>① 沒錢買高暴率裝完全沒差！</h3>
+          <p><strong>原因：</strong>二昇「強制結果」保證<strong>100% 必暴</strong>，以下核心引擎全都看「有沒有暴擊」，<strong>不看你面板暴率幾％</strong>：</p>
+          <ul>
+            <li><strong>驚懼之拳：</strong>暴擊時穿刺 1 次 → 100% 觸發</li>
+            <li><strong>墓園之觸：</strong>物理法術暴擊釘身 → 100% 觸發</li>
+            <li><strong>暴擊時施放 / 野心天才 / 突發升級：</strong>100% 觸發</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>順帶確認 1.0 暴率部位：</strong>通用暴率後綴出現在 <code>頭盔 / 手套 / 項鍊</code>（戒指沒有）；法術暴率在 <code>法杖 / 長杖 / 法器</code>。高暴率<strong>只影響暴傷保留率</strong>，所以只要 78 等<strong>不點暴傷大點</strong>，0 暴率裝完全不虧！</p>
+        </div>
+
+        <div class="mini-box sky">
+          <h3>② 沒錢買天價 +技能等級照樣能刷！</h3>
+          <p>Raxx 終局版裡那些 <code>+1 法術符文</code>、<code>+1 植物靈魂核心</code>、<code>+3 項鍊</code>、<code>信仰稜鏡</code> 全都是 20D 等級的後期上限。</p>
+          <ul>
+            <li><strong>低配現況就有 +5 等：</strong>捕嘯者（<code>+3 物理法術</code>＋~95% 更多法傷＋雙 40% 法傷符文）＋ 1～3E 的 <code>+2 全部法術項鍊</code>，打白／黃圖～中紅圖（T1～T12）傷害綽綽有餘。</li>
+            <li><strong>穿刺是低配打王救星：</strong>裝上 <strong>驚懼之拳</strong> ＋ <strong>蟲群（剜除）</strong> ＋ <strong>刀刀見骨（+40% 法術穿刺）</strong> ＋ <strong>折磨（釘身穿刺 +50%）</strong>，打王直接多一條獨立乘區！</li>
+          </ul>
+        </div>
+
+        <div class="mini-box warn">
+          <h3>③ 混搭 Cheap 盤 × 雙傳奇必改 4 點！</h3>
+          <p>Raxx 的 <code>Cheap</code> 原版是拿<strong>高暴率稀有長杖（帶感電）</strong>，如果你照抄它的技能與精魂會卡死！換穿雙傳奇務必改這 4 處：</p>
+          <ol>
+            <li><strong>精魂改開蟲群：</strong>把 Cheap 的 <code>魔力痕跡(30)</code> 換成 <strong>貪婪蟲群(30) 串 剜除</strong>（抽穿刺必要！）。</li>
+            <li><strong>閃電風暴降 Lv 5：</strong>捕嘯者不感電，CoC 裡別放 18 等，直接切 <strong>Lv 5 省魔</strong>並拆掉 <code>感電</code> 輔助。</li>
+            <li><strong>補上純粹／野性殘暴：</strong>捕嘯者無元素傷，直接爽吃物理殘暴乘區。</li>
+            <li><strong>未三昇不插衰敗：</strong>沒點到 <code>首道毒刺</code> 前，纏繞別插 <code>衰敗</code>。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="table-scroll" style="margin-top:16px;">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">項目</th>
+              <th style="width:38%;">Raxx Cheap 原版（121 點・稀有長杖）</th>
+              <th style="width:44%;">你的 Lv 78 低配雙傳奇修正版（101 點）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>武器／手套</strong></td>
+              <td>稀有長杖（+5 物法＋60% 額外電傷＋暴率）＋ 315 ES 黃手套</td>
+              <td><strong>捕嘯者（雙 40% 法傷符文）＋ 驚懼之拳（暴擊上穿刺）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>精魂（130）</strong></td>
+              <td>CoC（100）＋ 魔力痕跡（30）</td>
+              <td><strong>CoC（100）＋ 貪婪蟲群（30，串剜除抽穿刺＋破甲）</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CoC 閃電風暴</strong></td>
+              <td>控 18 等＋串「感電」</td>
+              <td><strong>直接切 Lv 5</strong>（不感電只澆水，魔耗大幅下降！）＋ 效率 II / 增幅範圍 II</td>
+            </tr>
+            <tr>
+              <td><strong>天賦取捨</strong></td>
+              <td>121 點全滿（含暴傷大點與 3 圈純 ES 防禦）</td>
+              <td><strong>101 點精準砍 20 點</strong>（砍麻木、粉碎之力、明光之冠、重裝緩衝等）</td>
+            </tr>
+            <tr>
+              <td><strong>項鍊塗油</strong></td>
+              <td>塗 <code>Acceleration</code>（Cheap 也是自己走去點墓園之觸）</td>
+              <td><strong>免買 3D 苦難塗油</strong>；沿用 Cheap 走線自點墓園之觸，項鍊可花 3～5E 塗平價施速／法傷過渡</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LV 78 PASSIVE TREE (101 PTS) -->
+    <section id="passive" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">02</span>Lv 78（101 點）天賦取捨表：Cheap 121 點該先放掉哪 20 點？</h2>
+          <p class="sec-sub">點擊上方分類可篩選；每張卡片皆可一鍵複製名稱，直接貼進遊戲天賦樹右上角搜尋框對照！</p>
+        </div>
+      </div>
+
+      <div class="points-strip">
+        <div class="pbox">
+          <div class="pl">Raxx Cheap 滿等原盤</div>
+          <div class="pv">121 點</div>
+        </div>
+        <div class="pbox">
+          <div class="pl">你目前 Lv 78（77級＋24書）</div>
+          <div class="pv em">101 點</div>
+        </div>
+        <div class="pbox">
+          <div class="pl">需要精簡的點數</div>
+          <div class="pv rd">−20 點</div>
+        </div>
+        <div class="pbox">
+          <div class="pl">三昇未見之道額外加贈</div>
+          <div class="pv">+1 點（共 102）</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="nodeFilterTabs">
+        <button class="tab-btn active gold-tab" onclick="filterNodes('all', this)">📋 全部節點（26＋2 推薦補點）</button>
+        <button class="tab-btn" onclick="filterNodes('drop', this)">✂️ Lv 78 優先放掉（省 ~20 點）</button>
+        <button class="tab-btn" onclick="filterNodes('keep', this)">✅ Lv 78 必留核心引擎</button>
+        <button class="tab-btn" onclick="filterNodes('asc3', this)">🔮 三昇「未見之道」專屬藍點</button>
+      </div>
+
+      <div class="node-grid" id="nodeGrid">
+        <!-- DROP FIRST -->
+        <div class="node-card status-drop" data-cat="drop">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">暴擊傷害核心 <span class="badge badge-danger">✂️ 第 1 順位放掉（省 3～4 點）</span></div>
+                <div class="node-en">Desensitisation · Cheap #17</div>
+              </div>
+            </div>
+            <div class="node-stats">+25% 暴擊傷害加成；敵人對你的暴傷 -25%。</div>
+            <div class="node-reason"><strong>放掉理由：</strong>11% 暴率吃強制結果重骰懲罰，+25% 暴傷實際只多不到 <strong>4% 總傷</strong>；且一昇「微小損害」已讓敵人暴率不幸，78 等完全不用點。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('暴擊傷害核心')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('Desensitisation')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-drop" data-cat="drop">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">粉碎之力 <span class="badge badge-danger">✂️ 第 2 順位放掉（省 3～4 點）</span></div>
+                <div class="node-en">Shredding Force · Cheap #26</div>
+              </div>
+            </div>
+            <div class="node-stats">過去 8 秒每釘身 1 名敵人 +10% 暴傷加成（最多 +50%）。</div>
+            <div class="node-reason"><strong>放掉理由：</strong>打單一頭目只有 1 層（+10% 暴傷），在 11% 暴率下實傷僅 <strong>+1.6%</strong>！退掉省 3～4 點投資到核心點划算十倍。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('粉碎之力')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('Shredding Force')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-drop" data-cat="drop">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">明光之冠 <span class="badge badge-danger">✂️ 第 3 順位放掉（省 4 點）</span></div>
+                <div class="node-en">Illuminated Crown · Cheap #21</div>
+              </div>
+            </div>
+            <div class="node-stats">+70% 裝備頭盔的能量護盾；+20% 照亮範圍。</div>
+            <div class="node-reason"><strong>放掉理由：</strong>Raxx 戴 552 ES 終局頭才值 4 點；你現在還是過渡頭盔，等之後換 350+ ES 純盾頭再點回來。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('明光之冠')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('Illuminated Crown')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-drop" data-cat="drop">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">重裝緩衝 ＋ 聖潔 <span class="badge badge-danger">✂️ 第 4 順位先放（省 6～8 點）</span></div>
+                <div class="node-en">Heavy Buffer (#20) · Hallowed (#22)</div>
+              </div>
+            </div>
+            <div class="node-stats">重裝緩衝：+40% 最大能盾、<strong>5% 傷害穿透能盾</strong>；聖潔：20% 最大能盾加至暈眩／異常門檻。</div>
+            <div class="node-reason"><strong>放掉理由：</strong>你穿<strong>浪湧塑形器（甲盾混防）＋驚懼之拳（護甲手）</strong>，不是 4,000+ 純能盾；重裝緩衝還會破滿血。若覺得脆，優先花 4 點改點左下的<strong>自然精華＋森林壁壘</strong>吃雙防更強！</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('重裝緩衝')">📋 重裝緩衝</button>
+            <button class="copy-mini" onclick="copyText('聖潔')">📋 聖潔</button>
+          </div>
+        </div>
+
+        <div class="node-card status-drop" data-cat="drop">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">遠距離珠寶洞 ×2 <span class="badge badge-danger">✂️ 第 5 順位先放（省 2～4 點）</span></div>
+                <div class="node-en">Extra Jewel Sockets (留 1～2 順路洞即可)</div>
+              </div>
+            </div>
+            <div class="node-stats">Cheap 滿盤開了 4 個珠寶洞放頂級四詞藍玉珠寶。</div>
+            <div class="node-reason"><strong>放掉理由：</strong>低配手邊還沒好珠寶前，只留主幹順路的 1～2 個洞，省下 2～4 點。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('珠寶插槽')">📋 搜尋珠寶洞</button>
+          </div>
+        </div>
+
+        <!-- KEEP CORE -->
+        <div class="node-card status-keep" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">刀刀見骨 <span class="badge badge-emerald">★穿驚懼之拳必留！</span></div>
+                <div class="node-en">Cut to the Bone · Cheap #19</div>
+              </div>
+            </div>
+            <div class="node-stats"><strong>增加 40% 法術所造成之穿刺的幅度</strong>；+25% 法術暴傷加成。</div>
+            <div class="node-reason"><strong>特別提醒：</strong>雖然帶暴傷，但核心是<strong>+40% 法術穿刺幅度</strong>！沒穿驚懼之拳時是廢點，<strong>穿了驚懼之拳後是打王核心增傷必留！</strong></div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('刀刀見骨')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('Cut to the Bone')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-keep" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">墓園之觸 ＋ 葬骨禮堂之力 ＋ 骨化 ＋ 折磨 <span class="badge badge-emerald">✅ 釘身穿刺核心</span></div>
+                <div class="node-en">Touch of the Grave (#14) · Might of the Ossuary (#15) · Ossification (#25) · Excruciation (#23)</div>
+              </div>
+            </div>
+            <div class="node-stats">物法暴擊釘身｜無視釘身敵人物減｜對釘身 +15% 額外物傷＆+30% 擊中傷｜<strong>對釘身目標穿刺效果 +50%</strong>。</div>
+            <div class="node-reason">捕嘯者＋驚懼之拳整套系統的心臟；沒 3D 買塗油前照 Cheap 路線直走點滿這 4 顆（過路順拿 <strong>墓穴守護者 #13</strong> 與 <strong>冶鍊之意 #16</strong>）。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('墓園之觸')">📋 墓園之觸</button>
+            <button class="copy-mini" onclick="copyText('葬骨禮堂之力')">📋 葬骨禮堂之力</button>
+            <button class="copy-mini" onclick="copyText('骨化')">📋 骨化</button>
+            <button class="copy-mini" onclick="copyText('折磨')">📋 折磨</button>
+          </div>
+        </div>
+
+        <div class="node-card status-keep" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">荒野湧浪咒 ＋ 危險綻放 ＋ 回歸自然 ＋ 緊縮 <span class="badge badge-emerald">✅ 植物核心</span></div>
+                <div class="node-en">Wildsurge Incantation (#9) · Dangerous Blossom (#10) · Return to Nature (#11) · Constricting (#8)</div>
+              </div>
+            </div>
+            <div class="node-stats">植物／風暴 +50% 更多傷害、-50% 消耗、-75% 持續｜+10% 額外物理傷｜+20% 植物持續＆擊殺增傷｜+25% 物傷。</div>
+            <div class="node-reason">全流派基礎傷害與省魔基石，一點都不能省（起點過路含 <strong>荒野守護者 #1、災厄先驅 #2、持久咒語 #3、懸念 #4、徑向力 #7</strong>）。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('荒野湧浪咒')">📋 荒野湧浪咒</button>
+            <button class="copy-mini" onclick="copyText('危險綻放')">📋 危險綻放</button>
+            <button class="copy-mini" onclick="copyText('回歸自然')">📋 回歸自然</button>
+          </div>
+        </div>
+
+        <div class="node-card status-keep" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">野心天才 ＋ 奧術本質 ＋ 突發升級 <span class="badge badge-emerald">✅ 必暴常駐施速＆法傷</span></div>
+                <div class="node-en">Aspiring Genius (#12) · Arcane Nature (#5) · Sudden Escalation (#18)</div>
+              </div>
+            </div>
+            <div class="node-stats">暴擊拿秘能波動＆+20% 回魔（同時加速浪湧回盾！）｜秘能時 +30% 法傷＆+12% 範圍（連小點 +60%）｜近期暴擊 <strong>+25% 法傷＆+8% 施法速度</strong>。</div>
+            <div class="node-reason">強制結果讓這三圈 100% 常駐生效，彌補捕嘯者本身 0 施法速度與 0 法傷% 的短板！</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('野心天才')">📋 野心天才</button>
+            <button class="copy-mini" onclick="copyText('奧術本質')">📋 奧術本質</button>
+            <button class="copy-mini" onclick="copyText('突發升級')">📋 突發升級</button>
+          </div>
+        </div>
+
+        <div class="node-card status-keep" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">冶鍊之意 <span class="badge badge-emerald">✅ 破甲放大＋補力量</span></div>
+                <div class="node-en">Tempered Mind · Cheap #16</div>
+              </div>
+            </div>
+            <div class="node-stats">+20% 物理傷害、+10 力量、<strong>+15% 完全破甲效果</strong>。</div>
+            <div class="node-reason">同時放大貪婪蟲群／衰敗的完全破甲增傷，又幫你補力量穿驚懼之拳與護甲能盾裝。</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('冶鍊之意')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('Tempered Mind')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-opt" data-cat="keep">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">自然精華 ＋ 森林壁壘 <span class="badge badge-amber">💡 過渡生存首選（4 點）</span></div>
+                <div class="node-en">Natural Essence · Bastion of the Forest</div>
+              </div>
+            </div>
+            <div class="node-stats">緊貼起點主幹零過路 4 點：+43% 護甲、+28% 最大能盾、+15% 護甲套用元素傷、+10% 能盾充能啟動加快。</div>
+            <div class="node-reason">取代昂貴的純 ES 圈（重裝緩衝／明光之冠），完美吃滿你身上的<strong>浪湧塑形器（甲盾）＋驚懼之拳（護甲）</strong>！</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('自然精華')">📋 自然精華</button>
+            <button class="copy-mini" onclick="copyText('森林壁壘')">📋 森林壁壘</button>
+          </div>
+        </div>
+
+        <!-- ASCENDANCY 3 ORACLE HIDDEN NODES -->
+        <div class="node-card status-asc3" data-cat="asc3">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">首道毒刺 <span class="badge badge-purple">🔮 三昇解鎖・衰敗破甲開關</span></div>
+                <div class="node-en">First Sting · 未見之道專屬</div>
+              </div>
+            </div>
+            <div class="node-stats">對未中毒目標 <strong>50% 機率上毒</strong>、中毒幅度 +30%。</div>
+            <div class="node-reason"><strong>三昇後點出來</strong>，才把 <code>衰敗（Corrosion）</code> 插到纏繞上！同時在 1.0 裡，從中毒目標身上抽穿刺還會觸發<strong>額外物理爆炸</strong>！</div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('首道毒刺')">📋 複製中文</button>
+            <button class="copy-mini" onclick="copyText('First Sting')">📋 Copy EN</button>
+          </div>
+        </div>
+
+        <div class="node-card status-asc3" data-cat="asc3">
+          <div>
+            <div class="node-top">
+              <div>
+                <div class="node-name">同袍情誼 ＋ 風暴之力 ＋ 夜之噬 <span class="badge badge-purple">🔮 三昇解鎖・三大爆發點</span></div>
+                <div class="node-en">Comradery (#6) · Power of the Storm (#24) · Night's Bite</div>
+              </div>
+            </div>
+            <div class="node-stats"><strong>同袍情誼：</strong>5 點 +75% 全傷（含蟲群）；<strong>風暴之力：</strong>近期觸發 +50% 傷＆+40% CoC 能量；<strong>夜之噬：</strong>法術 <strong>+12% 額外混沌傷</strong>（捕嘯者不擋混沌傷！）。</div>
+            <div class="node-reason">還沒過三昇前這 3 圈都點不到；過完三昇立刻依序補進來！<em>（※點了夜之噬後，輔助改用 <code>野性殘暴 II</code>，不要用禁混傷的 <code>純粹殘暴</code>。）</em></div>
+          </div>
+          <div class="copy-row">
+            <button class="copy-mini" onclick="copyText('同袍情誼')">📋 同袍情誼</button>
+            <button class="copy-mini" onclick="copyText('風暴之力')">📋 風暴之力</button>
+            <button class="copy-mini" onclick="copyText('夜之噬')">📋 夜之噬</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-box tip" style="margin-top:16px;">
+        <h4>📈 Lv 78 → 90 後續升級補點順序（不用再重洗）</h4>
+        <ol>
+          <li><strong>現在 Lv 78（101 點）：</strong>先砍掉上方紅框 5 組（省 ~20 點），把左邊 <strong>奧術本質 / 突發升級</strong> 與右邊 <strong>墓園之觸 / 葬骨 / 骨化 / 折磨 / 刀刀見骨</strong> 全穩住；若容易死就花 4 點點左下 <strong>自然精華＋森林壁壘</strong>。</li>
+          <li><strong>過第 3 昇華（未見之道）：</strong>立刻補 <strong>首道毒刺</strong>（開纏繞衰敗破甲＋中毒穿刺爆）→ <strong>風暴之力</strong> → <strong>同袍情誼</strong> → <strong>夜之噬</strong>。</li>
+          <li><strong>Lv 82～88（補手感或補防禦）：</strong>覺得藤蔓持續太短／施速慢 → 補左邊 <strong>反覆無常（+25% 施速）</strong> 或 <strong>時空法術（+40% 持續）</strong>；換上 350+ ES 高盾頭盔與高盾胸甲後，再把 <strong>明光之冠＋聖潔</strong> 點回來。</li>
+          <li><strong>Lv 90+ 進階轉型：</strong>存到 3D 塗上 <strong>墓園之觸</strong> 省回 ~20 過路點，或存夠整套高暴率裝（面板達 40%+）時，才回頭點 <strong>暴擊傷害核心 / 粉碎之力</strong>。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SKILLS & SPIRIT -->
+    <section id="skills" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">03</span>技能寶石與 130 精魂串法（切換「二昇現況」vs「三昇成型」）</h2>
+          <p class="sec-sub">已針對 <strong>捕嘯者＋驚懼之拳</strong> 全數修正（1.0 允許跨技能重複使用同一種輔助寶石）。</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchStage('s2', this)">⚡ 二昇現況（4 昇華・尚未點首道毒刺）</button>
+        <button class="tab-btn purple-tab" onclick="switchStage('s3', this)">🔮 三昇成型（6 昇華・已點首道毒刺＋夜之噬）</button>
+      </div>
+
+      <!-- STAGE 2 ASCENDANCY -->
+      <div class="tab-panel active" data-stage="s2">
+        <div class="skill-stack">
+          <div class="skill-row is-primary">
+            <div class="skill-head">
+              <div class="skill-title">纏繞 <span class="gem-en">Entangle · 主清圖＋疊穿刺＋觸發 CoC</span></div>
+              <span class="badge badge-emerald">⚠️ 鎖定武器組 I・絕不插衰敗/精準破壞</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">飛速生長<small>Accelerated Growth</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">極盛 II<small>Zenith II (魔&gt;90%增傷)</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip warn-chip">純粹殘暴（或野性殘暴 II）<small>Pure Brutality / Brutality II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精（或疾速施法 II）<small>Physical Mastery / Rapid Casting II</small></div>
+            </div>
+            <div class="skill-note">💡 只有 4 洞時先放：<code>飛速生長 ＋ 純粹殘暴(或野性殘暴 II) ＋ 分量 ＋ 極盛 II</code>。未點「首道毒刺」前不要插衰敗！</div>
+          </div>
+
+          <div class="skill-row is-boss">
+            <div class="skill-head">
+              <div class="skill-title">藤蔓痛打 <span class="gem-en">Thrashing Vines · 單體打王核心</span></div>
+              <span class="badge badge-danger">⚠️ 鎖定武器組 I・優先打滿 20% 品質</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">疾速施法 II<small>Rapid Casting II (1.0 加速抽打!)</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">集中範圍<small>Concentrated Area</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip warn-chip">純粹殘暴（或野性殘暴 II）<small>Pure Brutality / Brutality II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精<small>Physical Mastery</small></div>
+            </div>
+            <div class="skill-note">💡 1.0 藤蔓痛打鎖定速度直接吃施法速度，<strong>疾速施法 II</strong> 在你低配沒施速時體感最好！20% 品質讓過度生長再多 <strong>+20% 更多傷害</strong>。</div>
+          </div>
+
+          <div class="skill-row is-staff">
+            <div class="skill-head">
+              <div class="skill-title">永恆尖嘯 <span class="gem-en">Eternal Screams · 捕嘯者內建（每 0.5 秒抽 2 層穿刺！）</span></div>
+              <span class="badge badge-purple">★ 4 洞務必插滿（無範圍標籤）</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip warn-chip">純粹殘暴（或野性殘暴 II）<small>Pure Brutality / Brutality II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精<small>Physical Mastery</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip highlight">處刑 II（打王）或 骨片爆炸（清圖）<small>Execute II / Bone Shrapnel</small></div>
+            </div>
+            <div class="skill-note">💡 依 PoE2DB 1.0，永恆尖嘯無範圍標籤且屬被觸發技能，<strong>不能插集中範圍或細思施法</strong>。王戰用 <code>處刑 II</code>（或 <code>極盛 II</code>），愛刷圖炸屏可換 <code>骨片爆炸</code>。</div>
+          </div>
+
+          <div class="skill-row is-storm">
+            <div class="skill-head">
+              <div class="skill-title">暴擊時施放 <span class="gem-en">Cast on Critical · 100 精魂</span></div>
+              <span class="badge badge-sky">★ 捕嘯者專用：閃電風暴切 Lv 5 最省魔！</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">Lv 5 閃電風暴<small>Thunderstorm (只負責澆水)</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">效率 II<small>Efficiency II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">增幅範圍 II<small>Magnified Area II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">無盡能量 II（或延長持續時間）<small>Boundless Energy II / Prolonged Dur.</small></div>
+            </div>
+            <div class="skill-note">💡 捕嘯者「不造成元素傷害」，閃電風暴無法感電，因此<strong>絕對不需要切 18 等，也別插「感電」輔助</strong>！切 Lv 5 可以大幅降低 CoC 觸發耗魔，讓魔力常駐 90%+ 穩吃極盛 II。</div>
+          </div>
+
+          <div class="skill-row is-spirit">
+            <div class="skill-head">
+              <div class="skill-title">貪婪蟲群 <span class="gem-en">Ravenous Swarm · 30 精魂（總計 130 精魂）</span></div>
+              <span class="badge badge-amber">★ 驚懼之拳穿刺抽取引擎！必開！</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">剜除 ★核心必插<small>Excision (每次攻擊額外抽 1 層穿刺)</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">疾速攻擊 II<small>Rapid Attacks II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">護甲破壞者 II（日後換 厄羅克的鍛鍊）<small>Armour Demolisher II → Uruk's Smelting</small></div>
+            </div>
+            <div class="skill-note">💡 1.0 蟲群已改常駐且自帶破甲；串上 <strong>剜除</strong> 後，只要你站在頭目附近讓蟲群咬得到，就能把 <code>驚懼之拳</code> 疊滿的穿刺瘋狂抽出來變秒殺級爆發！（不要同時開會佔精魂的活力／清晰，避免把 130 精魂卡爆。）</div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-head">
+              <div class="skill-title">脆弱（選配王戰詛咒） <span class="gem-en">Vulnerability · 打王降護甲補傷</span></div>
+              <span class="badge">手動按 1 下即可</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip">增強詛咒<small>Heightened Curse</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">延長持續時間<small>Prolonged Duration</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">效率 II<small>Efficiency II</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3 ASCENDANCY -->
+      <div class="tab-panel" data-stage="s3">
+        <div class="mini-box sky" style="margin-bottom:14px;">
+          <h4>🔮 過第 3 昇華（未見之道）並點出「首道毒刺 ＋ 夜之噬」後，只改這 2 件事！</h4>
+          <ol>
+            <li><strong>全面把 <code>純粹殘暴</code> 換回 <code>野性殘暴 II</code>：</strong>因為 <code>純粹殘暴</code> 會禁用混沌傷，會把「夜之噬（+12% 額外混沌傷）」吃光；改用 <strong>野性殘暴 II（+30% 額外物傷、不禁用混沌傷）</strong> 才雙吃！</li>
+            <li><strong>纏繞插上 <code>衰敗（Corrosion）</code>：</strong>靠 <code>首道毒刺</code> 讓高傷纏繞第一下上大毒 → <code>衰敗</code> 瞬間把頭目護甲打穿，同時觸發 1.0「對中毒目標抽穿刺引發物理爆炸」！</li>
+          </ol>
+        </div>
+
+        <div class="skill-stack">
+          <div class="skill-row is-primary">
+            <div class="skill-head">
+              <div class="skill-title">纏繞（三昇完全體） <span class="gem-en">Entangle · 靠首道毒刺上毒＋衰敗瞬破甲</span></div>
+              <span class="badge badge-purple">★ 已點首道毒刺後才換這套</span>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">衰敗（Corrosion）<small>30% 中毒傷瞬破甲</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">飛速生長<small>Accelerated Growth</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip warn-chip">野性殘暴 II（別用純粹殘暴！）<small>Brutality II (相容夜之噬混傷)</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精<small>Physical Mastery</small></div>
+            </div>
+            <div class="skill-note">💡 若發現蟲群不小心搶走「第一次上毒」名額，照 Raxx 建議可在蟲群補插一顆禁毒手段；但實戰中纏繞射程遠又快，幾乎都是纏繞先上毒。</div>
+          </div>
+
+          <div class="skill-row is-boss">
+            <div class="skill-head">
+              <div class="skill-title">藤蔓痛打（三昇完全體） <span class="gem-en">Thrashing Vines</span></div>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip highlight">疾速施法 II<small>Rapid Casting II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">集中範圍<small>Concentrated Area</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip warn-chip">野性殘暴 II<small>Brutality II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精<small>Physical Mastery</small></div>
+            </div>
+          </div>
+
+          <div class="skill-row is-staff">
+            <div class="skill-head">
+              <div class="skill-title">永恆尖嘯（三昇完全體） <span class="gem-en">Eternal Screams</span></div>
+            </div>
+            <div class="link-chain">
+              <div class="sup-chip warn-chip">野性殘暴 II<small>Brutality II</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">分量<small>Heft</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip">物理專精<small>Physical Mastery</small></div>
+              <span class="link-plus">＋</span>
+              <div class="sup-chip highlight">處刑 II（或 骨片爆炸）<small>Execute II / Bone Shrapnel</small></div>
+            </div>
+          </div>
+
+          <div class="skill-row is-spirit">
+            <div class="skill-head">
+              <div class="skill-title">CoC（100）＋ 貪婪蟲群（30） <span class="gem-en">維持與二昇相同</span></div>
+            </div>
+            <div class="skill-note" style="margin-top:0;border-top:none;padding-top:0;">CoC 維持 <code>Lv 5 閃電風暴＋效率 II＋增幅範圍 II＋無盡能量 II</code>；貪婪蟲群維持 <code>剜除＋疾速攻擊 II＋護甲破壞者 II（日後換 厄羅克的鍛鍊）</code>。第 4 昇華 Raxx 1.0 已改選 <strong>命見視野（Fateful Vision → 命運同調 Align Fate）</strong> 拿 30% 更多法術爆發！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BOSS ROTATION & CHECKLIST -->
+    <section id="bossing" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">04</span>王戰實戰節奏 ＆ 6 項防掉傷自檢表</h2>
+          <p class="sec-sub">勾選狀態會自動存進你的瀏覽器，換完裝或進圖前 30 秒掃一遍就不會出現「莫名刮痧」。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-box tip">
+          <h3>⚔️ 1.0 捕嘯者＋驚懼之拳 王戰黃金節奏</h3>
+          <ol>
+            <li><strong>開王先上詛咒（若有帶）：</strong>丟 1 次 <strong>脆弱</strong>。</li>
+            <li><strong>中鍵開 <code>釋放（Unleash）</code> → 放 1 次 <code>藤蔓痛打</code></strong>（長在王腳下，<strong>千萬不要連按！</strong>連按會蓋掉舊藤蔓、空燒魔力且 DPS 暴跌）。</li>
+            <li><strong>標準循環「1 藤蔓：3 纏繞」：</strong>放完 1 次藤蔓後連丟 <strong>3 次纏繞</strong>（CoC 自動在王頭上落雷澆水＋必暴疊滿穿刺＋釘身觸發永恆尖嘯）。</li>
+            <li><strong>⚠️ 最容易漏掉的秒王秘訣：站靠近一點！</strong>王被釘身平靜變木樁後，稍微走近中近距離讓<strong>貪婪蟲群咬得到王</strong>，蟲群＋剜除把穿刺狂抽出來，頭目血條才會整塊蒸發！</li>
+          </ol>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <h3 style="margin:0 0 10px;font-size:15.5px;color:var(--gold);">✅ 進圖前 6 項防掉傷自檢（可點擊打勾）</h3>
+          <div class="check-list" id="checklist">
+            <label class="check-item">
+              <input type="checkbox" data-chk="c1">
+              <div>
+                <strong>1. 纏繞、藤蔓痛打已「鎖定僅用武器組 I」</strong>
+                <span>有放變狼猛撲在武器組 II 時必查，避免閃招後拿變形魔符放法術直接掉 70% 傷。</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-chk="c2">
+              <div>
+                <strong>2. 貪婪蟲群已開啟且插上「剜除（Excision）」</strong>
+                <span>沒蟲群抽穿刺，驚懼之拳的穿刺一半都會爛在王身上抽不出來。</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-chk="c3">
+              <div>
+                <strong>3. 永恆尖嘯 4 洞已插滿，且沒插集中範圍／細思施法</strong>
+                <span>捕嘯者釘身後每 0.5 秒炸一次＋抽 2 層穿刺，白板 0 輔助會少一整套爆發。</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-chk="c4">
+              <div>
+                <strong>4. CoC 裡的閃電風暴已換成 Lv 5（且沒插感電）</strong>
+                <span>省下大量魔力消耗，讓纏繞穩定吃滿極盛 II（&gt;90% 魔力）。</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-chk="c5">
+              <div>
+                <strong>5. 纏繞與藤蔓上「沒有精準破壞」，未三昇前「沒有衰敗」</strong>
+                <span>精準破壞會禁暴直接廢掉必暴、CoC、釘身與驚懼之拳穿刺！</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-chk="c6">
+              <div>
+                <strong>6. 換上「驚懼之拳」後已按 C 確認三抗仍維持 75/75/75</strong>
+                <span>驚懼之拳本身 0 抗性！記得幫它打 1 洞塞倉庫單抗符文，或從戒指／腰帶補回少掉的抗性。</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GEAR & UPGRADE PATH -->
+    <section id="gear" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">05</span>低配雙傳奇配裝檢核 ＆ 後續省錢升級路線</h2>
+          <p class="sec-sub">先用現有 1E～5E 低配穩刷黃／紅圖存錢，完全不用急著碰數神聖石的終局裝。</p>
+        </div>
+      </div>
+
+      <div class="mini-box warn" style="margin-bottom:16px;">
+        <h4>🛡️ 換穿「驚懼之拳」特別注意：補回原本手套的抗性！</h4>
+        <p><strong>驚懼之拳（Dreadfist）</strong>本身提供護甲、+20～30% 暴傷與核心的「暴擊時穿刺 1 次」，但<strong>完全沒有元素抗性與生命</strong>。換上去後務必按 <code>C</code> 確認輿圖面板是否還在 <strong>75 / 75 / 75</strong>：</p>
+        <ul>
+          <li>最省錢解法：用 1 顆工匠石幫驚懼之拳<strong>打 1 洞</strong>，直接塞倉庫現有的單抗符文（+14%～18% 火或電抗）；</li>
+          <li>還差一點的話，優先靠 <strong>戒指／腰帶</strong>（因為這兩格換裝成本只要 1E～4E）把缺口補平即可，絕不要犧牲 75% 滿抗硬刷紅圖。</li>
+        </ul>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">階段</th>
+              <th style="width:16%;">預算帶</th>
+              <th style="width:68%;">最有感升級優先順序（照這順序花錢不走冤枉路）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-emerald">現在 Lv 78</span></td>
+              <td><strong>現有低配（數 E）</strong></td>
+              <td>
+                ① 維持 <strong>捕嘯者（雙 40%→換雙 50% 高階鍛鐵符文）＋ 驚懼之拳（打洞插抗性符文）＋ 浪湧塑形器（+30↑ 精魂）＋ +2 法術項鍊 ＋ 30% 跑速鞋</strong>；<br>
+                ② 把未切割技能石優先灌高 <strong>藤蔓痛打</strong> 與 <strong>纏繞</strong> 到 Lv 18～19，並把 <strong>藤蔓痛打打滿 20% 品質</strong>（過度生長 +20% 更多傷）；<br>
+                ③ 補一瓶 <strong>拉維安加之泉（Lavianga's Spirits）</strong> 傳奇魔藥（幾 E 就能入手，從此完全免按魔水、常駐高魔穩吃極盛 II！）；<br>
+                ④ 項鍊花 3～5E 塗一顆平價過渡油（如施速／法傷／持續時間），先不碰 3D 苦難油。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-sky">中紅圖 T11–15</span></td>
+              <td><strong>每件 10E～1D</strong></td>
+              <td>
+                ① <strong>通過第 3 昇華（未見之道）</strong> → 點出 <code>首道毒刺＋風暴之力＋同袍情誼＋夜之噬</code>，纏繞正式串上 <code>衰敗</code>，打王速度再翻倍；<br>
+                ② 把 <strong>貪婪蟲群</strong> 第 3 洞從 <code>護甲破壞者 II</code> 升級成血脈輔助 <strong>厄羅克的鍛鍊（Uruk's Smelting）</strong>（完全破甲永久讓王多吃 20% 物理傷！）；<br>
+                ③ 換 <strong>350～450+ ES 頭盔</strong>（配高抗性），這時再點回天賦的 <code>明光之冠</code>，能盾量直上 2,500～3,500+；<br>
+                ④ 副手武器組 2 可放一把便宜的 <strong>鳴響長杖（Chiming Staff）</strong> 打王前先踩一圈 <code>咒符之力（Sigil of Power）</code> 白嫖大量法傷！
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-gold">終局畢業</span></td>
+              <td><strong>3D～20D+</strong></td>
+              <td>
+                ① 存到 <strong>3D+</strong> 再把項鍊換成 <strong>+3 全部法術＋精魂</strong> 並塗上 <strong>墓園之觸（Touch of the Grave）</strong>，一次省出 ~20 顆過路天賦點；<br>
+                ② 精魂移到項鍊後，胸甲就能從浪湧塑形器換成 <strong>600～700+ ES 純能盾黃裝胸甲</strong>；<br>
+                ③ 等裝備換齊高暴率（頭＋鍊＋珠寶＋武器把面板撐到 <strong>35%～40%+</strong>）或改走 <code>God Tier</code>，才開始點暴傷大點。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <strong style="color:var(--gold);display:block;margin-bottom:10px;">🔗 1.0 新版官方市集快速篩選連結（已預設直購＋線上密語、≤5E）</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-gold" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo2OwWrDMBBEf6XMWYRg2pDoM5pjCWYrrdOlsqxI65Bg9O9FCS1pT93j7LzHLChKOhfYBVNSmSIs6EwS6D0wqkGkkWGxd5lpdKTugzMM9Jpa_DpRlnh82isNA8zNVmDflu8CRQ-DQYJyvj_Ew4IvKYgTXTWg77bbzW7zvF53MDhTmLntGSXC7rpq4KW0OR52oFC4HurhwblAM3nuH4I_wK9yyuLufrrAvtRaDfg0Sxo56n8lOimFnubjDSqT-2QtP6O72u4LSH2_ylwBAAA" target="_blank" rel="noopener">捕嘯者 2 洞 ≥92% ↗</a>
+          <a class="btn btn-emerald" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACl2Py47CMAxF_-WuI8SbIT8yC4Qq0xjGIm1D4lagKv-OAhLq4JVl69xjj0hK2ifYEV1Q6VpY0EDi6eQZ2UA5NrD4pYHTHwWOMC8mwR5G6CNwIVoHg7N45fheiIMF34OXWnRWgGq1_1ks1_PdbguDgXzPxdpIC7vaZAMnqUgd7Jl84nzMx0nmCL71EhputZoMv6B_gHZKvqL-8oJSV19Z08e5zLm8F8nxNHDShij1-0a6w25yqSfDLIWgMQEAAA" target="_blank" rel="noopener">高 roll 浪湧塑形器 ↗</a>
+          <a class="btn" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqWTXWrDMAyA76JnU_wb27nKKMFLtGFwkyx2Skvw3UdSVjqSbhnziyQkfZKMNEFMLo0Rygm6PvmuhRLc2fngXgNCJos_QvkyQbr2OHvbBgi8-ZBwuDl8AyXgpQ--9ukwJ1SMSyaYERQInF0YcS5w8i2UPBNofJzxDZRvLkTMx0ym34iCWyukplKskIpuMMk2RRqrDaeUrxvbT-HScKO4MnZFYWo_xWopmWbyfxRjGTOSW7OiFLsheoZoS9eMv_yK5UKagquNeX6i9BHHpjvcRJW65EKFAU_YztqA0cfk2hr39XYkX4tad2ObNvZvx7IZKrTQhWDwbFZGC1EoJczzCCmZ5VQpeOip7dJi3uvfzqp6sB_U2iV874br9-usa4yxG64HdxoDJsg5Exjw4wkknMMyvLtAWeglOA2ueVazH3yN9wSV5_cJZfn__yYEAAA" target="_blank" rel="noopener">乾淨 +2 法術項鍊 ↗</a>
+          <a class="btn" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqWS22rDMAyG30XXofiYxHmVUYKXqMXg2pntlJbidx9Ot9KSdhvMN5KQ9f2SrQvEpNMcobuAn5LxDjrQR22sfrcIuVryEbq3C6TzhCXrRqhgZ2zCcE2YETrA02TNYNKmFPRMMS7amkkFFRy1nbEoHIyDjra5gtHEIjBCt9M2Yq6-KFPEefSbq-mTT9r2aPGArngBo4lJuwFXVCafULeF-0unnCnFRUMEXzEl-aHTRwolklAiBRf_obBWUdoKptoVpf4zpCmQRpE1gz3rZFt9f-zgZ5fWRfkPj9gS3vCm5hReTUaFoIoRKeFO0fm0hDf6dcn6u_jOHXTCvQ_nx10dBozRh_MmGLeHnHMFAT9eIOzRLoPpE3R1s1xOQY-vFKdgBrwVyFzOJ5Ln54syAwAA" target="_blank" rel="noopener">乾淨混抗戒 ↗</a>
+          <a class="btn" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo2S3YrDIBCF32WupSSaP32VpQTXTItgNasmNATffTHdLS1pod44wzjfOYOzQogyTgHECm6M2lkQIGepjfw2CIls9QDia4W4jJirdgACJ20i-ltBDyBgDDgN7nC7-uiiND0avKDNkcegQ5RWIRCYpZkwK160BVEXicCgQxYcQJykCZjIHxWvo9FKx0O20TPKOavaomI7SvOKcsycndNnJu14WXYV5d2e-bGxNkNaXuwZtP4YQjllVdfQmu8o5SvKkfx_iXKTjfum9MH4XcFa1jashHeuyqoqOS3qGh4UrYtbeqff1qN_yB9CJSOenV-et0wpDMH55eC1PUNKiYDHnzcIM5ttMHkF0bTb4-jl8E5x9FrhvaFO-fwCtKVBI-wCAAA" target="_blank" rel="noopener">乾淨施速/回魔戒 ↗</a>
+          <a class="btn" href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACo2R3WrDMAyF30XXpiR2fhq_yijBddRhcOPMVkJD8LsPJ1tpyQLzjSWO9B1LXiCQojGAXMANZFwPEtSkjFVXixDZqgeQHwvQPGBS-w4Y3Iwl9JtgOpAwBBw7d9qulhwp26LFO_Yp8hhMINVrBAaTsiMmx7vpQfIyMuhMSIYdyJuyASP7oeJjsEYbOqVntII3jSjqrBA7SpX9m8IbLopzxctmR8n5H5RL4uzmfWeeM1GLuhI5HJnmRZE3PCtLiBf2u8ve0Zo-6duW25f8JdSK8NP5-f2ztMYQnJ9PV7QEMUYGHr8OEHay67DqAbKq12LyqjtyHLzR-GwoYzrf4J1M6zMCAAA" target="_blank" rel="noopener">乾淨混抗腰帶 ↗</a>
+          <a class="btn" href="https://mobalytics.gg/poe-2/builds/plant-druid-oracle-endgame-guide" target="_blank" rel="noopener">Raxx 1.0 Endgame 原頁 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') !== 'light';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 深色' : '☀️ 淺色';
+    }
+
+    function filterNodes(cat, btn) {
+      document.querySelectorAll('#nodeFilterTabs .tab-btn').forEach(b => b.classList.remove('active', 'gold-tab', 'danger-tab', 'purple-tab'));
+      btn.classList.add('active');
+      if (cat === 'all') btn.classList.add('gold-tab');
+      if (cat === 'drop') btn.classList.add('danger-tab');
+      if (cat === 'asc3') btn.classList.add('purple-tab');
+      document.querySelectorAll('#nodeGrid .node-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function switchStage(stageId, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-stage]').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-stage') === stageId);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = '✓ ' + msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('已複製：' + text); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Persist checklist in localStorage
+    const STORAGE_KEY = 'poe2_lv78_budget_checklist_v1';
+    (function initChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+        const key = cb.getAttribute('data-chk');
+        if (saved[key]) {
+          cb.checked = true;
+          cb.closest('.check-item').classList.add('checked');
+        }
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+          saved[key] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
