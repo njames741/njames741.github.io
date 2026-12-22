@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE 2 1.0 輿圖開圖順序與 75 點核心天賦全攻略（瓦爾克拉斯征服者）</title>
+  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者實機終局輿圖攻略：T1～T16 開圖順序、先行者要塞＆城塞光柱辨識、PoE2DB 1.0 真實 75 點核心輿圖天賦四階段加點全圖、多選天賦推薦、希爾妲／多里亞尼／賈多三大輿圖大師與六大聯盟樹推薦。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e0e;
+      --bg-elev: #111817;
+      --bg-card: #141d1b;
+      --bg-soft: #182321;
+      --bg-chip: #1c2926;
+      --border: rgba(212, 175, 96, 0.22);
+      --border-strong: rgba(212, 175, 96, 0.42);
+      --text: #eef2ef;
+      --text-2: #bac8c2;
+      --text-mute: #7f958d;
+      --gold: #e0b96a;
+      --gold-soft: rgba(224, 185, 106, 0.14);
+      --gold-border: rgba(224, 185, 106, 0.42);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.13);
+      --emerald-border: rgba(52, 211, 153, 0.40);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+      --sky-border: rgba(56, 189, 248, 0.40);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.42);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.13);
+      --purple-border: rgba(192, 132, 252, 0.40);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --radius: 14px;
+      --font-sans: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f3ed;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ef;
+      --bg-chip: #e9efe9;
+      --border: rgba(28, 54, 43, 0.15);
+      --border-strong: rgba(28, 54, 43, 0.30);
+      --text: #141c19;
+      --text-2: #354740;
+      --text-mute: #60766d;
+      --gold: #9a6d16;
+      --gold-soft: rgba(154, 109, 22, 0.10);
+      --gold-border: rgba(154, 109, 22, 0.34);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --emerald-border: rgba(4, 120, 87, 0.32);
+      --sky: #0369a1;
+      --sky-soft: rgba(3, 105, 161, 0.09);
+      --sky-border: rgba(3, 105, 161, 0.32);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --amber-border: rgba(180, 83, 9, 0.32);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.09);
+      --danger-border: rgba(185, 28, 28, 0.32);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.09);
+      --purple-border: rgba(126, 34, 206, 0.32);
+      --shadow: 0 8px 24px rgba(15, 24, 20, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      background:
+        radial-gradient(ellipse 900px 440px at 14% -4%, rgba(224, 185, 106, 0.11), transparent 72%),
+        radial-gradient(ellipse 760px 420px at 88% 8%, rgba(52, 211, 153, 0.09), transparent 72%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    /* Unified Topbar + Guide Switcher */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--gold-border);
+      background: #090d0c;
+      object-fit: contain;
+    }
+    .site-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .site-tab {
+      font-size: 12.6px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--text-2);
+      border: 1px solid transparent;
+      background: transparent;
+      transition: all 0.15s;
+    }
+    .site-tab:hover { color: var(--text); background: var(--bg-chip); text-decoration: none; }
+    .site-tab.current {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 7px; }
+    .subnav-bar {
+      background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+      border-top: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .subnav-label { color: var(--text-mute); font-weight: 700; margin-right: 4px; }
+    .subnav-inner a {
+      padding: 3px 9px;
+      border-radius: 7px;
+      color: var(--text-2);
+      font-weight: 700;
+    }
+    .subnav-inner a:hover { background: var(--bg-chip); color: var(--emerald); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .btn-gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+    .btn-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .btn-sky { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+    .btn-purple { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 18px 84px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(circle at 86% 24%, rgba(224, 185, 106, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 78%, rgba(52, 211, 153, 0.13), transparent 46%),
+        linear-gradient(135deg, #101917 0%, #0b1111 58%, #12151d 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      padding: 28px 30px 26px;
+    }
+    html[data-theme="light"] .hero {
+      background:
+        radial-gradient(circle at 86% 24%, rgba(154, 109, 22, 0.12), transparent 46%),
+        linear-gradient(135deg, #fbfaf5 0%, #f1f6f3 60%, #f5f2fa 100%);
+    }
+    .hero-kicker { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.8px;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-2);
+    }
+    .badge-gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+    .badge-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .badge-sky { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky); }
+    .badge-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .badge-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); border-color: var(--purple-border); color: var(--purple); }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 37px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero-deck {
+      margin: 0 0 20px;
+      max-width: 82ch;
+      font-size: 15px;
+      color: var(--text-2);
+    }
+
+    /* Visual Progression Ribbon */
+    .combo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--bg-elev) 85%, transparent);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 18px;
+    }
+    .combo-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      flex: 1 1 215px;
+    }
+    .combo-step img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: #080c0b;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .combo-step strong { display: block; font-size: 13.5px; color: var(--text); line-height: 1.25; }
+    .combo-step span { display: block; font-size: 11.8px; color: var(--text-mute); line-height: 1.3; }
+    .combo-arrow { color: var(--gold); font-weight: 900; font-size: 16px; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .verdict-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+      border: 1px solid var(--border);
+    }
+    .verdict-box .vl { font-size: 11.5px; font-weight: 700; color: var(--text-mute); margin-bottom: 3px; }
+    .verdict-box .vv { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .verdict-box .vv.emerald { color: var(--emerald); }
+    .verdict-box .vv.gold { color: var(--gold); }
+    .verdict-box .vv.danger { color: var(--danger); }
+    .verdict-box .vv.sky { color: var(--sky); }
+
+    /* Sections */
+    .sec { margin-top: 38px; scroll-margin-top: 110px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sec-sub { margin: 4px 0 0; font-size: 13.8px; color: var(--text-mute); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    /* Callout boxes */
+    .mini-box {
+      padding: 15px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .mini-box.warn { border-color: var(--danger-border); background: var(--danger-soft); }
+    .mini-box.tip { border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .mini-box.gold { border-color: var(--gold-border); background: var(--gold-soft); }
+    .mini-box.sky { border-color: var(--sky-border); background: var(--sky-soft); }
+    .mini-box h3, .mini-box h4 { margin: 0 0 8px; font-size: 15.5px; color: var(--text); }
+    .mini-box ul, .mini-box ol { margin: 0; padding-left: 20px; }
+    .mini-box li { margin-bottom: 6px; font-size: 13.8px; color: var(--text-2); }
+
+    /* Timeline Stage Cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stage-card {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      box-shadow: var(--shadow);
+    }
+    .stage-card.st-gold { border-left-color: var(--gold); }
+    .stage-card.st-sky { border-left-color: var(--sky); }
+    .stage-card.st-danger { border-left-color: var(--danger); }
+    .stage-card.st-purple { border-left-color: var(--purple); }
+    .stage-ico-col {
+      width: 68px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .stage-ico-col img {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      padding: 4px;
+      background: radial-gradient(circle, rgba(224,185,106,0.16), #080c0b);
+      border: 1px solid var(--gold-border);
+      object-fit: contain;
+    }
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stage-body h3 { margin: 0 0 6px; font-size: 15.8px; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .stage-body p { margin: 0 0 8px; font-size: 13.6px; color: var(--text-2); }
+    .stage-body ul { margin: 0; padding-left: 18px; font-size: 13.2px; color: var(--text-2); }
+    .stage-body li { margin-bottom: 4px; }
+
+    /* Beam Legend Strip */
+    .beam-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .beam-pill {
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .beam-dot {
+      width: 14px;
+      height: 36px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .beam-red { background: linear-gradient(180deg, #fca5a5, #dc2626); box-shadow: 0 0 14px rgba(239,68,68,0.65); }
+    .beam-blue { background: linear-gradient(180deg, #93c5fd, #2563eb); box-shadow: 0 0 14px rgba(59,130,246,0.65); }
+    .beam-orange { background: linear-gradient(180deg, #fdba74, #ea580c); box-shadow: 0 0 14px rgba(249,115,22,0.65); }
+    .beam-soft { background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 0 14px rgba(245,158,11,0.55); }
+    .beam-pill strong { display: block; font-size: 13.5px; color: var(--text); }
+    .beam-pill span { display: block; font-size: 12px; color: var(--text-mute); }
+
+    /* Real Atlas Tree Frame */
+    .tree-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-border);
+      background: #070b0a;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+    }
+    .tree-frame img { width: 100%; height: auto; transition: transform 0.2s ease; }
+    .tree-frame:hover img { transform: scale(1.008); }
+    .zoom-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(8, 12, 11, 0.9);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--gold); }
+    .tab-btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .tab-btn.active.gold-tab { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .tab-btn.active.sky-tab { background: var(--sky-soft); border-color: var(--sky); color: var(--sky); }
+    .tab-btn.active.purple-tab { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Real GGG Notable Cards */
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 12px;
+    }
+    .node-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--emerald);
+    }
+    .node-card.p2 { border-left-color: var(--gold); }
+    .node-card.p3 { border-left-color: var(--sky); }
+    .node-card.p4 { border-left-color: var(--purple); }
+    .node-card.skip { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger-soft) 45%, var(--bg-elev)); }
+    .node-card img { width: 56px; height: 56px; flex-shrink: 0; object-fit: contain; }
+    .node-info { flex: 1; min-width: 0; }
+    .node-name { font-weight: 800; font-size: 14.6px; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; line-height: 1.3; }
+    .node-en { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-mute); margin: 2px 0 5px; }
+    .node-stats { font-size: 12.9px; color: var(--text-2); line-height: 1.48; margin-bottom: 7px; }
+    .copy-mini-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .copy-mini {
+      font-family: var(--font-sans);
+      font-size: 11.4px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .copy-mini:hover { border-color: var(--emerald-border); color: var(--emerald); }
+
+    /* Master Cards */
+    .master-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .master-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .master-head h3 { margin: 0; font-size: 16.5px; color: var(--text); }
+    .master-tier-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .master-tier-row img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: #080c0b;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .master-tier-row strong { display: block; font-size: 13.6px; color: var(--text); }
+    .master-tier-row span { display: block; font-size: 12.4px; color: var(--text-2); margin-top: 2px; line-height: 1.4; }
+
+    /* League Subtree Cards */
+    .league-card {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .league-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      padding: 4px;
+      background: #080c0b;
+      border: 1px solid var(--gold-border);
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .league-card h4 { margin: 0 0 5px; font-size: 15px; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .league-card p { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table.poe-table { width: 100%; border-collapse: collapse; font-size: 13.8px; background: var(--bg-card); }
+    table.poe-table th {
+      text-align: left;
+      padding: 11px 13px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      font-size: 12.4px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.poe-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-2);
+    }
+    table.poe-table tr:last-child td { border-bottom: none; }
+    table.poe-table tr:hover td { background: color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+
+    /* Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 9px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-item:hover { border-color: var(--gold-border); }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; cursor: pointer; }
+    .check-item.checked { opacity: 0.62; border-color: var(--emerald-border); }
+    .check-item.checked strong { text-decoration: line-through; }
+    .check-item strong { display: block; color: var(--text); font-size: 13.8px; }
+    .check-item span { display: block; color: var(--text-2); font-size: 12.8px; margin-top: 2px; }
+
+    /* Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(4, 8, 7, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-bar {
+      width: 100%;
+      max-width: 1440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f4e2b4;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lightbox-img-wrap {
+      max-width: 96vw;
+      max-height: 85vh;
+      overflow: auto;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-border);
+      background: #0a0e0f;
+    }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 84vh; width: auto; height: auto; cursor: zoom-in; }
+    .lightbox-img-wrap img.zoomed { max-width: none; max-height: none; width: auto; cursor: zoom-out; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      background: #10251d;
+      color: #a7f3d0;
+      border: 1px solid #34d399;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .verdict-grid, .beam-strip, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .stage-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 20px 16px; }
+      .verdict-grid, .beam-strip, .grid-3 { grid-template-columns: 1fr; }
+      .stage-card { flex-direction: column; }
+      .stage-ico-col { flex-direction: row; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/atlas_1_0/waystone_t15.webp" decoding="async" alt="1.0 輿圖攻略">
+        <span>PoE 2 1.0 攻略站</span>
+      </div>
+      <nav class="site-tabs" aria-label="站內攻略分頁切換">
+        <a class="site-tab" href="index.html">🏠 總覽</a>
+        <a class="site-tab" href="path_of_exile_2_1_0.html">📖 六章拓荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_guide.html">🌱 植物先知開荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_lv78_budget_guide.html">⚡ Lv 78 低配雙傳奇</a>
+        <a class="site-tab current" href="poe2_1_0_atlas_guide.html">🗺️ 1.0 輿圖開圖＆天賦</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ 淺色</button>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <span class="subnav-label">本頁導覽：</span>
+        <a href="#order">01 開圖順序＆光柱</a>
+        <a href="#atlas-tree">02 真實 75 點天賦盤</a>
+        <a href="#choices">03 多選關鍵天賦</a>
+        <a href="#masters">04 三大輿圖大師</a>
+        <a href="#leagues">05 聯盟分支＆自檢</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="badge badge-gold">Path of Exile 2 · 1.0 瓦爾克拉斯征服者實裝重製版</span>
+        <span class="badge badge-emerald">核心輿圖天賦 75 點滿盤（PoE2DB 1.0 官方節點）</span>
+        <span class="badge badge-sky">含先行者要塞開圖順序・城塞光柱・三大輿圖大師</span>
+      </div>
+      <h1>PoE 2 1.0 輿圖開圖順序 ＆ 75 點核心天賦全攻略</h1>
+      <p class="hero-deck">
+        1.0 徹底重製了終局核心輿圖天賦樹（精簡為 <strong>80 顆強力大點／75 點上限</strong>，完全取代搶先體驗的舊版小點盤），並移除舊版東南西北自動完成機關。這份攻略直接對應 <strong>PoE2DB 1.0 繁中官方譯名與實機節點</strong>，照步驟從 T1 一路順推到起源高塔神聖仲裁者與 T16 刷肥！
+      </p>
+
+      <div class="combo-bar" aria-label="1.0 終局進度主軸">
+        <div class="combo-step">
+          <img src="assets/atlas_1_0/waystone_t1.webp" decoding="async" alt="T1 換界石">
+          <div><strong>① T1–T5 開先行者高塔</strong><span>揭開「先行者要塞」＋接征服者陣營</span></div>
+        </div>
+        <span class="combo-arrow">→</span>
+        <div class="combo-step">
+          <img src="assets/atlas_1_0/waystone_t10.webp" decoding="async" alt="T10 換界石">
+          <div><strong>② T6–T14 橫掃遠古詞綴圖</strong><span>點出 1→30 點直衝「神性之力＋尖塔」</span></div>
+        </div>
+        <span class="combo-arrow">→</span>
+        <div class="combo-step">
+          <img src="assets/atlas_1_0/primordial_core.webp" decoding="async" alt="原初核心">
+          <div><strong>③ T15 族長／女族長大廳</strong><span>拿火花＆搖籃 → 起源高塔斬神聖仲裁者</span></div>
+        </div>
+        <span class="combo-arrow">⇒</span>
+        <div class="combo-step" style="border-color: var(--gold-border);">
+          <img src="assets/atlas_1_0/waystone_t16.webp" decoding="async" alt="T16 換界石">
+          <div><strong>④ T15–16 75點滿盤刷肥</strong><span>4詞稀有碑牌＋三大城塞＋聯盟專精樹</span></div>
+        </div>
+      </div>
+
+      <div class="verdict-grid">
+        <div class="verdict-box">
+          <div class="vl">1.0 核心天賦上限</div>
+          <div class="vv emerald">75 點滿盤（80 點僅捨 5 傳奇小點）</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">1.0 點數唯一來源</div>
+          <div class="vv gold">要塞內「圖示遠古詞綴圖」＆任務</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">⚠️ 1.0 新制：死亡直接失敗！</div>
+          <div class="vv danger">族長／女族長大廳・封印寶庫等不可重打</div>
+        </div>
+        <div class="verdict-box">
+          <div class="vl">⚠️ 1.0 新制：碎片掉落規則</div>
+          <div class="vv sky">只吃「換界石本身掉落率」，不吃碑牌！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: 1.0 ATLAS OPENING ORDER & PROGRESSION             -->
+    <!-- ============================================================ -->
+    <section id="order" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">01</span>1.0 輿圖開圖順序（T1 → T16 零卡圖完整流程）</h2>
+          <p class="sec-sub">不要在外面無頭蒼蠅亂打白板普通圖！1.0 核心天賦點只給在 <strong>先行者要塞（Precursor Fortress）帶圖示的遠古詞綴圖</strong> 與主線任務點。</p>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- STEP 1 -->
+        <div class="stage-card">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/waystone_t1.webp" decoding="async" alt="T1 換界石">
+            <span class="stage-num">STEP 1</span>
+          </div>
+          <div class="stage-body">
+            <h3>剛進輿圖（T1–T5）：開高塔揭要塞＋啟用征服者 <span class="badge badge-emerald">Lv 65–75</span></h3>
+            <ul>
+              <li>在 <strong>札古拉特避難所</strong> 找 <strong>多里亞尼</strong> 解鎖地圖儀後，先往西北推通第一座 <strong>先行者高塔（Precursor Tower）</strong> 並啟動烽塔，揭開整座 <strong>先行者要塞</strong>。</li>
+              <li><strong>別忘記 1.0 征服者賽季機制！</strong>往輿圖<strong>東方</strong>推進並建起陣營城塞，加入三大勢力之一（艾茲麥 / 馬拉克斯 / 卡魯）——<strong>每控制 1 座城塞永久送 +1% 物品稀有度且可當免費起飛傳送點</strong>，還可招募最多 <strong>3 名指揮官</strong>自動幫你打換界石與守城，最終推向賽季巔峰頭目 <strong>Severa</strong>！</li>
+              <li>T1–T5 換界石上 <strong>蛻變石＋增幅石（魔法藍圖）</strong> 就好，省下稀缺點金／崇高石給紅圖。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="stage-card">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/waystone_t5.webp" decoding="async" alt="T5 換界石">
+            <span class="stage-num">STEP 2</span>
+          </div>
+          <div class="stage-body">
+            <h3>推通遠古之門＆東西大門（拿前 15 點！） <span class="badge badge-emerald">T5+ 頭目</span></h3>
+            <ul>
+              <li>進入先行者要塞後，<strong>專挑上面有發光大圖示（遠古詞綴 / Ancient Modifiers）的地圖打</strong>！打完摸終點的先行者中繼站就會直接給核心天賦點（沒圖示的白板過路圖不給點，繞過或速過即可）。</li>
+              <li>依序打通 <strong>遠古之門（Ancient Gateway）</strong> → 推進要塞左右翼往北牆打通 <strong>西側＆東側大門／謎室（Western &amp; Eastern Gateways / Enigma Chambers）</strong>（T5+ 頭目戰）打開中層要塞。</li>
+              <li>拿到前 15 點就照下方 <strong>階段一（翠綠 #1～#15）</strong> 點完「神殿＋保險箱＋精髓＋雙稀有換界石核心」，從此告別斷圖！</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="stage-card st-gold">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/waystone_t10.webp" decoding="async" alt="T10 換界石">
+            <span class="stage-num">STEP 3</span>
+          </div>
+          <div class="stage-body">
+            <h3>黃圖～早紅圖（T6–T12）：燃燒豐碑＆換界石永動 <span class="badge badge-gold">希爾妲神技</span></h3>
+            <ul>
+              <li>直推 <strong>燃燒豐碑（The Burning Monolith）</strong> 推進 <strong>灰燼仲裁者（Arbiter of Ash）</strong> 主線（1.0 灰燼仲裁者戰新增多次復活容錯）。</li>
+              <li><strong>爬階最穩引擎：</strong>輿圖大師切 <strong>希爾妲</strong> 選 T1 <code>強悍獵物</code>（25% 升級強大地圖頭目），<strong>強大地圖頭目必掉高一階換界石</strong>！<strong>高手省圖法：</strong>用低階換界石跑過路圖，把<strong>最高階換界石留給「強大地圖頭目」點</strong>！</li>
+              <li><strong>卡階＆防爆兩招：</strong>① 同階換界石 <strong>3 顆丟重鑄台換高 1 階</strong>、每次升級去多里亞尼商店掃貨；② <strong>6 詞換界石只剩 1 條命</strong>，機體未穩先做 4～5 詞（或開多里亞尼 +1 復活），且<strong>先殺地圖王再開裂痕／祭祀</strong>避免暴斃斷圖！</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="stage-card st-gold">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/node_spires_precursors.webp" decoding="async" alt="先行者尖塔">
+            <span class="stage-num">STEP 4</span>
+          </div>
+          <div class="stage-body">
+            <h3>中紅圖（T11–T14）：衝 30 點解鎖「遠古詞綴雪球」 <span class="badge badge-gold">刷點起飛</span></h3>
+            <ul>
+              <li>照 <strong>階段二（金黃 #16～#30）</strong> 優先直衝 <code>#20 卓越之境</code> → <code>#23 先行者尖塔</code> → <code>#26 神性之力</code> → <code>#30 先行者勢力</code>！</li>
+              <li>點出 <strong>先行者尖塔＋先行者勢力</strong> 後，每開一座高塔直接送周遭 3 張圖遠古詞綴、打遠古圖又有 50% 擴散到鄰圖——剩下的核心天賦點會像滾雪球一樣超快滿 75 點！</li>
+              <li>順手在 T11 附近刷 4 試煉巴雅解 <strong>第 4 昇華</strong>，並在譫妄迷霧中殺 5 隻頭目解鎖項鍊塗油。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="stage-card st-danger">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/primordial_core.webp" decoding="async" alt="原初核心">
+            <span class="stage-num">STEP 5</span>
+          </div>
+          <div class="stage-body">
+            <h3>T15 巔峰收官：女族長＆族長大廳 → 起源高塔 <span class="badge badge-danger">⚠️ 死即失敗</span></h3>
+            <ul>
+              <li>往要塞核心尋找 <strong>柔和橘色光柱</strong> 的 <strong>女族長大廳（Matriarch Hall）</strong> 與 <strong>族長大廳（Patriarch Hall）</strong>，擊殺各取得 <img src="assets/atlas_1_0/origin_spark.webp" decoding="async" alt="起源火花" style="display:inline;width:18px;height:18px;vertical-align:middle;"> <strong>起源火花</strong> 與 <img src="assets/atlas_1_0/origin_cradle.webp" decoding="async" alt="起源搖籃" style="display:inline;width:18px;height:18px;vertical-align:middle;"> <strong>起源搖籃</strong>。</li>
+              <li><strong>⚠️ 1.0 防翻車鐵則：</strong>這兩座大廳現在<strong>死亡會直接失敗無法重打</strong>！進圖前務必切多里亞尼 T1 <code>血肉縫補（+1 復活）</code> 並洗乾淨換界石詞綴（挑高「換界石掉落率」拉高碎片掉落！）。</li>
+              <li>把火花＋搖籃帶進 <strong>起源高塔（Lv 79・無限復活且不扣經驗！）</strong> 下層反應爐合成 <strong>原初核心</strong> → 搭電梯上頂層擊敗 <strong>神聖仲裁者（Arbiter of Divinity）</strong>（給 3 點天賦，並與要塞點數匯合收滿 75 點！）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="stage-card st-purple">
+          <div class="stage-ico-col">
+            <img src="assets/atlas_1_0/waystone_t16.webp" decoding="async" alt="T16 換界石">
+            <span class="stage-num">STEP 6</span>
+          </div>
+          <div class="stage-body">
+            <h3>T15–T16 終局刷肥：三城塞光柱＋4 詞稀有碑牌 <span class="badge badge-purple">75 點完全體</span></h3>
+            <ul>
+              <li>把高掉落率的 T15 稀有換界石抹 <strong>瓦爾寶珠</strong> 拚 <strong>T16 80+ 等圖</strong>（搭配多里亞尼 <code>解除安全鎖</code> 照耀 +1 等可衝到 81–82 等掉頂階 ilvl 基底！）。</li>
+              <li>不要原地繞圈，沿 <strong>單一方向往外推</strong> 找三大城塞刷危機碎片（<img src="assets/atlas_1_0/pinnacle_key1.webp" decoding="async" alt="危機碎片" style="display:inline;width:18px;height:18px;vertical-align:middle;"> 挑戰高階灰燼仲裁者）與異常地圖（搭配 <code>神性之力</code> 刷高價族裔輔助！）。</li>
+              <li>利用 <code>卓越之境</code> 把常用碑牌升級為 <strong>4 詞稀有碑牌</strong>，再專精 1～2 條聯盟樹（探險／譫妄／深淵／祭祀）穩定印神聖石！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beam Colors & 1.0 Rules -->
+      <div class="beam-strip" aria-label="1.0 輿圖遠方光柱辨識速查">
+        <div class="beam-pill">
+          <div class="beam-dot beam-red"></div>
+          <div><strong>🔴 紅色光柱＝石之城塞</strong><span>多里亞尼・掉落危機碎片</span></div>
+        </div>
+        <div class="beam-pill">
+          <div class="beam-dot beam-blue"></div>
+          <div><strong>🔵 藍色光柱＝鐵之城塞</strong><span>伯爵吉歐諾・掉落危機碎片</span></div>
+        </div>
+        <div class="beam-pill">
+          <div class="beam-dot beam-orange"></div>
+          <div><strong>🟠 橘色光柱＝銅之城塞</strong><span>賈曼拉・掉落危機碎片</span></div>
+        </div>
+        <div class="beam-pill">
+          <div class="beam-dot beam-soft"></div>
+          <div><strong>🟡 柔和橘光＝族長／女族長大廳</strong><span>掉起源火花＆起源搖籃（死即失敗！）</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="mini-box warn">
+          <h4>⚠️ PoE 2 1.0 輿圖三大「千萬別踩」新版改動（已核對 1.0 Patch Notes）</h4>
+          <ul>
+            <li><strong>舊版東南西北「自動完成要塞領點」已移除：</strong>不要再看搶先體驗舊攻略去狂點機關！現在 75 點改為直接打要塞帶圖示的遠古詞綴圖與任務即可輕鬆拿滿（地圖總點數遠大於 75，不用每張全清）。</li>
+            <li><strong>6 張死亡直接失敗地圖：</strong><code>族長大廳</code>、<code>女族長大廳</code>、<code>翡翠諸島</code>、<code>神聖蓄水池</code>、<code>廢棄豪宅</code>、<code>封印寶庫</code> 死了不能重打，進場必檢查詞綴！</li>
+            <li><strong>城塞＆大廳碎片掉落改動：</strong>危機碎片、起源火花、起源搖籃<strong>不再吃「碑牌」上的換界石掉落率</strong>，只吃<strong>換界石本身</strong>的換界石掉落機率（＋碑牌的額外地圖詞綴）！另注意 1.0 <strong>使用某機制碑牌會降低同類碑牌掉落</strong>，農碑牌與換界石時插<strong>輻照碑牌</strong>最萬用。</li>
+          </ul>
+        </div>
+        <div class="mini-box tip">
+          <h4>💡 植物天啟先知（捕嘯者＋驚懼之拳）開圖避坑詞綴</h4>
+          <ul>
+            <li><strong>最怕詞綴（看到直接換張或重洗）：</strong><code>無法回復魔力／降低回復率</code>（影響拉維安加與極盛 II）、<code>怪物免疫釘身／高抗異常</code>（影響永恆尖嘯與平靜控場）、<code>額外混沌傷＋降最大抗性</code>（還沒拉滿 75% 混抗前易暴斃）。</li>
+            <li><strong>最爽詞綴（直接賺白嫖掉落）：</strong>各種降元素抗性、元素反傷相關（你根本<strong>不造成元素傷</strong>！）、物理格擋以外的近戰懲罰、怪物加血量（你釘身平靜變木樁慢慢抽穿刺超安逸！）。</li>
+            <li><strong>城市生物群系小規則：</strong>1.0 起<strong>遠古詞綴不再出現於城市區域</strong>，刷點數請挑非城市區的高塔；城市區則專門拿來放 4 碑牌搭 <code>民間動亂 / 民生安樂</code> 刷高密度神裝！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: REAL 1.0 CORE ATLAS PASSIVE TREE (75 PTS)         -->
+    <!-- ============================================================ -->
+    <section id="atlas-tree" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">02</span>PoE 2 1.0 真實核心輿圖天賦盤（0 → 15 → 30 → 50 → 75 點依序點法）</h2>
+          <p class="sec-sub">直接以 PoE2DB 1.0 官方 81 節點座標與官方 GGG 實機圖示繪製；<strong>點圖可全螢幕 1:1 放大檢視</strong>，下方附 4 階段可直接點開的 PoE2DB 預點互動天賦盤！</p>
+        </div>
+      </div>
+
+      <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 核心輿圖天賦樹（75 點四階段色碼加點順序全圖）')">
+        <img src="assets/atlas_1_0/atlas_core_roadmap.webp" decoding="async" alt="PoE 2 1.0 核心輿圖天賦樹 75 點四階段加點全圖">
+        <span class="zoom-hint">🔍 點擊全螢幕 1:1 放大檢視（2400×2050 原圖）</span>
+      </div>
+
+      <div class="tree-toolbar">
+        <div style="font-size:13.4px;color:var(--text-2);">
+          <strong>🌐 開啟 PoE2DB 1.0 互動預點盤（已幫你按各階段預先點好，可滑鼠看每顆完整詞綴）：</strong>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <a class="btn btn-emerald" href="https://poe2db.tw/tw/atlas-skill-tree/AAAABwAAAA8GVQAAI8EAACn5AAA5mwAAQf8AAFQIAABdKwAAqJcAALWtAADPKQAA0WUAANwBAADl6AAA6OQAAP1GAAA=" target="_blank" rel="noopener">① 15 點開荒盤 ↗</a>
+          <a class="btn btn-gold" href="https://poe2db.tw/tw/atlas-skill-tree/AAAABwAAAB4GVQAACXsAACPBAAAp-QAAOZsAAEH_AABCsQAAVAgAAFwCAABdKwAAbzgAAHIKAACA8QAAhHYAAI6vAACYmwAAnWIAAKiXAAC1rQAAxfAAAMtxAADM-gAAzykAANFlAADcAQAA3VwAAOOhAADl6AAA6OQAAP1GAAA=" target="_blank" rel="noopener">② 30 點直衝神性盤 ↗</a>
+          <a class="btn btn-sky" href="https://poe2db.tw/tw/atlas-skill-tree/AAAABwAAADICzQAABlUAAAl7AAAVGQAAI8EAACYHAAAp-QAANkkAADmbAABBdgAAQf8AAEKxAABCyAAATjcAAFQIAABcAgAAXSsAAG84AAByCgAAf4kAAIDxAACEdgAAicgAAIncAACLXgAAjq8AAJibAACbcwAAnWIAAKCGAAColwAAswUAALWtAADBFgAAxfAAAMtxAADM-gAAzykAANFlAADTXwAA2XsAANwBAADdXAAA46EAAOXoAADo5AAA9HsAAPU9AAD5QgAA_UYAAA==" target="_blank" rel="noopener">③ 50 點紅圖穩刷盤 ↗</a>
+          <a class="btn btn-purple" href="https://poe2db.tw/tw/atlas-skill-tree/AAAABwAAAEsCzQAABNoAAAZVAAAHqwAACXsAABUZAAAfgAAAIcwAACPBAAAk5wAAJgcAACn5AAA2SQAAOIgAADmbAAA_-gAAQXYAAEH_AABCsQAAQsgAAE43AABPHgAAVAgAAFwCAABdKwAAZKgAAGXdAABnowAAaWwAAG84AAByCgAAdj4AAH-JAACA8QAAhHYAAInIAACJ3AAAi14AAI6vAACV6gAAmJsAAJo_AACbcwAAnWIAAKCGAAColwAAsUsAALLjAACzBQAAta0AALjAAAC4-wAAuxkAAMEWAADF8AAAy3EAAMz6AADPKQAA0F8AANFlAADTXwAA0-UAANRFAADZewAA3AEAAN1cAADjoQAA5egAAOjkAAD0ewAA9T0AAPlCAAD6_QAA_KMAAP1GAAA=" target="_blank" rel="noopener">④ 75 點終局滿盤 ↗</a>
+        </div>
+      </div>
+
+      <!-- 4-PHASE ALLOCATION TABS -->
+      <div class="tabs" style="margin-top:18px;">
+        <button class="tab-btn active" onclick="switchTab('phase', 'p1', this)">🟢 階段一（#1～#15・T1～T7 必搶開荒）</button>
+        <button class="tab-btn gold-tab" onclick="switchTab('phase', 'p2', this)">🟡 階段二（#16～#30・直衝神性＆尖塔）</button>
+        <button class="tab-btn sky-tab" onclick="switchTab('phase', 'p3', this)">🔵 階段三（#31～#50・效用＆生物群系精通）</button>
+        <button class="tab-btn purple-tab" onclick="switchTab('phase', 'p4', this)">🟣 階段四（#51～#75 滿盤＆捨棄 5 顆）</button>
+      </div>
+
+      <!-- PHASE 1 -->
+      <div class="tab-panel active" data-group="phase" data-panel="p1">
+        <div class="mini-box tip" style="margin-bottom:13px;">
+          <h4>🟢 階段一（1～15 點）核心策略：先拿「神殿＋保險箱＋精髓」三安全機制，繞開高危魂靈／流亡者，一口氣吃滿 +50% 頭目換界石＋雙碑牌解鎖！</h4>
+          <p style="margin:0;font-size:13.4px;color:var(--text-2);">完全對齊 1.0 Fubgun / Maxroll 開荒共識：前期絕不碰阿茲莫里魂靈、盜賊流亡者與召喚法陣（低配機體容易被秒）；這 15 點全部連通，點完就同時解鎖<strong>輻照碑牌＋總督碑牌＋+50% 頭目換界石＋每圖複製 1 稀有怪＋稀有怪 +2 詞綴</strong>！</p>
+        </div>
+        <div class="node-grid">
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_scattered_relics.webp" decoding="async" alt="散落的聖物">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#1 → #2</span> 散落的聖物 → 季節賜福</div>
+              <div class="node-en">Scattered Relics → Seasonal Blessing</div>
+              <div class="node-stats">+300% 神殿機率、<strong>神殿增益持續與效果各 +50%</strong>、膜拜者 33% 變魔法怪。開荒吃神殿 Buff 跑圖最安全又飛快！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('散落的聖物')">📋 散落的聖物</button><button class="copy-mini" onclick="copyText('季節賜福')">📋 季節賜福</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_eons_contamination.webp" decoding="async" alt="億萬年的汙染">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#3 ★門檻</span> 億萬年的汙染</div>
+              <div class="node-en">Eons of Contamination</div>
+              <div class="node-stats"><strong>解鎖掉落「輻照先行者碑牌」</strong>、+10% 頭目換界石數量、<strong>+110% 魔法怪物</strong>、魔法怪每詞綴 +5% 稀有度。</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('億萬年的汙染')">📋 複製中文</button><button class="copy-mini" onclick="copyText('Eons of Contamination')">📋 Copy EN</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_treasured_caches.webp" decoding="async" alt="珍貴貯藏箱">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#4 → #5</span> 珍貴貯藏箱 → 吟遊匠人</div>
+              <div class="node-en">Treasured Caches → Bardiyan Craftsmanship</div>
+              <div class="node-stats">+300% 保險箱、稀有保險箱 <strong>+1 前綴/+1 後綴</strong>，秘術／製圖師／工匠箱骰額外獎勵前綴。可控又零風險！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('珍貴貯藏箱')">📋 珍貴貯藏箱</button><button class="copy-mini" onclick="copyText('吟遊匠人')">📋 吟遊匠人</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_adaptive_biology.webp" decoding="async" alt="適應性生物學">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#6 → #7 ★必搶</span> 水域嫻熟 → 適應性生物學</div>
+              <div class="node-en">Water Adept → Adaptive Biology</div>
+              <div class="node-stats">過路水域嫻熟後直拿 <strong>+10% 頭目換界石、+10% 碑牌數量、稀有怪 +1 最大詞綴（每詞綴至少 +100% 稀有度！）</strong>。</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('水域嫻熟')">📋 水域嫻熟</button><button class="copy-mini" onclick="copyText('適應性生物學')">📋 適應性生物學</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_nemesis_rising.webp" decoding="async" alt="死敵崛起">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#8 → #9 ★雙倍</span> 死敵崛起 → 突變怪物</div>
+              <div class="node-en">Nemesis Rising [自選] → Mutating Monsters</div>
+              <div class="node-stats">死敵崛起選 <strong>+75% 稀有怪群多 1 隻稀有怪</strong>（或 +25% 效用），往下免費連通 <strong>突變怪物</strong>（再 +10% 頭目換界石、+10% 碑牌、稀有怪再 +1 詞綴！）。</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('死敵崛起')">📋 死敵崛起</button><button class="copy-mini" onclick="copyText('突變怪物')">📋 突變怪物</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_eons_escalation.webp" decoding="async" alt="億萬年的惡化">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#10 → #13</span> 沙漠嫻熟 → 億萬年的惡化 → 精髓線</div>
+              <div class="node-en">Desert Adept → Eons of Escalation → Multi-Dimensional Lattice → Edict's Aftermath</div>
+              <div class="node-stats"><strong>每張圖複製 1 名稀有怪、+75% 稀有怪、+10% 頭目換界石</strong>，並回頭補齊 <strong>+300% 精髓＆完美精髓機率</strong>，穩定賣精髓換崇高！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('億萬年的惡化')">📋 億萬年的惡化</button><button class="copy-mini" onclick="copyText('戒律的餘波')">📋 戒律的餘波</button></div>
+            </div>
+          </div>
+
+          <div class="node-card">
+            <img src="assets/atlas_1_0/node_eons_domination.webp" decoding="async" alt="億萬年的宰制">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-emerald">#14 → #15 ★總督碑牌</span> 森林嫻熟 → 億萬年的宰制</div>
+              <div class="node-en">Forest Adept → Eons of Domination</div>
+              <div class="node-stats">從突變怪物順路 2 點拿下：<strong>解鎖強大地圖頭目掉落「總督先行者碑牌」</strong>、+10% 頭目換界石、頭目 +20% 稀有度！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('森林嫻熟')">📋 森林嫻熟</button><button class="copy-mini" onclick="copyText('億萬年的宰制')">📋 億萬年的宰制</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="tab-panel" data-group="phase" data-panel="p2">
+        <div class="mini-box gold" style="margin-bottom:13px;">
+          <h4>🟡 階段二（16～30 點）核心策略：沿左線直衝全樹最強 4 大引擎——「卓越之境 → 先行者尖塔 → 神性之力 → 先行者勢力」！</h4>
+          <p style="margin:0;font-size:13.4px;color:var(--text-2);">只需花到第 30 點，你就已經搶先攻上最頂端 <code>神性之力</code> ＋ 左右雙塔 <code>聖母之力／聖祖之力</code>，且同時解鎖 <strong>稀有 4 詞碑牌＋高塔狂生遠古詞綴＋遠古圖 50% 擴散</strong>，讓第 31～75 點刷點速度直接翻倍！</p>
+        </div>
+        <div class="node-grid">
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_symbiotic_strongboxes.webp" decoding="async" alt="共生保險箱">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#16 → #18</span> 人群演變 → 共生保險箱 → 領主影響</div>
+              <div class="node-en">Evolving Throngs → Symbiotic Strongboxes → Overlord's Influence</div>
+              <div class="node-stats">人群演變選 <strong>+30% 魔法怪群大小</strong>；共生保險箱移除基礎廢箱且 <strong>15% 可開兩次</strong>；領主影響選強化頭目圖必送 <strong>+1 保險箱（或 +1 神殿）</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('共生保險箱')">📋 共生保險箱</button><button class="copy-mini" onclick="copyText('領主影響')">📋 領主影響</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_healing_the_land.webp" decoding="async" alt="療癒大地">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#19 破裂石</span> 療癒大地</div>
+              <div class="node-en">Healing the Land</div>
+              <div class="node-stats">已淨化區域額外 <strong>+8 群淨化怪物</strong>，且淨化怪物有機率掉落高價 <strong>破裂石（Fracturing Orb）</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('療癒大地')">📋 複製中文</button><button class="copy-mini" onclick="copyText('Healing the Land')">📋 Copy EN</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_environment_exceptional.webp" decoding="async" alt="卓越之境">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#20 ★★最大質變</span> 卓越之境</div>
+              <div class="node-en">Environment of the Exceptional</div>
+              <div class="node-stats"><strong>解鎖碑牌升級為稀有並 +1 最大詞綴（4 詞碑牌！）</strong>、解鎖掉落 <strong>卓越武器與護甲</strong>、再 +15% 頭目換界石！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('卓越之境')">📋 複製中文</button><button class="copy-mini" onclick="copyText('Environment of the Exceptional')">📋 Copy EN</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_spires_precursors.webp" decoding="async" alt="先行者尖塔">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#21 → #23 ★刷點神器</span> 水域精通 → 民間動亂 → 先行者尖塔</div>
+              <div class="node-en">Water Mastery → Civil Turmoil → Spires of the Precursors</div>
+              <div class="node-stats">水域精通選 <strong>+20% 寶箱通貨</strong>；民間動亂給城市 +75% 額外稀有怪；<strong>先行者尖塔</strong>開高塔幫周遭 3 張圖直接上 3 條遠古詞綴＋33% 視野！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('民間動亂')">📋 民間動亂</button><button class="copy-mini" onclick="copyText('先行者尖塔')">📋 先行者尖塔</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_matriarchs_power.webp" decoding="async" alt="聖母之力">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#24 → #25</span> 宿敵的寶藏 → 聖母之力</div>
+              <div class="node-en">Adversary's Hoard → Matriarch's Power</div>
+              <div class="node-stats">宿敵的寶藏強化保險箱為 20% 嚴密箱＋每詞綴 +2% 數量；<strong>聖母之力</strong>給頭目 +15% 數量、+12% 稀有度、每碑牌 <strong>+5% 碑牌固定詞綴效果</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('宿敵的寶藏')">📋 宿敵的寶藏</button><button class="copy-mini" onclick="copyText('聖母之力')">📋 聖母之力</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_divine_power.webp" decoding="async" alt="神性之力">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#26 ★★頂點畢業</span> 神性之力</div>
+              <div class="node-en">Divine Power</div>
+              <div class="node-stats"><strong>8% 開圖不消耗碑牌使用次數</strong>（省爆頂階 4 詞碑牌！）、異常地圖頭目 <strong>15% 額外掉落不同異常圖的族裔輔助</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('神性之力')">📋 複製中文</button><button class="copy-mini" onclick="copyText('Divine Power')">📋 Copy EN</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_patriarchs_power.webp" decoding="async" alt="聖祖之力">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#27 → #29</span> 聖祖之力 → 激化能量 → 民生安樂</div>
+              <div class="node-en">Patriarch's Power → Intensifying Energies → Civil Contentment</div>
+              <div class="node-stats">從神性之力往下順勢拿下：每碑牌 <strong>+3% 換界石詞綴效果</strong>、每詞綴 +2% 稀有度、傳奇 +20% 卓越裝、瓦爾城市 +1 精髓、城市 20% 城塞王入侵！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('聖祖之力')">📋 聖祖之力</button><button class="copy-mini" onclick="copyText('民生安樂')">📋 民生安樂</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p2">
+            <img src="assets/atlas_1_0/node_precursor_influence.webp" decoding="async" alt="先行者勢力">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-gold">#30 ★刷點神器 2</span> 先行者勢力</div>
+              <div class="node-en">Precursor Influence</div>
+              <div class="node-stats"><strong>完成遠古詞綴地圖時，有 50% 機率為相鄰一張地圖再添一條遠古詞綴！</strong>無限連鎖刷完剩下的核心天賦點！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('先行者勢力')">📋 複製中文</button><button class="copy-mini" onclick="copyText('Precursor Influence')">📋 Copy EN</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="tab-panel" data-group="phase" data-panel="p3">
+        <div class="mini-box sky" style="margin-bottom:13px;">
+          <h4>🔵 階段三（31～50 點）核心策略：機體穩刷 T15 後，把「前途旅程 / 所選之道 / 先行者的歷史 / 5 大生物群系精通 / 淨化＆腐化雙恩賜」全補齊！</h4>
+          <p style="margin:0;font-size:13.4px;color:var(--text-2);">這 20 點大幅放大你的單張地圖掉落總收益，且全部是低風險高回報的純放大乘區（還沒動到流亡者與阿茲莫里魂靈）。</p>
+        </div>
+        <div class="node-grid">
+          <div class="node-card p3">
+            <img src="assets/atlas_1_0/node_the_journey_ahead.webp" decoding="async" alt="前途旅程">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-sky">#31 → #34</span> 浩劫覺醒 → 前途旅程 → 領主界域 → 所選之道</div>
+              <div class="node-en">Cataclysm's Wake → The Journey Ahead → Overlord's Domain → The Chosen Path</div>
+              <div class="node-stats">前途旅程選 <strong>+25% 怪物效用</strong>（或求穩選 +10% 怪群）；領主界域選 <strong>+1 精髓</strong>；所選之道自選 <strong>+300% 保險箱 / 精髓 / 神殿</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('前途旅程')">📋 前途旅程</button><button class="copy-mini" onclick="copyText('所選之道')">📋 所選之道</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p3">
+            <img src="assets/atlas_1_0/node_edicts_aftermath.webp" decoding="async" alt="晶化生長">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-sky">#35 → #39</span> 好奇魂靈・晶化生長・聚集群眾・神聖祝福・精髓探測</div>
+              <div class="node-en">Curious Spirits · Crystalline Overgrowth · Gathered Masses · Divined Blessing · Essence Dowsing</div>
+              <div class="node-stats">把「神殿＋精髓」線完全封頂：神殿 25% 雙重效果＋自選追尋／啟蒙神殿；精髓 +30% 完美精髓＋指定高價精髓掉落！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('好奇魂靈')">📋 好奇魂靈</button><button class="copy-mini" onclick="copyText('晶化生長')">📋 晶化生長</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p3">
+            <img src="assets/atlas_1_0/node_bardiyan.webp" decoding="async" alt="生物群系精通">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-sky">#40 → #45</span> 補滿 5 大生物群系精通（山地／草原／沼澤／森林／沙漠）</div>
+              <div class="node-en">Mountain Adept + Mountain / Grass / Swamp / Forest / Desert Mastery</div>
+              <div class="node-stats"><strong>山地選 +60% 碑牌</strong>、<strong>草原選 +20% 怪物效用</strong>、<strong>沼澤選 15% 崇高轉混沌（血賺！）</strong>、<strong>森林選 +60% 族裔輔助</strong>、<strong>沙漠選 +10% 效用</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('山地精通')">📋 山地精通</button><button class="copy-mini" onclick="copyText('沼澤精通')">📋 沼澤精通</button></div>
+            </div>
+          </div>
+
+          <div class="node-card p3">
+            <img src="assets/atlas_1_0/node_spires_precursors.webp" decoding="async" alt="先行者的歷史">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-sky">#46 → #50</span> 先行者的歷史・腐化之心・淨化的恩賜・草原＆沼澤嫻熟</div>
+              <div class="node-en">History of the Precursors · Heart of Corruption · Gift of the Cleansed · Grass &amp; Swamp Adept</div>
+              <div class="node-stats">先行者的歷史選 <strong>先行者碎片幫非城市加聯盟內容</strong>（或 4 碑牌流選額外 1 碑牌）；腐化之心選 <strong>滿詞汙染稀有保險箱</strong>；淨化的恩賜選 <strong>神殿強化</strong>！</div>
+              <div class="copy-mini-row"><button class="copy-mini" onclick="copyText('先行者的歷史')">📋 先行者的歷史</button><button class="copy-mini" onclick="copyText('腐化之心')">📋 腐化之心</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="tab-panel" data-group="phase" data-panel="p4">
+        <div class="mini-box" style="border-color:var(--purple-border);background:var(--purple-soft);margin-bottom:13px;">
+          <h4>🟣 階段四（51～75 點滿盤）：核心樹共 80 顆點、上限 75 點——最後只要決定「不點哪 5 顆」！</h4>
+          <p style="margin:0;font-size:13.4px;color:var(--text-2);">到了機體成型的終局階段，把剩下的 25 點補滿：<strong>召喚法陣線</strong>（瑟雷的遺產 → 充能符文 → 石上之血 → 不規則石塊 → 符文之主）、<strong>阿茲莫里魂靈線</strong>（德爾溫的追蹤 → 魔幻之光 → 未見河流 → 維里迪的犧牲 → 隨風而行 → 靈觸戰利品 → 聖潔樹液）、<strong>盜賊流亡者線</strong>（同道流亡者 → 衣著華麗 → 裝備精良的對手 → 非凡聯盟 → 傳說之戰 → 當地名人）、<strong>三大城市歷史</strong>（艾茲麥／瓦爾／法里登的歷史）與 <strong>匠人準則／傳說對決／晶化模塊／敗滅晶格</strong>。</p>
+        </div>
+        <div class="node-grid">
+          <div class="node-card skip">
+            <img src="assets/atlas_1_0/fracturing_orb.webp" decoding="async" alt="捨棄 5 顆傳奇圖側枝">
+            <div class="node-info">
+              <div class="node-name"><span class="badge badge-danger">✕ 75 點滿盤時最後捨棄這 5 顆</span> 5 顆傳奇地圖側枝小點</div>
+              <div class="node-en">Verdant Growth · Shattered Questions · Greater Gifts · Mysteries of Silence · Distant Origins</div>
+              <div class="node-stats">
+                這 5 顆分別只作用於極偶爾才遇到的單一傳奇圖（<code>純淨樂園 / 破裂迷湖 / 禪意時刻 / 沉默洞穴 / 艾茲麥巨石陣</code>），平常刷圖 99% 時間 0 作用，剛好就是 80 顆裡最後捨棄的 5 顆！
+                <br><em>※ 如果你極度討厭盜賊流亡者或阿茲莫里魂靈，也可以把這 5 點留在它們的入口不點，改把點數放回你愛的傳奇圖小點！</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: CHOICE KEYSTONES CHEAT SHEET                      -->
+    <!-- ============================================================ -->
+    <section id="choices" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">03</span>1.0 多選關鍵天賦（Choice Keystones）「點下去要選哪一項」速查表</h2>
+          <p class="sec-sub">1.0 把原本綁死增難的節點改成了多選開關（點擊天賦可直接切換選項）；照這張表選最穩、收益最高！</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">關鍵天賦（中／英）</th>
+              <th style="width:26%;">🟢 開荒／T1–T14 推薦選</th>
+              <th style="width:28%;">🟡 T15 終局刷肥推薦選</th>
+              <th style="width:28%;">為什麼這樣選（1.0 實裝數值）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>死敵崛起</strong><br><code>Nemesis Rising</code></td>
+              <td><strong>+75% 稀有怪群多 1 隻稀有怪</strong></td>
+              <td><strong>+75% 額外稀有怪</strong> 或 <strong>+25% 稀有怪效用</strong></td>
+              <td>直接多一隻稀有怪＝多一輪掉落與更多經驗；終局高詞綴圖改 25% 效用放大掉寶。</td>
+            </tr>
+            <tr>
+              <td><strong>人群演變</strong><br><code>Evolving Throngs</code></td>
+              <td><strong>+30% 魔法怪物群大小</strong></td>
+              <td><strong>25% 魔法怪群額外詞綴</strong></td>
+              <td>開荒 +30% 魔法怪最安全又補升級經驗；配合 <code>億萬年的汙染</code> 每詞綴 +5% 稀有度後期可切左項。</td>
+            </tr>
+            <tr>
+              <td><strong>前途旅程</strong><br><code>The Journey Ahead</code></td>
+              <td><strong>+10% 怪物群大小</strong></td>
+              <td><strong>+25% 怪物效用（Effectiveness）</strong></td>
+              <td>1.0 實測<strong>效用 &gt; 15% 稀有度</strong>（效用同時放大通貨與裝備掉落，且不需硬撐全身打寶裝）。</td>
+            </tr>
+            <tr>
+              <td><strong>領主影響 / 界域</strong><br><code>Overlord's Influence / Domain</code></td>
+              <td>影響：<strong>+1 保險箱</strong>（或神殿）<br>界域：<strong>+1 精髓</strong></td>
+              <td>同左（搭希爾妲 T4 <code>宣示領地</code> 45% 機率變兩倍！）</td>
+              <td>完全避開危險的魂靈與流亡者，強化地圖頭目圖直接白嫖雙倍保險箱與精髓！</td>
+            </tr>
+            <tr>
+              <td><strong>所選之道</strong><br><code>The Chosen Path</code></td>
+              <td><strong>保險箱</strong> 或 <strong>精髓</strong>（+300%）</td>
+              <td>依你主刷的策略切換（保險箱／神殿／精髓）</td>
+              <td>1 點換 +300% 出現率，超高 CP 值，且隨時可免費切換。</td>
+            </tr>
+            <tr>
+              <td><strong>六大生物群系精通</strong><br><code>Biome Masteries</code></td>
+              <td><strong>山地</strong>：+60% 碑牌數量<br><strong>水域</strong>：+20% 寶箱通貨<br><strong>草原</strong>：+20% 怪物效用</td>
+              <td><strong>沼澤</strong>：15% 崇高改掉混沌石<br><strong>森林</strong>：+60% 族裔輔助機率<br><strong>沙漠</strong>：+10% 怪物效用</td>
+              <td>1.0 市場 1C ≈ 14–16E，沼澤選「崇高轉混沌」直接血賺；森林衝族裔輔助拚「厄羅克的鍛鍊」等高價血脈石！</td>
+            </tr>
+            <tr>
+              <td><strong>先行者的歷史</strong><br><code>History of the Precursors</code></td>
+              <td><strong>凝聚碎片幫非城市加額外內容</strong></td>
+              <td>跑城市 4 碑牌流選 <strong>額外 +1 碑牌（-25% 效果）</strong></td>
+              <td>一般刷圖選碎片最穩；終局城市 4 碑牌塞滿詞綴（如深淵 4 碑牌）再切額外 1 碑牌！</td>
+            </tr>
+            <tr>
+              <td><strong>腐化之心 / 淨化的恩賜</strong><br><code>Heart / Gift</code></td>
+              <td>腐化：<strong>+100% 保險箱（必稀有滿詞）</strong><br>淨化：<strong>+100% 神殿雙重效果</strong></td>
+              <td>腐化：<strong>保險箱</strong> 或 <strong>精髓 +1</strong><br>淨化：<strong>神殿</strong>（或召法陣 5% 掉破裂石）</td>
+              <td>腐化區滿詞汙染保險箱超肥又可控；淨化區神殿強化刷破裂石又快又安全！</td>
+            </tr>
+            <tr>
+              <td><strong>神聖祝福</strong><br><code>Divined Blessing</code></td>
+              <td><strong>啟蒙神殿（+15% 經驗）</strong>（衝 90 等）</td>
+              <td><strong>追尋神殿（+15% 稀有度）</strong></td>
+              <td>Lv 78–90 衝等選啟蒙神殿超有感；90 等後換追尋神殿打寶。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: 1.0 ATLAS MASTERS (HILDA / DORYANI / JADO)        -->
+    <!-- ============================================================ -->
+    <section id="masters" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">04</span>1.0 三大輿圖大師（希爾妲 / 多里亞尼 / 賈多）點法與切換時機</h2>
+          <p class="sec-sub">開每張圖前都可在地圖儀<strong>免費切換</strong>三大師！依「爬階／防爆圖探圖／終局打寶」精準切換，直接配 PoE2DB 1.0 官方實機圖示。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- HILDA -->
+        <div class="master-card" style="border-top: 3.5px solid var(--emerald);">
+          <div class="master-head">
+            <h3>🏹 希爾妲的狩獵 <span class="badge badge-emerald">開荒爬階首選</span></h3>
+          </div>
+          <div style="font-size:12.6px;color:var(--text-mute);">解鎖：輿圖西南方希爾妲營地狩獵巨獸解鎖任務與點數。</div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_hildakeystone2.webp" decoding="async" alt="強悍獵物">
+            <div><strong>T1 強悍獵物（爬階必選！）</strong><span>25% 機率將地圖頭目升級為「強大地圖頭目」→ 必掉高 1 階換界石，爬 T1→T15 最穩！</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_hildakeystone1.webp" decoding="async" alt="繁殖季節">
+            <div><strong>T1 繁殖季節（滿 T15 後換這顆）</strong><span>+15% 稀有怪物、+25% 稀有怪詞綴機率，日常刷肥最泛用。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_hildakeystone8.webp" decoding="async" alt="遠古銘文">
+            <div><strong>T3 遠古銘文</strong><span>地圖每被一種碑牌影響，+8% 碑牌固定詞綴效果（混搭多碑牌超強）。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_hildakeystone12.webp" decoding="async" alt="宣示領地">
+            <div><strong>T4 宣示領地</strong><span>領主影響＆領主界域 45% 機率給兩倍額外內容（直接雙保險箱＋雙精髓！）。</span></div>
+          </div>
+        </div>
+
+        <!-- DORYANI -->
+        <div class="master-card" style="border-top: 3.5px solid var(--sky);">
+          <div class="master-head">
+            <h3>⚗️ 多里亞尼的科學 <span class="badge badge-sky">防爆圖＆探圖神師</span></h3>
+          </div>
+          <div style="font-size:12.6px;color:var(--text-mute);">解鎖：完成輿圖上的腥紅色「腐化聖域（Corrupted Nexus）」取得點數。</div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_doryanikeystone1.webp" decoding="async" alt="血肉縫補">
+            <div><strong>T1 血肉縫補（打大廳必開！）</strong><span>地圖擁有額外 1 次復活（上限 6 次）——打「族長／女族長大廳」防 1.0 死亡失敗必掛！</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_doryanikeystone3.webp" decoding="async" alt="演化壓力">
+            <div><strong>T1 演化壓力（刷肥替換）</strong><span>每條固定詞綴 +1% 稀有度、+2% 怪物效用、+3% 稀有怪詞綴。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_doryanikeystone5.webp" decoding="async" alt="解除安全鎖">
+            <div><strong>T2 解除安全鎖 ★神技</strong><span>地圖區域直接被「照耀（+1 區域等級）」——不用靠輻照碑牌就能直刷 80+ 等圖！</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_doryanikeystone9.webp" decoding="async" alt="隱藏規律">
+            <div><strong>T3 隱藏規律</strong><span>完成地圖 10% 機率額外解鎖周遭一張地圖，極速開圖找城塞與大廳！</span></div>
+          </div>
+        </div>
+
+        <!-- JADO -->
+        <div class="master-card" style="border-top: 3.5px solid var(--gold);">
+          <div class="master-head">
+            <h3>🗡️ 賈多的諜報技術 <span class="badge badge-gold">終局打寶＆碑牌放大</span></h3>
+          </div>
+          <div style="font-size:12.6px;color:var(--text-mute);">解鎖：推展賈多異常圖／保險箱諜報任務線解鎖。</div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_jadokeystone1.webp" decoding="async" alt="秘寶探求者">
+            <div><strong>T1 秘寶探求者</strong><span>+100% 稀有寶箱數量、+100% 傳奇保險箱機率（搭左線保險箱流超爽！）。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_jadokeystone2.webp" decoding="async" alt="落入敵手">
+            <div><strong>T1 落入敵手 / T2 未知威脅</strong><span>強化頭目多掉傳奇；T2 <code>未知威脅</code> 完圖 5% 揭露異常地圖刷族裔輔助。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_jadokeystone9.webp" decoding="async" alt="漫長時日">
+            <div><strong>T3 漫長時日（或 殘缺譯本）</strong><span>+20% 更多隨機額外內容機率；終局 4 碑牌流可換 <code>殘缺譯本</code>（隨機 +0～40% 碑牌效果！）。</span></div>
+          </div>
+          <div class="master-tier-row">
+            <img src="assets/atlas_1_0/master_jadokeystone10.webp" decoding="async" alt="敏銳鑑定">
+            <div><strong>T4 敏銳鑑定</strong><span>+50% 找到的卓越物品數量（終局刷頂階高價基底神點！）。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: LEAGUE SUBTREES + CHECKLIST                       -->
+    <!-- ============================================================ -->
+    <section id="leagues" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title"><span class="sec-num">05</span>六大聯盟機制專精樹（植物天啟先知推薦順位）＆ 進圖自檢表</h2>
+          <p class="sec-sub">六條聯盟樹各自擁有獨立點數（1.0 起聯盟巔峰頭目每次給 <strong>3 點</strong>，僅「探險」維持不變）；建議先專精 1～2 條賺第一桶金！</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="league-card" style="border-left:3.5px solid var(--emerald);">
+          <img src="assets/atlas_1_0/tablet_expedition.webp" decoding="async" alt="探險">
+          <div>
+            <h4>① 探險 <span class="badge badge-emerald">★開荒最推薦！</span></h4>
+            <p>1.0 開荒最穩通貨提款機，且點數解鎖最順。植物釘身平靜能把高危符文怪全定住！優先點 <code>戰略優勢</code>、<code>任務繼續</code>、<code>播種</code> 刷日誌與大型探險。</p>
+          </div>
+        </div>
+
+        <div class="league-card" style="border-left:3.5px solid var(--gold);">
+          <img src="assets/atlas_1_0/tablet_delirium.webp" decoding="async" alt="譫妄">
+          <div>
+            <h4>② 譫妄 <span class="badge badge-gold">必解項鍊塗油</span></h4>
+            <p>進圖後趁早去迷霧中殺 5 隻地圖王解鎖<strong>項鍊塗油</strong>；優先點 <code>我知道你童年的恐懼……</code>（+25% 液態情感＆20% 遠古情感）自農或賣錢存墓園之觸 3D！</p>
+          </div>
+        </div>
+
+        <div class="league-card" style="border-left:3.5px solid var(--sky);">
+          <img src="assets/atlas_1_0/tablet_ritual.webp" decoding="async" alt="祭祀">
+          <div>
+            <h4>③ 祭祀 <span class="badge badge-sky">植物釘身主場</span></h4>
+            <p>祭祀小圈裡<strong>纏繞＋釘身平靜幾乎無敵</strong>！前期不要換垃圾裝，把貢禮全獻給國王快速衝 <code>覲見國王</code> 拿點數，優先點 <code>誘人提案</code>（多 1 次重骰）與 <code>耐心奉獻</code>。</p>
+          </div>
+        </div>
+
+        <div class="league-card">
+          <img src="assets/atlas_1_0/tablet_abyss.webp" decoding="async" alt="深淵">
+          <div>
+            <h4>④ 深淵 <span class="badge badge-purple">終局高收益</span></h4>
+            <p>前期別插深淵碑牌硬扛，先解靈魂之井點出 <code>來自地底</code> 與 <code>詭譎嫌忌</code>（烏拉曼＝通貨寶箱）；機體 T15 成形後配 <code>邪惡軍備</code> 刷褻瀆高階裝與水井之心珠寶！</p>
+          </div>
+        </div>
+
+        <div class="league-card">
+          <img src="assets/atlas_1_0/tablet_breach.webp" decoding="async" alt="裂痕">
+          <div>
+            <h4>⑤ 裂痕 <span class="badge">清圖速度檢定</span></h4>
+            <p>怪群密度極高、吃清圖爆發。先點 <code>育種計畫</code> 與 <code>多樣控制</code>（創生之樹額外點數）；等三昇開完衰敗＋骨片爆炸連鎖炸屏後再來爽刷裂痕！</p>
+          </div>
+        </div>
+
+        <div class="league-card">
+          <img src="assets/atlas_1_0/precursortabletmastereddomain.webp" decoding="async" alt="瓦爾神廟">
+          <div>
+            <h4>⑥ 瓦爾神廟 <span class="badge">阿茲里工藝</span></h4>
+            <p>偏好自製雙瓦爾裝與神廟專屬法衣再投資；優先點 <code>受保護的寶藏</code> → <code>超凡進展（房間升階級 4）</code> → <code>帝國財富（15% 複製神廟通貨）</code>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHECKLIST -->
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin:0 0 11px;font-size:16px;color:var(--gold);">✅ 1.0 輿圖開圖里程碑自檢清單（自動記住你的勾選進度）</h3>
+        <div class="check-list" id="atlasChecklist">
+          <label class="check-item"><input type="checkbox" data-chk="a1"><div><strong>1. 打通第一座「先行者高塔」並揭開先行者要塞</strong><span>所有核心天賦點都在要塞帶圖示的遠古詞綴圖與任務上，別在外面打白板圖浪費時間。</span></div></label>
+          <label class="check-item"><input type="checkbox" data-chk="a2"><div><strong>2. 找「瓦里克（Varric）」開啟 1.0 瓦爾克拉斯征服者勢力任務</strong><span>加入三大陣營並開始佔領城塞，每座城塞永久白送 +1% 物品稀有度！</span></div></label>
+          <label class="check-item"><input type="checkbox" data-chk="a3"><div><strong>3. 前 15 點完成「神殿＋保險箱＋精髓＋雙稀有換界石核心」</strong><span>已解鎖輻照＆總督碑牌、+50% 頭目換界石，且成功避開高危魂靈與流亡者。</span></div></label>
+          <label class="check-item"><input type="checkbox" data-chk="a4"><div><strong>4. 推通「西側大門＆東側大門（T5+）」並前往「燃燒豐碑」</strong><span>開啟要塞中層並推進灰燼仲裁者主線；爬階時記得掛希爾妲「強悍獵物」。</span></div></label>
+          <label class="check-item"><input type="checkbox" data-chk="a5"><div><strong>5. 第 16～30 點直衝「卓越之境 → 先行者尖塔 → 神性之力 → 先行者勢力」</strong><span>解鎖稀有 4 詞碑牌，並靠高塔送 3 條遠古詞綴＋50% 鄰圖擴散快速滾雪球收滿 75 點。</span></div></label>
+          <label class="check-item"><input type="checkbox" data-chk="a6"><div><strong>6. 打「族長／女族長大廳」前切換多里亞尼「血肉縫補」防死亡失敗</strong><span>取得起源火花＋起源搖籃 → 起源高塔合成原初核心 → 斬殺神聖仲裁者（塔內無限復活免扣經驗！）。</span></div></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-bar">
+      <span id="lbTitle">輿圖天賦樹檢視</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="toggleZoom(event)">🔎 切換 1:1 原圖</button>
+        <a class="btn" id="lbRawLink" href="" target="_blank" rel="noopener">↗ 新分頁開原圖</a>
+        <button class="btn" onclick="closeLightbox(event, true)">✕ 關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="全螢幕輿圖天賦樹" onclick="toggleZoom(event)">
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') !== 'light';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 深色' : '☀️ 淺色';
+    }
+
+    function switchTab(group, panelId, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-panel') === panelId);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = '✓ ' + msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('已複製：' + text); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openLightbox(src, title) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lbImg');
+      img.src = src;
+      img.classList.remove('zoomed');
+      document.getElementById('lbRawLink').href = src;
+      document.getElementById('lbTitle').textContent = title;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function toggleZoom(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('lbImg').classList.toggle('zoomed');
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox(e, true);
+    });
+
+    const STORAGE_KEY = 'poe2_1_0_atlas_checklist_v1';
+    (function initChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      document.querySelectorAll('#atlasChecklist input[type="checkbox"]').forEach(cb => {
+        const key = cb.getAttribute('data-chk');
+        if (saved[key]) {
+          cb.checked = true;
+          cb.closest('.check-item').classList.add('checked');
+        }
+        cb.addEventListener('change', () => {
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+          saved[key] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
