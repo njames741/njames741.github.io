@@ -100,50 +100,73 @@
     .topbar-inner {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 9px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 15px;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 14.5px;
       color: var(--gold);
       white-space: nowrap;
     }
     .brand img {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1.5px solid var(--gold-border);
       object-fit: cover;
     }
-    .nav-links {
+    .site-tabs {
       display: flex;
       align-items: center;
       gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a {
-      color: var(--text-2);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 6px 11px;
+    .site-tab {
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 5px 10px;
       border-radius: 8px;
+      color: var(--text-2);
+      border: 1px solid transparent;
+      transition: all 0.15s;
       white-space: nowrap;
-      transition: background 0.16s, color 0.16s;
     }
-    .nav-links a:hover {
-      background: var(--bg-soft);
-      color: var(--text);
-      text-decoration: none;
+    .site-tab:hover { color: var(--text); background: var(--bg-chip); text-decoration: none; }
+    .site-tab.current {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
     }
+    .subnav-bar {
+      background: color-mix(in srgb, var(--bg-elev) 85%, transparent);
+      border-top: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6px 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.6px;
+    }
+    .subnav-label { color: var(--text-mute); font-weight: 700; margin-right: 4px; }
+    .subnav-inner a {
+      padding: 3px 10px;
+      border-radius: 7px;
+      color: var(--text-2);
+      font-weight: 700;
+    }
+    .subnav-inner a:hover { background: var(--bg-chip); color: var(--emerald); text-decoration: none; }
     .nav-actions {
       display: flex;
       align-items: center;
@@ -989,20 +1012,30 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="assets/plant_oracle/i1.webp" decoding="async" data-img="i1" alt="天啟先知">
-        <span>PoE 2 1.0 植物天啟先知</span>
+        <img src="assets/plant_oracle/i1.webp" decoding="async" data-img="i1" alt="PoE 2 1.0 攻略站">
+        <span>PoE 2 1.0 攻略站</span>
       </div>
-      <nav class="nav-links" aria-label="章節快速跳轉">
+      <nav class="site-tabs" aria-label="站內攻略分頁切換">
+        <a class="site-tab" href="index.html">🏠 總覽</a>
+        <a class="site-tab" href="path_of_exile_2_1_0.html">📖 六章拓荒</a>
+        <a class="site-tab current" href="poe2_1_0_plant_oracle_guide.html">🌱 植物先知開荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_lv78_budget_guide.html">⚡ Lv 78 低配雙傳奇</a>
+        <a class="site-tab" href="poe2_1_0_atlas_guide.html">🗺️ 1.0 輿圖攻略</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-gold" onclick="copyText(RAXX_REGEX, '已複製 Raxx 1.0 商店掃貨 Regex（含引號）')">📋 掃貨 Regex</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()" title="切換深色／淺色主題">☀️ 淺色</button>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <span class="subnav-label">本頁跳轉：</span>
         <a href="#act-guide">分章路線</a>
         <a href="#gem-lookup">寶石速查</a>
         <a href="#passive-trees">真實天賦樹</a>
         <a href="#ascendancy">天啟昇華</a>
         <a href="#mechanics">機制＆精魂</a>
         <a href="#gear-regex">配裝＆Regex</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="btn btn-gold" onclick="copyText(RAXX_REGEX, '已複製 Raxx 1.0 商店掃貨 Regex（含引號）')">📋 複製掃貨 Regex</button>
-        <button class="btn" id="themeBtn" onclick="toggleTheme()" title="切換深色／淺色主題">☀️ 淺色</button>
       </div>
     </div>
   </header>

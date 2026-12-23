@@ -70,6 +70,53 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Unified Site Navigation Topbar */
+    .poe-site-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 9px var(--pad-x);
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .poe-site-brand {
+      font-weight: 900;
+      font-size: 14.5px;
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+    .poe-site-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .poe-site-tab {
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      text-decoration: none;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .poe-site-tab:hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+    .poe-site-tab.current {
+      color: #FDE68A;
+      background: rgba(253, 230, 138, 0.14);
+      border-color: rgba(253, 230, 138, 0.45);
+    }
+
     /* Full-bleed Hero Band (max 1 band) */
     .hero-band {
       background: var(--band-bg);
@@ -570,6 +617,7 @@
     }
 
     @media print {
+      .poe-site-topbar { display: none !important; }
       @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
       :root { --pad-x: 4mm; }
       html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -592,6 +640,17 @@
   </style>
 </head>
 <body>
+
+  <nav class="poe-site-topbar" aria-label="站內攻略分頁切換">
+    <div class="poe-site-brand">PoE 2 1.0 攻略站</div>
+    <div class="poe-site-tabs">
+      <a class="poe-site-tab" href="index.html">🏠 總覽</a>
+      <a class="poe-site-tab current" href="path_of_exile_2_1_0.html">📖 六章拓荒</a>
+      <a class="poe-site-tab" href="poe2_1_0_plant_oracle_guide.html">🌱 植物先知開荒</a>
+      <a class="poe-site-tab" href="poe2_1_0_plant_oracle_lv78_budget_guide.html">⚡ Lv 78 低配雙傳奇</a>
+      <a class="poe-site-tab" href="poe2_1_0_atlas_guide.html">🗺️ 1.0 輿圖攻略</a>
+    </div>
+  </nav>
 
   <!-- Full-bleed Hero Band -->
   <header class="hero-band">
