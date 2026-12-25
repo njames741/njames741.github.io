@@ -751,8 +751,8 @@
       <div class="subnav-inner">
         <span class="subnav-label">本頁跳轉：</span>
         <a href="#order">01 四步驟開圖</a>
-        <a href="#atlas-tree">02 75 點天賦順序</a>
-        <a href="#toolbox">03 進階速查（多選／大師／聯盟／清單）</a>
+        <a href="#atlas-tree">02 兩張大字天賦圖（75 點）</a>
+        <a href="#toolbox">03 全部 47 顆多選天賦／最賺機制／三大師</a>
       </div>
     </div>
   </header>
@@ -895,13 +895,20 @@
     <!-- ============================================================ -->
     <section id="atlas-tree" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num">02</span>75 點核心輿圖天賦（0 → 15 → 30 → 50 → 75 依序點）</h2>
-        <p class="sec-sub">依 PoE2DB 1.0 官方 81 節點繪製；<strong>點圖片可全螢幕 1:1 放大</strong>，或直接開下方 4 顆 PoE2DB 互動預點盤邊看邊點。</p>
+        <h2 class="sec-title"><span class="sec-num">02</span>75 點核心輿圖天賦（切成上下兩張大字圖・依序點）</h2>
+        <p class="sec-sub">依 PoE2DB 1.0 官方 81 節點重繪成「圖 1 下半盤（開荒 #1～#15）」＋「圖 2 上半盤（衝頂 #16～#75）」兩張大字版，不放大也清楚；點圖片仍可全螢幕 1:1 檢視！</p>
       </div>
 
-      <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 核心輿圖天賦樹（75 點四階段加點全圖）')">
-        <img src="assets/atlas_1_0/atlas_core_roadmap.webp" decoding="async" alt="PoE 2 1.0 核心輿圖天賦樹 75 點四階段加點全圖">
-        <span class="zoom-hint">🔍 點圖全螢幕 1:1 放大檢視</span>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, '圖 1／下半盤：開荒保圖（#1 ～ #15 核心點法）')">
+          <img src="assets/atlas_1_0/atlas_core_part1_bottom.webp" decoding="async" alt="PoE 2 1.0 核心輿圖天賦樹 圖 1 下半盤（#1 至 #15 開荒保圖）">
+          <span class="zoom-hint">🔍 圖 1（下半盤 #1～#15）・點擊 1:1 放大</span>
+        </div>
+
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, '圖 2／上半盤：中後期衝頂（#16 ～ #75 神性／尖塔／群系精通）')">
+          <img src="assets/atlas_1_0/atlas_core_part2_top.webp" decoding="async" alt="PoE 2 1.0 核心輿圖天賦樹 圖 2 上半盤（#16 至 #75 中後期衝頂）">
+          <span class="zoom-hint">🔍 圖 2（上半盤 #16～#75）・點擊 1:1 放大</span>
+        </div>
       </div>
 
       <div class="tree-toolbar">
@@ -1063,68 +1070,181 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tool', 't-choices', this)">🎯 多選天賦選哪項</button>
+        <button class="tab-btn active" onclick="switchTab('tool', 't-choices', this)">🎯 核心 30 顆多選全指南</button>
+        <button class="tab-btn sky-tab" onclick="switchTab('tool', 't-leagues', this)">💰 1.0 最賺機制排行＆17 顆聯盟多選</button>
         <button class="tab-btn gold-tab" onclick="switchTab('tool', 't-masters', this)">🧙 三大輿圖大師</button>
-        <button class="tab-btn sky-tab" onclick="switchTab('tool', 't-leagues', this)">💎 六大聯盟分支</button>
         <button class="tab-btn purple-tab" onclick="switchTab('tool', 't-check', this)">✅ 開圖進度清單</button>
       </div>
 
-      <!-- TAB 1: CHOICE KEYSTONES -->
+      <!-- TAB 1: ALL 30 CORE MULTIPLE-CHOICE NODES -->
       <div class="tab-panel active" data-group="tool" data-panel="t-choices">
+        <div class="phase-goal" style="margin-bottom:14px;"><strong>核對完 PoE2DB 1.0 官方 <code>atlas_tw.json</code>，核心樹總計剛好 30 顆多選點</strong>（一顆不漏！），所有選擇均可隨時免費切換，依階段照下面抄就行：</div>
         <div class="table-scroll">
           <table class="poe-table">
             <thead>
               <tr>
-                <th style="width:22%;">多選天賦</th>
-                <th style="width:36%;">🟢 T1–T14 開荒推薦選</th>
-                <th style="width:42%;">🟡 T15 終局刷肥推薦選</th>
+                <th style="width:23%;">多選天賦（點按鈕複製搜尋）</th>
+                <th style="width:33%;">★ 推薦選哪項（1.0.1 最佳解）</th>
+                <th style="width:44%;">原因與階段切換建議</th>
               </tr>
             </thead>
             <tbody>
+              <tr><td colspan="3" style="background:var(--bg-soft);color:var(--emerald);font-weight:900;font-size:13px;">A. 核心怪物與額外機制（6 顆）</td></tr>
               <tr>
-                <td><strong>死敵崛起</strong><br><code>Nemesis Rising</code></td>
-                <td><strong>+75% 稀有怪群多 1 隻稀有怪</strong></td>
-                <td><strong>+75% 額外稀有怪</strong> 或 <strong>+25% 稀有怪效用</strong></td>
+                <td><strong>#8 死敵崛起</strong> <button class="copy-mini" onclick="copyText('死敵崛起')">📋</button><br><code>Nemesis Rising</code></td>
+                <td><strong>+75% 稀有怪群多 1 名稀有怪</strong></td>
+                <td>開荒刷肥皆最強；高階 T15 若想單隻噴更肥也可切 <code>+25% 稀有怪效用</code>。</td>
               </tr>
               <tr>
-                <td><strong>人群演變</strong><br><code>Evolving Throngs</code></td>
-                <td><strong>+30% 魔法怪物群大小</strong>（補經驗最穩）</td>
-                <td><strong>25% 魔法怪群額外詞綴</strong></td>
+                <td><strong>#16 人群演變</strong> <button class="copy-mini" onclick="copyText('人群演變')">📋</button><br><code>Evolving Throngs</code></td>
+                <td>開荒：<strong>+30% 魔法怪群大小</strong><br>終局：<strong>25% 魔法怪群多 1 詞綴</strong></td>
+                <td>90 等前補怪衝等選群大小；T15 刷肥吃「億萬年的汙染（每詞 +5% 稀有度）」切多 1 詞。</td>
               </tr>
               <tr>
-                <td><strong>前途旅程</strong><br><code>The Journey Ahead</code></td>
-                <td><strong>+10% 怪物群大小</strong></td>
-                <td><strong>+25% 怪物效用</strong>（1.0 實測優於 15% 稀有度）</td>
+                <td><strong>#32 前途旅程</strong> <button class="copy-mini" onclick="copyText('前途旅程')">📋</button><br><code>The Journey Ahead</code></td>
+                <td>T15 必選：<strong>+25% 怪物效用</strong></td>
+                <td>開荒 T1–T14 可先選 <code>+10% 怪群大小</code>；終局實測 +25% 效用遠勝 +15% 稀有度。</td>
               </tr>
               <tr>
-                <td><strong>領主影響 / 界域</strong><br><code>Overlord's</code></td>
-                <td>影響：<strong>+1 保險箱</strong>（或神殿）／ 界域：<strong>+1 精髓</strong></td>
-                <td>同左（配希爾妲 T4 <code>宣示領地</code> 45% 變雙倍）</td>
+                <td><strong>#18 領主影響</strong> <button class="copy-mini" onclick="copyText('領主影響')">📋</button><br><code>Overlord's Influence</code></td>
+                <td><strong>+1 個額外保險箱</strong></td>
+                <td>配共生保險箱（15% 開兩次）＋希爾妲 T4 雙倍最賺；想純跑速也可選 <code>+1 神殿</code>。</td>
               </tr>
               <tr>
-                <td><strong>所選之道</strong><br><code>The Chosen Path</code></td>
-                <td><strong>+300% 保險箱</strong> 或 <strong>精髓</strong></td>
-                <td>依你想農的機制隨時免費切換</td>
+                <td><strong>#33 領主界域</strong> <button class="copy-mini" onclick="copyText('領主界域')">📋</button><br><code>Overlord's Domain</code></td>
+                <td><strong>+1 個額外精髓</strong></td>
+                <td>最安全穩定；若已點淨化恩賜專賭破裂石，才改切 <code>召喚法陣重啟符文</code>。</td>
               </tr>
               <tr>
-                <td><strong>六大群系精通</strong><br><code>Biome Masteries</code></td>
-                <td>山地：<strong>+60% 碑牌</strong>｜水域：<strong>+20% 寶箱通貨</strong>｜草原：<strong>+20% 效用</strong></td>
-                <td>沼澤：<strong>15% 崇高轉混沌（必選！）</strong>｜森林：<strong>+60% 族裔輔助</strong>｜沙漠：<strong>+10% 效用</strong></td>
+                <td><strong>#34 所選之道</strong> <button class="copy-mini" onclick="copyText('所選之道')">📋</button><br><code>The Chosen Path</code></td>
+                <td><strong>+300% 保險箱</strong>（或精髓）</td>
+                <td>與領主影響聯動最賺；開荒缺基礎通貨可暫切精髓，隨時可免費改。</td>
+              </tr>
+
+              <tr><td colspan="3" style="background:var(--bg-soft);color:var(--gold);font-weight:900;font-size:13px;">B. 六大生物群系精通 ＋ 三大城市群系歸屬（9 顆）</td></tr>
+              <tr>
+                <td><strong>#21 水域精通</strong> <button class="copy-mini" onclick="copyText('水域精通')">📋</button><br><code>Water Mastery</code></td>
+                <td><strong>+20% 寶箱含有的通貨</strong></td>
+                <td>完勝飾品／金幣，無腦常駐。</td>
               </tr>
               <tr>
-                <td><strong>先行者的歷史</strong><br><code>History of Precursors</code></td>
-                <td><strong>凝聚碎片幫非城市加額外內容</strong></td>
-                <td>打城市 4 碑牌流才切 <strong>+1 碑牌（-25% 效果）</strong></td>
+                <td><strong>#41 山地精通</strong> <button class="copy-mini" onclick="copyText('山地精通')">📋</button><br><code>Mountain Mastery</code></td>
+                <td><strong>+60% 找到的碑牌數量</strong></td>
+                <td>高價 4 詞稀有碑牌來源，遠勝符文與 8% 稀有度。</td>
               </tr>
               <tr>
-                <td><strong>腐化之心 / 淨化恩賜</strong></td>
-                <td>腐化：<strong>+100% 滿詞保險箱</strong>｜淨化：<strong>+100% 雙重神殿</strong></td>
-                <td>同左（想賭破裂石可把淨化切召喚法陣）</td>
+                <td><strong>#42 草原精通</strong> <button class="copy-mini" onclick="copyText('草原精通')">📋</button><br><code>Grass Mastery</code></td>
+                <td><strong>高階通貨 6% 升級完美通貨</strong><br>或 <strong>+20% 怪物效用</strong></td>
+                <td>完美混沌／完美崇高各值 <strong>2.1～2.2D</strong>，愛拚大獎選 6% 升級；求穩定全圖增收選 +20% 效用。</td>
               </tr>
               <tr>
-                <td><strong>神聖祝福</strong><br><code>Divined Blessing</code></td>
-                <td><strong>啟蒙神殿（+15% 經驗）</strong>衝等用</td>
-                <td>90 等後換 <strong>追尋神殿（+15% 稀有度）</strong></td>
+                <td><strong>#43 沼澤精通</strong> <button class="copy-mini" onclick="copyText('沼澤精通')">📋</button><br><code>Swamp Mastery</code></td>
+                <td><strong>崇高石 15% 改為掉落混沌石</strong></td>
+                <td><strong>★全盤必選！</strong>目前 <code>1C ≈ 12.5E</code>，升階血賺！千萬別點錯成「混沌轉崇高」。</td>
+              </tr>
+              <tr>
+                <td><strong>#44 森林精通</strong> <button class="copy-mini" onclick="copyText('森林精通')">📋</button><br><code>Forest Mastery</code></td>
+                <td><strong>+60% 找到族裔輔助的機率</strong></td>
+                <td>高價族裔輔助一張動輒數 D，遠勝未切割寶石。</td>
+              </tr>
+              <tr>
+                <td><strong>#45 沙漠精通</strong> <button class="copy-mini" onclick="copyText('沙漠精通')">📋</button><br><code>Desert Mastery</code></td>
+                <td><strong>+10% 怪物效用</strong></td>
+                <td>點金與富豪都很便宜，直接拿全域怪物效用最實在。</td>
+              </tr>
+              <tr>
+                <td><strong>#72 艾茲麥的歷史</strong> <button class="copy-mini" onclick="copyText('艾茲麥的歷史')">📋</button><br><code>History of the Ezomytes</code></td>
+                <td><strong>沼澤</strong>（或草原）</td>
+                <td>讓艾茲麥城市也吃「沼澤精通：15% 崇高轉混沌」；若偏愛效用可選草原。</td>
+              </tr>
+              <tr>
+                <td><strong>#73 瓦爾的歷史</strong> <button class="copy-mini" onclick="copyText('瓦爾的歷史')">📋</button><br><code>History of the Vaal</code></td>
+                <td><strong>森林</strong>（或水域）</td>
+                <td>讓瓦爾城市同步吃「森林精通：+60% 族裔輔助」；穩拿保險箱通貨則選水域。</td>
+              </tr>
+              <tr>
+                <td><strong>#74 法里登的歷史</strong> <button class="copy-mini" onclick="copyText('法里登的歷史')">📋</button><br><code>History of the Faridun</code></td>
+                <td><strong>山地</strong></td>
+                <td><strong>★必選！</strong>讓法里登城市吃到「山地精通：+60% 碑牌數量」，遠勝沙漠。</td>
+              </tr>
+
+              <tr><td colspan="3" style="background:var(--bg-soft);color:var(--sky);font-weight:900;font-size:13px;">C. 先行者／腐化／淨化／神殿／精髓特化（8 顆）</td></tr>
+              <tr>
+                <td><strong>#46 先行者的歷史</strong> <button class="copy-mini" onclick="copyText('先行者的歷史')">📋</button><br><code>History of the Precursors</code></td>
+                <td>平常：<strong>凝聚碎片幫非城市加內容</strong><br>4 碑牌流：<strong>額外 +1 碑牌 (-25% 效果)</strong></td>
+                <td>多數玩家選凝聚碎片最萬用；只有準備大量頂規 4 詞稀有碑牌狂刷城市才切 +1 碑牌。</td>
+              </tr>
+              <tr>
+                <td><strong>#47 腐化之心</strong> <button class="copy-mini" onclick="copyText('腐化之心')">📋</button><br><code>Heart of Corruption</code></td>
+                <td><strong>+100% 保險箱（稀有滿詞＋每詞 +2% 數量）</strong></td>
+                <td>安全又最賺，遠勝汙染流亡者與單加 1 顆精髓。</td>
+              </tr>
+              <tr>
+                <td><strong>#48 淨化的恩賜</strong> <button class="copy-mini" onclick="copyText('淨化的恩賜')">📋</button><br><code>Gift of the Cleansed</code></td>
+                <td>印錢：<strong>+100% 召喚法陣（5% 掉破裂石）</strong><br>求穩：<strong>+100% 雙重神殿</strong></td>
+                <td>破裂石目前 <strong>2.7D (67C)</strong> 非常值錢！機體穩就選召喚法陣賭破裂石，開荒求快選神殿。</td>
+              </tr>
+              <tr>
+                <td><strong>#38 神聖祝福</strong> <button class="copy-mini" onclick="copyText('神聖祝福')">📋</button><br><code>Divined Blessing</code></td>
+                <td>90 前：<strong>啟蒙神殿 (+15% 經驗)</strong><br>90 後：<strong>追尋神殿 (+15% 稀有度)</strong></td>
+                <td>漆黑神殿會給怪加額外混沌傷容易暴斃，絕對不選。</td>
+              </tr>
+              <tr>
+                <td><strong>#67 傳說對決</strong> <button class="copy-mini" onclick="copyText('傳說對決')">📋</button><br><code>Fabled Showdown</code></td>
+                <td>刷肥：<strong>25% 給頭目多一層獎勵</strong><br>求穩：<strong>進王房重施神殿 Buff</strong></td>
+                <td>植物天啟王戰釘身幾乎把王定成木樁，直接選多掉一層獎勵更賺。</td>
+              </tr>
+              <tr>
+                <td><strong>#39 精髓探測</strong> <button class="copy-mini" onclick="copyText('精髓探測')">📋</button><br><code>Essence Dowsing</code></td>
+                <td><strong>高階／完美強化精髓 (Enhancement)</strong></td>
+                <td>依今日 1.0.1 市價：完美強化 <strong>1.9C</strong>，遙遙領先同組其他 7 顆（僅 0.2～0.6C）。</td>
+              </tr>
+              <tr>
+                <td><strong>#66 晶化模塊</strong> <button class="copy-mini" onclick="copyText('晶化模塊')">📋</button><br><code>Crystalline Patterns</code></td>
+                <td><strong>高階／完美戰鬥精髓 (Battle)</strong><br>或 <strong>豐裕精髓 (Opulence)</strong></td>
+                <td>依今日 1.0.1 市價：完美戰鬥 <strong>2.7C</strong> 最高、高階豐裕 <strong>2.4C</strong> 居次且流動性最好。</td>
+              </tr>
+              <tr>
+                <td><strong>#71 敗滅晶格</strong> <button class="copy-mini" onclick="copyText('敗滅晶格')">📋</button><br><code>Corrupted Lattices</code></td>
+                <td><strong>汙染時不立即釋放且必變動精髓</strong><br>或 <strong>25% 複製釋放怪物</strong></td>
+                <td>常帶瓦爾寶珠去瓦垃圾精髓賭 <code>恐懼 18C / 歇斯底里 14C</code> 選前者；懶得瓦選 25% 複製。</td>
+              </tr>
+
+              <tr><td colspan="3" style="background:var(--bg-soft);color:var(--purple);font-weight:900;font-size:13px;">D. 後期 51～75 點補盤：保險箱／法陣／魂靈／流亡者（7 顆）</td></tr>
+              <tr>
+                <td><strong>#60 匠人準則</strong> <button class="copy-mini" onclick="copyText('匠人準則')">📋</button><br><code>Craftsman's Creed</code></td>
+                <td><strong>智慧</strong></td>
+                <td>純 ES 高等基底（先祖頭冠／法器／法杖）市價最高，且植物先知自己也穿得到。</td>
+              </tr>
+              <tr>
+                <td><strong>#57 石上之血</strong> <button class="copy-mini" onclick="copyText('石上之血')">📋</button><br><code>Blood on the Stones</code></td>
+                <td><strong>召喚法陣的頭目很強大</strong></td>
+                <td>頭目獎勵較高且搭配淨化恩賜拚破裂石；植物單體釘身很輕鬆。</td>
+              </tr>
+              <tr>
+                <td><strong>#59 未見河流</strong> <button class="copy-mini" onclick="copyText('未見河流')">📋</button><br><code>Unseen Rivers</code></td>
+                <td><strong>靈現魂靈</strong>（或原始魂靈）</td>
+                <td>三種都給 +15% 稀有度與相同聖潔機率，靈現／原始實戰威脅較低。</td>
+              </tr>
+              <tr>
+                <td><strong>#65 隨風而行</strong> <button class="copy-mini" onclick="copyText('隨風而行')">📋</button><br><code>On the Wind</code></td>
+                <td><strong>周遭沒玩家時不再消失</strong></td>
+                <td><strong>★神級體驗！</strong>不用為了追魂靈衝進怪堆送頭，清完怪慢慢跟過去就好。</td>
+              </tr>
+              <tr>
+                <td><strong>#75 聖潔樹液</strong> <button class="copy-mini" onclick="copyText('聖潔樹液')">📋</button><br><code>Sacred Sap</code></td>
+                <td><strong>+25% 成為聖潔魂靈的機率</strong></td>
+                <td>穩定提高高獎勵聖潔魂靈出現率，無副作用。</td>
+              </tr>
+              <tr>
+                <td><strong>#58 裝備精良的對手</strong> <button class="copy-mini" onclick="copyText('裝備精良的對手')">📋</button><br><code>Well-equipped Opponents</code></td>
+                <td><strong>智慧</strong></td>
+                <td>同匠人準則，ES 與法系高價基底出最多。</td>
+              </tr>
+              <tr>
+                <td><strong>#64 傳說之戰</strong> <button class="copy-mini" onclick="copyText('傳說之戰')">📋</button><br><code>Legendary Duels</code></td>
+                <td><strong>飾品（項鍊／戒指）</strong></td>
+                <td>飾品池最容易出天價畢業傳奇，期望值遠勝武器／護甲池。</td>
               </tr>
             </tbody>
           </table>
@@ -1161,34 +1281,89 @@
         </div>
       </div>
 
-      <!-- TAB 3: LEAGUE SUBTREES -->
+      <!-- TAB 3: 1.0 PROFITABILITY RANKING + ALL 17 SUBTREE CHOICE NODES -->
       <div class="tab-panel" data-group="tool" data-panel="t-leagues">
-        <div class="phase-goal g-sky" style="margin-bottom:14px;">六條聯盟樹各自有獨立點數（1.0 起聯盟頭目每次給 <strong>3 點</strong>）；前期只要專挑 <strong>探險＋譫妄（或祭祀）</strong> 兩條就好，不用貪心全農！</div>
+        <div class="phase-goal g-gold" style="margin-bottom:14px;"><strong>💰 1.0 瓦爾克拉斯征服者「現在哪個機制最賺？」（依 <code>poe.ninja</code> 國際服即時行情）：</strong><br>
+          <strong>🥇 T0 雙冠王：深淵 ＋ 祭祀</strong>（最推植物先知直接農 <strong>祭祀＋譫妄</strong>，或機體硬了改 <strong>深淵＋譫妄</strong>）！六條聯盟樹各自獨立點數，前期專精 1～2 條就好。
+        </div>
+
         <div class="grid-3">
+          <div class="league-card" style="border-left:4px solid var(--gold);">
+            <img src="assets/atlas_1_0/tablet_ritual.webp" decoding="async" alt="祭祀">
+            <div><h4>🥇 T0 祭祀 <span class="badge badge-gold">★植物主場・暴利</span></h4><p>小圈纏繞釘身全定死超安逸！高價預兆秒賣：<code>光明預兆 14D</code>、<code>機會 11D</code>、<code>左旋抹除 5.6D</code>、<code>削切 3.9D</code>、混沌詞預兆 <strong>21～41D</strong>！必點：<code>誘人提案</code>、<code>耐心奉獻</code>。</p></div>
+          </div>
+          <div class="league-card" style="border-left:4px solid var(--purple);">
+            <img src="assets/atlas_1_0/tablet_abyss.webp" decoding="async" alt="深淵">
+            <div><h4>🥇 T0 深淵 <span class="badge badge-purple">★穩噴高價骨頭</span></h4><p>1.0 怪最密＋遠古骨頭流動性爆表：<code>遠古顎骨 6.1D</code>、<code>遠古鎖骨 2.5D</code>、<code>遠古肋骨 2.1D</code>，大獎 <code>泰克羅德 25.8D / 烏拉曼 13D</code>！必點：<code>來自地底</code>、<code>詭譎嫌忌</code>、<code>腐敗枯骨</code>。</p></div>
+          </div>
+          <div class="league-card" style="border-left:4px solid var(--sky);">
+            <img src="assets/atlas_1_0/tablet_delirium.webp" decoding="async" alt="譫妄">
+            <div><h4>🥈 T1 譫妄 <span class="badge badge-sky">百搭副機＋必開塗油</span></h4><p>可疊加在祭祀／深淵地圖同時刷！<code>幻像異界 9.7D</code>、<code>濃縮液態孤立 6.6D</code>、<code>苦難 2.0D</code>。記得先在迷霧殺 5 王解鎖塗油！</p></div>
+          </div>
           <div class="league-card" style="border-left:3.5px solid var(--emerald);">
             <img src="assets/atlas_1_0/tablet_expedition.webp" decoding="async" alt="探險">
-            <div><h4>① 探險 <span class="badge badge-emerald">★最推開荒</span></h4><p>1.0 最穩提款機，植物釘身能定死所有符文怪。必點：<code>戰略優勢</code>、<code>任務繼續</code>、<code>播種</code>。</p></div>
-          </div>
-          <div class="league-card" style="border-left:3.5px solid var(--gold);">
-            <img src="assets/atlas_1_0/tablet_delirium.webp" decoding="async" alt="譫妄">
-            <div><h4>② 譫妄 <span class="badge badge-gold">必解塗油</span></h4><p>先在迷霧殺 5 王開塗油！點<code>我知道你童年的恐懼……</code>農液態情感賣錢或自塗。</p></div>
-          </div>
-          <div class="league-card" style="border-left:3.5px solid var(--sky);">
-            <img src="assets/atlas_1_0/tablet_ritual.webp" decoding="async" alt="祭祀">
-            <div><h4>③ 祭祀 <span class="badge badge-sky">植物主場</span></h4><p>小圈內纏繞釘身超安全。必點：<code>誘人提案</code>（多 1 重骰）、<code>耐心奉獻</code>。</p></div>
-          </div>
-          <div class="league-card">
-            <img src="assets/atlas_1_0/tablet_abyss.webp" decoding="async" alt="深淵">
-            <div><h4>④ 深淵 <span class="badge badge-purple">終局肥肉</span></h4><p>T15 成形再農。必點：<code>來自地底</code>、<code>詭譎嫌忌</code>（烏拉曼通貨箱）、<code>邪惡軍備</code>。</p></div>
+            <div><h4>🥉 T2 探險 <span class="badge badge-emerald">專拚 26D Flux</span></h4><p>探險日誌本身僅 <code>~2C</code>，但 <code>Perfect Flux</code> 高達 <strong>26.2D</strong>！屬於特定刷法與自製裝路線。</p></div>
           </div>
           <div class="league-card">
             <img src="assets/atlas_1_0/tablet_breach.webp" decoding="async" alt="裂痕">
-            <div><h4>⑤ 裂痕 <span class="badge">吃清圖速度</span></h4><p>怪超密，等三昇衰敗＋骨片炸屏再爽刷。必點：<code>育種計畫</code>、<code>多樣控制</code>。</p></div>
+            <div><h4>🥉 T2 裂痕 <span class="badge">吃極速清圖</span></h4><p><code>裂痕石 1.03D (25C)</code>、催化劑 4～13C，穩定但天花板低於深淵／祭祀，且極吃清圖跑速。</p></div>
           </div>
           <div class="league-card">
             <img src="assets/atlas_1_0/precursortabletmastereddomain.webp" decoding="async" alt="瓦爾神廟">
-            <div><h4>⑥ 瓦爾神廟 <span class="badge">自製雙瓦</span></h4><p>想做神廟法衣／雙瓦再點。必點：<code>受保護的寶藏</code>、<code>超凡進展</code>、<code>帝國財富</code>。</p></div>
+            <div><h4>🥉 T2 瓦爾神廟 <span class="badge">自製雙瓦</span></h4><p>主打神廟通貨與雙瓦加工，想自製神廟法衣／雙瓦裝備時再點。</p></div>
           </div>
+        </div>
+
+        <h3 style="margin:22px 0 10px;font-size:16px;color:var(--gold);">🎯 聯盟分支全部 17 顆多選天賦選哪項？（官方 1.0 全收錄）</h3>
+        <div class="table-scroll">
+          <table class="poe-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">所屬機制</th>
+                <th style="width:24%;">多選天賦</th>
+                <th style="width:30%;">★ 推薦選哪項</th>
+                <th style="width:32%;">原因備註</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-purple">深淵 (3)</span></td>
+                <td><strong>力量平衡</strong> <button class="copy-mini" onclick="copyText('力量平衡')">📋</button><br><strong>卑劣珍寶</strong> <button class="copy-mini" onclick="copyText('卑劣珍寶')">📋</button><br><strong>坑洞之主</strong> <button class="copy-mini" onclick="copyText('坑洞之主')">📋</button></td>
+                <td>• <strong>烏拉曼</strong><br>• <strong>徵兆</strong>（或深淵之眼）<br>• <strong>20% 額外多 1 個深淵</strong></td>
+                <td>• 烏拉曼配詭譎嫌忌掉通貨箱＋13D 凝視（絕不選柯戈 0.8D）<br>• 徵兆秒賣穩賺（光明 14D）；愛賭大獎選深淵之眼<br>• 多 1 個深淵最穩；清完所有坑洞再清怪可切「每關閉 +10% 效用」</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-gold">祭祀 (2)</span></td>
+                <td><strong>重振活力的獻祭</strong> <button class="copy-mini" onclick="copyText('重振活力的獻祭')">📋</button><br><strong>旅者之禮</strong> <button class="copy-mini" onclick="copyText('旅者之禮')">📋</button></td>
+                <td>• <strong>+10% 恩惠之物數量</strong>（或 -50% 復活貢禮懲罰）<br>• <strong>壓抑的 / 擴染的</strong></td>
+                <td>• 恩惠格子越多越容易刷出 4D～41D 預兆；機體夠硬缺貢禮再切 -50% 懲罰<br>• 5 種皆加 +20% 機率，選自己覺得祭壇地板技最不煩的即可</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-sky">譫妄 (1)</span></td>
+                <td><strong>夢魘重現</strong> <button class="copy-mini" onclick="copyText('夢魘重現')">📋</button></td>
+                <td><strong>+30% 額外譫妄程度</strong></td>
+                <td>單張圖碎片與高階情感倍增；只想大範圍鋪迷霧則選 <code>+4 擴散圖</code>。</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-emerald">探險 (5)</span></td>
+                <td><strong>戰略優勢</strong> / <strong>領土擴張</strong><br><strong>穩定開發</strong> / <strong>孤注一擲</strong><br><strong>精算投資</strong></td>
+                <td>• <strong>炸藥等 50% 怪死即繼續</strong><br>• <strong>+25% 探險機率</strong>（插碑牌改 10% 額外遺物）<br>• <strong>遺物</strong>｜<strong>25% 額外 1 符文詞</strong>｜<strong>每詞 +1% 物品數量</strong></td>
+                <td>• 傷害還不夠時戰略優勢改選「符文怪少 20% 血」<br>• 遺物＋額外符文詞＋每詞 +1% 數量三連放大掉落最賺。</td>
+              </tr>
+              <tr>
+                <td><span class="badge">裂痕 (4)</span></td>
+                <td><strong>育種計畫</strong> / <strong>鎖鏈塑形</strong><br><strong>唯一使命</strong> / <strong>撕開裂口</strong></td>
+                <td>• <strong>奢華之胎贈</strong>｜<strong>+15% 裂痕怪群大小</strong><br>• <strong>+50% 技能數量</strong>｜<strong>單張圖加詞</strong></td>
+                <td>• 怪多掉多選 +15% 怪群（或 +30% 稀有效用）；批量刷裂痕石才切消耗額外裂痕石。</td>
+              </tr>
+              <tr>
+                <td><span class="badge">神廟＆海洋 (2)</span></td>
+                <td><strong>阿茲里的資產</strong> <button class="copy-mini" onclick="copyText('阿茲里的資產')">📋</button><br><strong>海洋栽培</strong> <button class="copy-mini" onclick="copyText('海洋栽培')">📋</button></td>
+                <td>• <strong>神廟通貨</strong>（賭大獎選 20% 阿茲里傳奇）<br>• <strong>沼澤</strong>（或山地）</td>
+                <td>• 海洋／島嶼圖選「沼澤」吃 15% 崇高轉混沌，或選「山地」吃 +60% 碑牌！</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
