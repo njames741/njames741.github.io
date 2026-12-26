@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE 2 1.0 瓦爾克拉斯征服者賽季機制＆刷錢攻略</title>
+  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、據點產兵與指揮官代刷、實機截圖教學、鍛印與賽維拉印記即時價，以及深淵／祭祀／探險／譫妄／裂痕刷錢排行。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --bg-elev: #111816;
+      --bg-card: #141e1b;
+      --bg-soft: #192521;
+      --bg-chip: #1d2b26;
+      --border: rgba(212, 175, 96, 0.20);
+      --border-strong: rgba(212, 175, 96, 0.38);
+      --text: #eef3f0;
+      --text-2: #bfd0c8;
+      --text-mute: #829990;
+      --gold: #e0b96a;
+      --gold-soft: rgba(224, 185, 106, 0.13);
+      --gold-border: rgba(224, 185, 106, 0.40);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.38);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.38);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.11);
+      --danger-border: rgba(248, 113, 113, 0.38);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.12);
+      --purple-border: rgba(192, 132, 252, 0.38);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --radius: 14px;
+      --font-sans: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f4ef;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ef;
+      --bg-chip: #e8efe9;
+      --border: rgba(28, 54, 43, 0.14);
+      --border-strong: rgba(28, 54, 43, 0.28);
+      --text: #131c18;
+      --text-2: #33463e;
+      --text-mute: #5d736a;
+      --gold: #966812;
+      --gold-soft: rgba(154, 109, 22, 0.10);
+      --gold-border: rgba(154, 109, 22, 0.34);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --emerald-border: rgba(4, 120, 87, 0.32);
+      --sky: #0369a1;
+      --sky-soft: rgba(3, 105, 161, 0.09);
+      --sky-border: rgba(3, 105, 161, 0.32);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.32);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.09);
+      --purple-border: rgba(126, 34, 206, 0.32);
+      --shadow: 0 6px 20px rgba(15, 24, 20, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 840px 380px at 14% -4%, rgba(248, 113, 113, 0.08), transparent 72%),
+        radial-gradient(ellipse 700px 360px at 88% 8%, rgba(224, 185, 106, 0.08), transparent 72%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    /* Unified Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 14.5px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--gold-border);
+      background: #090d0c;
+      object-fit: contain;
+    }
+    .site-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .site-tab {
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: var(--text-2);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .site-tab:hover { color: var(--text); background: var(--bg-chip); text-decoration: none; }
+    .site-tab.current {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .subnav-bar { border-top: 1px solid var(--border); background: var(--bg-elev); }
+    .subnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.8px;
+    }
+    .subnav-label { color: var(--text-mute); font-weight: 700; }
+    .subnav-inner a { color: var(--text-2); font-weight: 700; }
+    .subnav-inner a:hover { color: var(--gold); text-decoration: none; }
+
+    /* Layout */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: linear-gradient(150deg, var(--bg-card), var(--bg-soft));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-2);
+    }
+    .badge-gold { color: var(--gold); background: var(--gold-soft); border-color: var(--gold-border); }
+    .badge-emerald { color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .badge-danger { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .badge-sky { color: var(--sky); background: var(--sky-soft); border-color: var(--sky-border); }
+    .badge-purple { color: var(--purple); background: var(--purple-soft); border-color: var(--purple-border); }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 3.2vw, 31px);
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .hero-deck { margin: 0 0 18px; color: var(--text-2); font-size: 15.2px; max-width: 820px; }
+
+    .rule-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rule-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .rule-pill > strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .rule-pill span strong { display: inline; color: var(--text); }
+    .rule-pill span { font-size: 13.2px; color: var(--text-2); line-height: 1.55; display: block; }
+
+    .sec { margin-top: 40px; scroll-margin-top: 108px; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-title {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .sec-sub { margin: 0; color: var(--text-2); font-size: 14.5px; }
+
+    /* Screenshot Frame (Real In-Game Images) */
+    .ss-frame {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #080b0a;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+    }
+    .ss-frame img { width: 100%; height: auto; transition: transform 0.25s ease; }
+    .ss-frame:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 12, 11, 0.86);
+      color: #eef3f0;
+      border: 1px solid rgba(224, 185, 106, 0.45);
+      pointer-events: none;
+    }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .faction-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .faction-head { display: flex; align-items: center; gap: 12px; }
+    .faction-head img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #0a0e0d;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .faction-head h3 { margin: 0; font-size: 16.5px; font-weight: 900; }
+    .faction-head .sub { font-size: 12.5px; color: var(--text-mute); }
+    .faction-card ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--text-2); line-height: 1.68; }
+    .faction-card .fit {
+      margin-top: auto;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      font-size: 13.2px;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .visual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .visual-card .ss-frame { border: none; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+    .visual-body { padding: 16px 18px 18px; }
+    .visual-body h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .visual-body ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--text-2); line-height: 1.68; }
+
+    .callout {
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      font-size: 14px;
+      color: var(--text-2);
+      margin-top: 16px;
+    }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); color: var(--text); }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--text); }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+    table.poe-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    table.poe-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.poe-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--text-2);
+    }
+    table.poe-table tr:last-child td { border-bottom: none; }
+    .item-cell { display: flex; align-items: center; gap: 10px; }
+    .item-cell img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 7px;
+      background: #090d0c;
+      border: 1px solid var(--border);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .price-strong { font-family: var(--font-mono); font-weight: 800; color: var(--gold); font-size: 14.5px; white-space: nowrap; }
+    .vol-muted { font-family: var(--font-mono); font-size: 12.2px; color: var(--text-mute); display: block; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 8, 7, 0.92);
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto 12px;
+      color: #eef3f0;
+      font-weight: 800;
+    }
+    .lightbox-img-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+    .lightbox-img-wrap img {
+      max-width: 96%;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .source-foot {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.6px;
+      color: var(--text-mute);
+    }
+
+    @media (max-width: 860px) {
+      .rule-strip, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/conquerors_1_0/ico_sovereign_iron.webp" decoding="async" alt="PoE 2 1.0 攻略站">
+        <span>PoE 2 1.0 攻略站</span>
+      </div>
+      <nav class="site-tabs" aria-label="站內攻略分頁切換">
+        <a class="site-tab" href="index.html">🏠 總覽</a>
+        <a class="site-tab" href="path_of_exile_2_1_0.html">📖 六章拓荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_guide.html">🌱 植物先知開荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_lv78_budget_guide.html">⚡ Lv 78 低配雙傳奇</a>
+        <a class="site-tab" href="poe2_1_0_atlas_guide.html">🗺️ 1.0 輿圖攻略</a>
+        <a class="site-tab current" href="poe2_1_0_conquerors_guide.html">⚔️ 1.0 征服者＆刷錢</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ 淺色</button>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <span class="subnav-label">本頁跳轉：</span>
+        <a href="#start">01 三步開局＆陣營選擇</a>
+        <a href="#loop">02 四張實機圖懂玩法</a>
+        <a href="#loot">03 鍛印與印記實價</a>
+        <a href="#farming">04 五大聯盟機制刷錢排行</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <span class="badge badge-gold">PoE 2 · 1.0 瓦爾克拉斯征服者</span>
+          <span class="badge badge-emerald">全實機截圖白話版</span>
+          <span class="badge badge-sky">行情更新：2026/12/26（1D = 24.5C）</span>
+        </div>
+      </div>
+      <h1>1.0 賽季機制怎麼玩？現在刷哪個機制最賺？</h1>
+      <p class="hero-deck">
+        沒碰過賽季機制也沒關係！一句話看懂：<strong>「在輿圖開一座自己的基地自動產兵 → 帶兵攻城開寶庫領高價鍛印／印記」</strong>。它<strong>不佔你的輿圖天賦點、也不跟深淵或祭祀衝突</strong>，平常刷圖就能順路並行！
+      </p>
+
+      <div class="rule-strip">
+        <div class="rule-pill" style="border-color:var(--emerald-border);">
+          <strong style="color:var(--emerald);">① 越早開城越划算</strong>
+          <span>基地建築蓋好後會<strong>每小時自動生兵</strong>，指揮官連離線都會幫你推圖（仍需刷圖補補給與金幣）。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--danger-border);">
+          <strong style="color:var(--danger);">② 絕對別無腦把兵力堆爆</strong>
+          <span>兵力堆到好幾萬會觸發系統把敵軍戰力拉爆！控制在<strong>門檻左右穩贏</strong>最省兵最安全。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">③ 一圖三吃最賺公式</strong>
+          <span>主力刷<strong>深淵＋譫妄</strong>（最穩）或<strong>祭祀＋譫妄</strong>（植物主場），順路做征服者城塞收 <code>1.7D～4.8D</code> 鍛印與印記！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 01: START & 3 FACTIONS                               -->
+    <!-- ============================================================ -->
+    <section id="start" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">01</span>完全沒碰過？3 步開局＋三大陣營怎麼選</h2>
+        <p class="sec-sub">找終局 NPC <strong>瓦雷克（Varek）</strong> 接任務《血王的承諾》→ 佔領大本營（最後堡壘）→ 從下面三家選一個加入（<strong>不影響角色技能與核心掉落，但選定後整季基本綁定</strong>）。</p>
+      </div>
+
+      <div class="ss-frame" style="margin-bottom:16px;" onclick="openLightbox(this.querySelector('img').src, '實機畫面：終局三大陣營選擇（卡魯／艾茲麥／馬拉克斯）')">
+        <img src="assets/conquerors_1_0/ss_factions.webp" decoding="async" alt="PoE 2 1.0 瓦爾克拉斯征服者三大陣營實機選擇畫面">
+        <span class="zoom-hint">🔍 遊戲實機畫面：選擇你的陣營・點擊放大</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="faction-card" style="border-top:3px solid var(--sky);">
+          <div class="faction-head">
+            <img src="assets/conquerors_1_0/ico_ezomyte.webp" decoding="async" alt="艾茲麥">
+            <div>
+              <h3>艾茲麥 <span class="badge badge-sky">最多人選</span></h3>
+              <div class="sub">河畔堡壘（River Keep）</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>優點</strong>：玩家基數最多、全服佔城最多 → <strong>白嫖最高全陣營稀有度加成</strong>；蓋滿基地所需補給最少（約 23.3 萬）；遠程與復活兵種全面。</li>
+            <li><strong>缺點</strong>：沒有全軍產量加成建築，基礎小兵偏軟怕火。</li>
+          </ul>
+          <div class="fit">👉 <strong>適合</strong>：不想農太多補給蓋房、想跟大眾蹭全服稀有度紅利。</div>
+        </div>
+
+        <div class="faction-card" style="border-top:3px solid var(--gold);">
+          <div class="faction-head">
+            <img src="assets/conquerors_1_0/ico_maraketh.webp" decoding="async" alt="馬拉克斯">
+            <div>
+              <h3>馬拉克斯 <span class="badge badge-gold">產兵最快</span></h3>
+              <div class="sub">沙漠壁壘（Desert Rampart）</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>優點</strong>：貿易站讓全兵種產量 <strong>+70%</strong>，<strong>建築全滿後每小時產兵戰力三家最高</strong>，兵種自帶目眩控場。</li>
+            <li><strong>缺點</strong>：前期開荒偏弱，且<strong>招兵升級最燒金幣</strong>。</li>
+          </ul>
+          <div class="fit">👉 <strong>適合</strong>：打算把基地全蓋滿、長期高頻率攻城與派指揮官代刷。</div>
+        </div>
+
+        <div class="faction-card" style="border-top:3px solid var(--emerald);">
+          <div class="faction-head">
+            <img src="assets/conquerors_1_0/ico_karui.webp" decoding="async" alt="卡魯">
+            <div>
+              <h3>卡魯 <span class="badge badge-emerald">最省金幣</span></h3>
+              <div class="sub">島嶼要塞（Island Stronghold）</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>優點</strong>：<strong>前期成型最快</strong>（前 2 萬補給戰力最高）；靠「翠玉」升級部隊<strong>不花金幣</strong>；近戰血最厚不易死光。</li>
+            <li><strong>缺點</strong>：滿配後總兵量三家最低，幾乎沒遠程兵。</li>
+          </ul>
+          <div class="fit">👉 <strong>適合</strong>：金幣還要留給通貨交易所、想低維護輕鬆過渡的玩家。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 02: 4 REAL SCREENSHOTS LOOP                          -->
+    <!-- ============================================================ -->
+    <section id="loop" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">02</span>實際怎麼運作？4 張實機畫面秒懂</h2>
+        <p class="sec-sub">從蓋城生兵 → 派兵攻城 → 戰場排陣 → 指揮官離線推圖，全程看圖就會。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '步驟 1：最後堡壘建築升級（顯示每小時自動產兵數）')">
+            <img src="assets/conquerors_1_0/ss_construction.webp" decoding="async" alt="PoE 2 最後堡壘建築升級實機畫面">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-emerald">步驟 1</span>蓋城自動產兵</h3>
+            <ul>
+              <li>平常刷圖清掉守衛箱就能撿到<strong>補給（Supplies）</strong>，拿回基地蓋建築。</li>
+              <li>畫面上寫著 <code>PRODUCTION PER HOUR</code>——建築蓋好就會<strong>每小時自動生兵</strong>，所以越早把城開起來越好！</li>
+              <li><strong>升級順序</strong>：先解鎖新兵種 → 再蓋加速產兵 → 最後才蓋士兵升階。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '步驟 2：在輿圖上點擊敵方城堡派兵攻打')">
+            <img src="assets/conquerors_1_0/ss_castle.webp" decoding="async" alt="PoE 2 輿圖城堡攻打實機畫面">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-gold">步驟 2</span>點城堡派兵開打</h3>
+            <ul>
+              <li>在輿圖看到陣營城堡（如圖中 <code>Rathmire Castle</code>），投入少量補給與金幣、派兵壓過敵軍戰力就能開戰。</li>
+              <li>打贏除了開<strong>寶庫領高價鍛印</strong>，還會幫陣營佔城提高全服稀有度。</li>
+              <li><strong>重要提醒</strong>：不要無腦把己方兵力堆到幾萬硬撞，貼著門檻穩贏就夠，避免系統把敵軍戰力動態拉爆！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '步驟 3：戰場排兵布陣實機畫面')">
+            <img src="assets/conquerors_1_0/ss_battle.webp" decoding="async" alt="PoE 2 戰場排兵布陣實機畫面">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-sky">步驟 3</span>戰場排陣＋自己切後排</h3>
+            <ul>
+              <li>進場先把盾兵／近戰放前排格子，弓手／法師放後排格子。</li>
+              <li><strong>實戰保兵秘訣</strong>：開打後不要傻站後面看戲，<strong>自己直接衝去把敵方後排高傷怪釘死秒掉</strong>，小兵戰損會少非常多！</li>
+              <li>打一般過路雙劍戰場可用低階圖入場省兵；好圖留給自己主力刷圖。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '步驟 4：派指揮官帶兵＋換界石在輿圖離線自動推圖')">
+            <img src="assets/conquerors_1_0/ss_maprunner.webp" decoding="async" alt="PoE 2 指揮官在輿圖自動推圖實機畫面">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-purple">步驟 4</span>指揮官離線自動代刷</h3>
+            <ul>
+              <li>基地成型後最多可派 <strong>3 名指揮官</strong>（點地圖儀下方配兵），給他們預備兵與換界石就能在輿圖排路線（如圖紅色箭頭＋倒數計時）。</li>
+              <li><strong>離線也會繼續跑</strong>，跑完回去收戰利品就好！</li>
+              <li>注意：自動代刷<strong>耗兵偏快</strong>，不是完全不用管，有閒兵再派去幫開路收菜。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>⚠️ 實話提醒（免得誤會）：</strong>早開城確實能讓「每小時產兵」和「指揮官計時」提早開跑，但<strong>不是完全放生就能白嫖無限錢</strong>——蓋房要刷圖撿補給、招兵要花金幣、指揮官要餵換界石，把它當成「刷主力圖時順手收割的副業」心態最剛好。
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 03: FORGEMARKS & SIGNETS LIVE PRICES                 -->
+    <!-- ============================================================ -->
+    <section id="loot" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">03</span>賽季機制的錢從哪來？（高價掉落速查表）</h2>
+        <p class="sec-sub">打下城堡開寶庫拿<strong>鍛印（做永久分裂詞綴用）</strong>，以及 T15+ 重開劇情三城堡刷<strong>賽維拉三印記（一套直賣 7D）</strong>。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '實機畫面：在重鑄台把帶鍛印（Forgemarked）的裝備重鑄成金色分裂詞綴')">
+            <img src="assets/conquerors_1_0/ss_forgemarked.webp" decoding="async" alt="PoE 2 重鑄台與鍛印裝備實機畫面">
+            <span class="zoom-hint">🔍 實機畫面：鍛印重鑄分裂詞・點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3>🔥 寶庫大獎：鍛造／血印通貨（Forgemarks）</h3>
+            <ul>
+              <li>用來幫裝備指定加上或重鑄成<strong>永久保留的金色分裂詞綴</strong>（像冰緩免疫鞋就是用艾爾德拉血瓶做的）。</li>
+              <li>結算挑戰利品時，<strong>直接盯下表 1.7D～4.8D 的高階金屬／獸皮／血瓶</strong>，千萬別拿 1E 垃圾材料！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="ss-frame" onclick="openLightbox(this.querySelector('img').src, '實機畫面：賽季終局王 塞拉斯之主・瑟薇拉（收集三枚印記入場）')">
+            <img src="assets/conquerors_1_0/ss_sevira.webp" decoding="async" alt="PoE 2 賽季終局頭目瑟薇拉實機畫面">
+            <span class="zoom-hint">🔍 實機畫面：賽季終局王瑟薇拉・點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3>👑 穩定保底：T15+ 城塞跳躍刷「三枚印記」</h3>
+            <ul>
+              <li>打通《血王的承諾》主線後，在 T15+ 可靠「召喚軍閥」重複挑戰三座劇情城堡王，<strong>穩定掉門票印記</strong>。</li>
+              <li>特別適合<strong>植物神諭者</strong>：直奔軍閥王釘身秒殺、拿 <code>1.76D～2.97D</code> 印記直接賣交易所！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th>看到必拿的賽季高價掉落</th>
+              <th>即時市價（2026/12/26）</th>
+              <th>日成交量（流動性）</th>
+              <th>來源與備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_sovereign_iron.webp" alt=""><div><strong>Sovereign Iron</strong><br><span class="vol-muted">君主之鐵（鍛印）</span></div></div></td>
+              <td><span class="price-strong">4.78 D</span></td>
+              <td><code>2,494 D</code></td>
+              <td>城堡寶庫／戰利品最高價鍛印，秒賣</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_undying_hide.webp" alt=""><div><strong>Undying Hide</strong><br><span class="vol-muted">不滅獸皮（鍛印）</span></div></div></td>
+              <td><span class="price-strong">4.53 D</span></td>
+              <td><code>1,708 D</code></td>
+              <td>高階護甲類鍛印，看到必搶</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_eternal_gold.webp" alt=""><div><strong>Eternal Gold</strong><br><span class="vol-muted">永恆之金（鍛印）</span></div></div></td>
+              <td><span class="price-strong">4.36 D</span></td>
+              <td><code>2,088 D</code></td>
+              <td>飾品類頂級鍛印，高價秒出</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_auric_gold.webp" alt=""><div><strong>Auric Gold</strong><br><span class="vol-muted">輝煌之金（鍛印）</span></div></div></td>
+              <td><span class="price-strong">1.72 D</span></td>
+              <td><code>5,727 D</code></td>
+              <td>產量與成交量最大的中階鍛印</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_sanguine_iron.webp" alt=""><div><strong>Sanguine Iron / 艾爾德拉＆小牧血瓶</strong></div></div></td>
+              <td><span class="price-strong">16.3C ～ 19C</span></td>
+              <td><code>1,824～5,023 D</code></td>
+              <td>高流動性中階材料（冰緩免疫鞋等必備）</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_signet2.webp" alt=""><div><strong>Sevira's Second Signet（第二印記）</strong></div></div></td>
+              <td><span class="price-strong">2.97 D</span></td>
+              <td><code>3,835 D</code></td>
+              <td><strong>最貴印記！</strong>刷 Lazarin（Rithva）城塞軍閥王</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_signet3.webp" alt=""><div><strong>Sevira's Third Signet（第三印記）</strong></div></div></td>
+              <td><span class="price-strong">2.27 D</span></td>
+              <td><code>3,039 D</code></td>
+              <td>刷 Morukoa（Laukoto）城塞軍閥王</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_signet1.webp" alt=""><div><strong>Sevira's First Signet（第一印記）</strong></div></div></td>
+              <td><span class="price-strong">1.76 D</span></td>
+              <td><code>2,450 D</code></td>
+              <td>刷 Rathmire（Eldra）城塞軍閥王（一套 3 枚共 <strong>7.0D</strong>）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 04: 5 LEAGUE MECHANICS PROFITABILITY RANKING         -->
+    <!-- ============================================================ -->
+    <section id="farming" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">04</span>五大聯盟機制刷錢排行（附實價與掉率體感）</h2>
+        <p class="sec-sub">依 <code>poe.ninja</code> 單價 × 日成交量 <code>vol</code>（用來過濾掉幾乎不會掉的假大獎），並搭配你目前 <strong>Lv 89 植物神諭者（混抗 66% / 30% 跑速 / 釘身陣地）</strong> 實戰相性排行：</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th>機制排行</th>
+              <th>核心高價產出（即時價｜日成交量）</th>
+              <th>實際掉率＆玩法體感</th>
+              <th>植物神諭者推薦度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_ancient_jawbone.webp" alt=""><div><span class="badge badge-purple">🥇 T0 最穩</span><br><strong>深淵（Abyss）</strong></div></div></td>
+              <td>
+                遠古顎骨 <strong>5.89D</strong>（<code>18,410D</code>）<br>
+                庫勒馬克邀請函 <strong>3.13D</strong>（<code>6,372D</code>）<br>
+                遠古鎖骨 <strong>2.39D</strong> / 泰克羅德 <strong>23.1D</strong><br>
+                <span class="vol-muted">天賦《卑劣珍寶》選徵兆可順掉 14.5D 光明預兆</span>
+              </td>
+              <td><strong>1.0 收益最平滑的單刷現金牛</strong>！怪超密、骨頭跟邀請函秒賣，不用看臉重骰。天賦多選務必選<strong>烏拉曼</strong>。</td>
+              <td><strong style="color:var(--emerald);">★★★★★ 必刷主力</strong><br>混抗 66% 已能穩扛，陣地清坑洞超爽</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_omen_light.webp" alt=""><div><span class="badge badge-gold">🥇 T0 暴利</span><br><strong>祭祀（Ritual）</strong></div></div></td>
+              <td>
+                光明預兆 <strong>14.5D</strong>（<code>66,434D</code> 全場最高！）<br>
+                削切 <strong>3.77D</strong>（<code>46,558D</code>）<br>
+                左/右旋抹除 <strong>4.5～5.2D</strong> / 無效 <strong>4.8～5.3D</strong><br>
+                深淵回音 <strong>2.27D</strong>（<code>18,596D</code>）
+              </td>
+              <td>單筆最肥、流動性爆表！祭祀點數沒滿前會偏乾，要點出「額外祭壇＋更多恩惠格」配大怪群開始印鈔。</td>
+              <td><strong style="color:var(--gold);">★★★★★ 最契合流派</strong><br>祭壇小圈纏繞釘身全定死，零跑速壓力</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_perfect_flux.webp" alt=""><div><span class="badge badge-emerald">🥈 T1 穩健</span><br><strong>探險（Expedition）</strong></div></div></td>
+              <td>
+                <strong>Perfect Flux 26.2D</strong>（<code>18,025D</code> 真實高產！）<br>
+                <span class="vol-muted">其餘 Flux 僅 1.6～2.4C、日誌 1.8C</span>
+              </td>
+              <td>外網評為極穩現鈔流，但<strong>吃擺炸藥與看遺物詞綴的耐心</strong>；不愛停下來看字會覺得偏慢。</td>
+              <td><strong style="color:var(--sky);">★★★★☆ 順手必解</strong><br>先跑一輪拿完免費 3 祝福，喜歡再當主刷</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_simulacrum.webp" alt=""><div><span class="badge badge-sky">🥈 T1 副機</span><br><strong>譫妄（Delirium）</strong></div></div></td>
+              <td>
+                幻像異界 <strong>9.89D</strong>（<code>7,445D</code>）<br>
+                渡鴉倒影 <strong>3.39D</strong>（<code>6,622D</code>）<br>
+                孤立 <strong>6.05D</strong> / 兇猛 <strong>2.32D</strong> / 苦難 <strong>1.81D</strong>
+              </td>
+              <td><strong>千萬別單刷</strong>（裸刷掉率極慘）；正確玩法是當「副機制」直接疊在深淵或祭祀圖上白賺額外掉落！</td>
+              <td><strong style="color:var(--sky);">★★★★☆ 最佳副機制</strong><br>疊在深淵／祭祀圖上一起賺</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_breach_sac.webp" alt=""><div><span class="badge">🥉 T2 跳過</span><br><strong>裂痕（Breach）</strong></div></div></td>
+              <td>
+                Breachlord Sac <strong>5.32D</strong>（<code>5,546D</code>）<br>
+                裂痕石已跌至 <strong>0.91D（22.3C）</strong><br>
+                <span class="vol-muted">多數催化劑僅 1～6.9C</span>
+              </td>
+              <td>社群評價獨狼單刷掉率偏低，適合多人團或極速跑圖流派。</td>
+              <td><strong style="color:var(--danger);">★★☆☆☆ 最不推薦</strong><br>30% 跑速陣地流吃虧，先跳過</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout emerald">
+        <strong>🎯 一句話終局懶人刷錢結論：</strong><br>
+        核心輿圖先補到 <code>55/75</code> → 平常刷圖選 <strong>「深淵（烏拉曼）＋譫妄」</strong>（每張圖穩穩有錢）或 <strong>「祭祀＋譫妄」</strong>（植物釘身最爽拚 14.5D 光明預兆），<strong>同時開起 1.0 征服者據點自動產兵＋打城堡收鍛印／印記</strong>，就是現在最省心又最賺的一圖三吃路線！
+      </div>
+    </section>
+
+    <footer class="source-foot">
+      <span>資料查證來源：poe.ninja 1.0 國際服即時行情（2026/12/26）・Maxroll 1.0 Conquerors Guide 實機截圖・PoE2DB 1.0 官方圖示</span>
+      <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-bar">
+      <span id="lbTitle">實機畫面檢視</span>
+      <button class="btn" onclick="closeLightbox(event, true)">✕ 關閉 (Esc)</button>
+    </div>
+    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="實機截圖放大">
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') !== 'light';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 深色' : '☀️ 淺色';
+    }
+    function openLightbox(src, title) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(e, true); });
+  </script>
+</body>
+</html>
