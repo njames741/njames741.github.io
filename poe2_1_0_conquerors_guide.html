@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PoE 2 1.0 瓦爾克拉斯征服者賽季機制＆刷錢攻略</title>
-  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、據點產兵與指揮官代刷、實機截圖教學、鍛印與賽維拉印記即時價，以及深淵／祭祀／探險／譫妄／裂痕刷錢排行。">
+  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、艾茲麥河畔保壘 23 棟建築順序實機標註、據點產兵與指揮官代刷、鍛印與賽維拉印記即時價，以及深淵／祭祀／探險／譫妄／裂痕刷錢排行。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -289,6 +289,64 @@
       border: 1px solid rgba(224, 185, 106, 0.45);
       pointer-events: none;
     }
+    .zoom-hint.zoom-hint-center {
+      right: auto;
+      left: 52%;
+      transform: translateX(-50%);
+      bottom: 14px;
+    }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .step-chip.s1 { background: #10b981; color: #041b13; }
+    .step-chip.s2 { background: #f59e0b; color: #1c1102; }
+    .step-chip.sb { background: #a855f7; color: #ffffff; }
+    .step-chip.s3 { background: #0284c7; color: #ffffff; }
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plan-card h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .plan-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+    .plan-meta {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13.2px;
+      color: var(--text);
+      margin-top: auto;
+    }
 
     /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -476,8 +534,9 @@
         <span class="subnav-label">本頁跳轉：</span>
         <a href="#start">01 三步開局＆陣營選擇</a>
         <a href="#loop">02 四張實機圖懂玩法</a>
-        <a href="#loot">03 鍛印與印記實價</a>
-        <a href="#farming">04 五大聯盟機制刷錢排行</a>
+        <a href="#ezomyte-build">03 河畔保壘建築順序</a>
+        <a href="#loot">04 鍛印與印記實價</a>
+        <a href="#farming">05 五大聯盟機制排行</a>
       </div>
     </div>
   </header>
@@ -519,7 +578,7 @@
     <section id="start" class="sec">
       <div class="sec-head">
         <h2 class="sec-title"><span class="sec-num">01</span>完全沒碰過？3 步開局＋三大陣營怎麼選</h2>
-        <p class="sec-sub">找終局 NPC <strong>瓦雷克（Varek）</strong> 接任務《血王的承諾》→ 佔領大本營（最後堡壘）→ 從下面三家選一個加入（<strong>不影響角色技能與核心掉落，但選定後整季基本綁定</strong>）。</p>
+        <p class="sec-sub">找終局 NPC <strong>瓦雷克（Varek）</strong> 接任務《賽拉斯之主》（英文：The Blood Lord's Promise）→ 佔領大本營（最後堡壘）→ 從下面三家選一個加入（<strong>不影響角色技能與核心掉落，但選定後整季基本綁定</strong>）。</p>
       </div>
 
       <div class="ss-frame" style="margin-bottom:16px;" onclick="openLightbox(this.querySelector('img').src, '實機畫面：終局三大陣營選擇（卡魯／艾茲麥／馬拉克斯）')">
@@ -533,14 +592,14 @@
             <img src="assets/conquerors_1_0/ico_ezomyte.webp" decoding="async" alt="艾茲麥">
             <div>
               <h3>艾茲麥 <span class="badge badge-sky">最多人選</span></h3>
-              <div class="sub">河畔堡壘（River Keep）</div>
+              <div class="sub">河畔保壘（River Keep）</div>
             </div>
           </div>
           <ul>
-            <li><strong>優點</strong>：玩家基數最多、全服佔城最多 → <strong>白嫖最高全陣營稀有度加成</strong>；蓋滿基地所需補給最少（約 23.3 萬）；遠程與復活兵種全面。</li>
+            <li><strong>優點</strong>：玩家基數最多、全服佔城最多 → <strong>白嫖最高全陣營稀有度加成</strong>；蓋滿基地所需補給最少（<code>233,175</code>）；遠程與復活兵種全面。</li>
             <li><strong>缺點</strong>：沒有全軍產量加成建築，基礎小兵偏軟怕火。</li>
           </ul>
-          <div class="fit">👉 <strong>適合</strong>：不想農太多補給蓋房、想跟大眾蹭全服稀有度紅利。</div>
+          <div class="fit">👉 <strong>適合</strong>：不想農太多補給蓋房、想跟大眾蹭全服稀有度紅利。<br><a href="#ezomyte-build" style="font-weight:800;">🏗️ 直接看 03 河畔保壘 23 棟建築順序圖解 →</a></div>
         </div>
 
         <div class="faction-card" style="border-top:3px solid var(--gold);">
@@ -652,11 +711,116 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 03: FORGEMARKS & SIGNETS LIVE PRICES                 -->
+    <!-- SECTION 03: EZOMYTE RIVER KEEP BUILD ORDER (ANNOTATED)       -->
+    <!-- ============================================================ -->
+    <section id="ezomyte-build" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">03</span>艾茲麥「河畔保壘」怎麼蓋？（23 棟實機標註＋順序表）</h2>
+        <p class="sec-sub">唯一口訣：<strong>「產新兵（I）」＞「加產速（II）」＞＞「兵種轉職／升階（留最後）」</strong>——轉職棟本身不額外產人頭，等兵囤夠了再蓋才不浪費補給！（全 23 棟總造價 <code>233,175</code> 補給）</p>
+      </div>
+
+      <div class="ss-frame" style="margin-bottom:20px;" onclick="openLightbox(this.querySelector('img').src, '艾茲麥・河畔保壘 23 棟實機建築順序標註圖（點擊檢視原圖）')">
+        <img src="assets/conquerors_1_0/ezomyte_river_keep_build_order.webp" decoding="async" alt="PoE 2 1.0 艾茲麥河畔保壘 23 棟建築順序實機標註圖">
+        <span class="zoom-hint zoom-hint-center">🔍 河畔保壘 23 棟實機標註圖・點擊放大看細節</span>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-emerald">Step 1 必點第一波</span>
+        開城優先全蓋這 5 棟核心產兵（共 <code>17,800</code> 補給）
+      </h3>
+      <div class="table-scroll" style="margin-bottom:18px;">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th>圖上編號</th>
+              <th>建築名稱（位置）</th>
+              <th>補給花費</th>
+              <th>產出兵種與定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="step-chip s1">1</span></td>
+              <td><strong>鐵之大廳 I</strong>（第 2 欄上）</td>
+              <td><span class="price-strong">5,500</span></td>
+              <td><strong>流浪騎士（+15）</strong>— 全城戰力 CP 值第一！對不死族 +100% 傷害，終局主力前排</td>
+            </tr>
+            <tr>
+              <td><span class="step-chip s1">2</span></td>
+              <td><strong>射箭場 I</strong>（第 3 欄上）</td>
+              <td><span class="price-strong">2,000</span></td>
+              <td><strong>艾茲麥神射手（+10）</strong>— 最便宜遠程火弓，對怕火目標 +100% 傷害</td>
+            </tr>
+            <tr>
+              <td><span class="step-chip s1">3</span></td>
+              <td><strong>法師學院 I</strong>（第 5 欄上）</td>
+              <td><span class="price-strong">2,800</span></td>
+              <td><strong>鐵之大奇術師（+5）</strong>— 高戰力後排火焰法師</td>
+            </tr>
+            <tr>
+              <td><span class="step-chip s1">4</span></td>
+              <td><strong>酒館 I</strong>（第 4 欄上）</td>
+              <td><span class="price-strong">3,000</span></td>
+              <td><strong>艾茲麥砍殺者（+10）</strong>— 便宜高血量近戰，CP 值極高</td>
+            </tr>
+            <tr>
+              <td><span class="step-chip s1">5</span></td>
+              <td><strong>魔幻樹林 I</strong>（第 3 欄下）</td>
+              <td><span class="price-strong">4,500</span></td>
+              <td><strong>骷髏保衛者（+15）</strong>— <strong>補師</strong>，會治療相鄰友軍，大幅降低兵損省金幣</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="plan-card" style="border-top:3px solid var(--gold);">
+          <h3><span class="step-chip s2">6–12</span>方案 A（推薦）：全線產兵＋產速開滿</h3>
+          <ul>
+            <li><strong>先蓋 4 棟主力產速 II</strong>（共 <code>24,600</code>，產兵速度翻倍以上）：<br>
+              <span class="step-chip s2">6</span> <code>軍營 II</code>（5,200，盾兵消耗最快）→ <span class="step-chip s2">7</span> <code>酒館 II</code>（5,500）→ <span class="step-chip s2">8</span> <code>射箭場 II</code>（6,000）→ <span class="step-chip s2">9</span> <code>法師學院 II</code>（7,900，火法總產量變 3 倍）</li>
+            <li><strong>再補齊邪教產兵線</strong>（共 <code>20,896</code>）：<br>
+              <span class="step-chip s2">10</span> <code>無氏族者叢林</code>（7,800，邪教射手）→ <span class="step-chip s2">11</span> <code>巫醫小屋</code>（9,100，邪教女巫）→ <span class="step-chip s2">12</span> <code>儀式場 I</code>（3,996，邪教雙兵種產速 +10%）</li>
+          </ul>
+          <div class="plan-meta">✅ <strong>合計 <code>63,296</code> 補給</strong>（含 Step 1）：每小時總戰力產出最高，最適合養指揮官代刷，之後再存 <code>41,503</code> 補大教堂！</div>
+        </div>
+
+        <div class="plan-card" style="border-top:3px solid var(--purple);">
+          <h3><span class="step-chip sb">★</span>方案 B（選配）：早鳥直接衝「大教堂」</h3>
+          <ul>
+            <li>若開城時手上已經一口氣囤了 <strong>6 萬以上補給</strong>，點完 Step 1（<code>17,800</code>）後可直接砸 <code>41,503</code> 蓋<strong>大教堂</strong>（第 2 欄下）。</li>
+            <li><strong>優點</strong>：立刻開始被動生產艾茲麥最強王牌「<strong>盲信六翼天使</strong>」（單隻戰力 40、9,000 血、給相鄰友軍耐力與復活效果，擺陣型中間超省兵損）。</li>
+            <li><strong>代價</strong>：短時間內每小時產出的總兵量比方案 A 慢約一半（大教堂每 1k 補給約產 4.8 戰力；四棟 II 級產速平均 10～11.5 戰力），後面仍要回頭補 6–9 號產速。</li>
+          </ul>
+          <div class="plan-meta">⚡ <strong>合計 <code>59,303</code> 補給</strong>（含 Step 1）：適合高補給開局、想提早囤天使配兵打大城塞的玩家。</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 10px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="step-chip s3">後</span>Step 3：中後期「轉職升階棟」優先順序（等兵囤多了再蓋）
+        </h3>
+        <div style="font-size:14px;color:var(--text-2);line-height:1.78;">
+          <strong style="color:var(--sky);">① 後1・鐵之大廳 II（<code>15,400</code>）</strong>：流浪騎士 → <strong>皇家騎士</strong>（對不死族 +100% 傷＋<strong>免疫不潔魔法</strong>，艾茲麥最核心精銳，轉職第一優先）<br>
+          <strong>② 後2・冒險者公會（<code>12,200</code>）</strong>：砍殺者 → <strong>冒險者</strong>（給相鄰友軍耐力／激勵光環）<br>
+          <strong>③ 後3・魔幻樹林 II（<code>13,600</code>）</strong>：骷髏保衛者 → <strong>德魯伊保衛者</strong>（強化補血）<br>
+          <strong>④ 其餘收尾</strong>：<code>射箭場 III</code>（17,200 長弓兵）／<code>奇術側翼</code>（20,400 獄火師）／<code>軍營 III</code>（10,800 冠軍）／<code>秘術祭壇</code>（14,800 占卜師）／<code>儀式場 II–III</code>（7,992＋15,984）依補給餘裕補滿即可。
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <strong>💡 蓋完城 2 個必記細節：</strong><br>
+        1. <strong>定期用金幣把兵「招進軍隊」</strong>：建築自動產出的招募池有上限，滿倉就會暫停生產，每次回城順手招一招才不浪費產能。<br>
+        2. <strong>第 2、3 位指揮官不是靠蓋建築解鎖</strong>：要繼續打終局城堡、擊殺城堡領主後開金庫<strong>救出囚犯</strong>取得印記，所以要塞補給專心衝產兵效率就好！
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 04: FORGEMARKS & SIGNETS LIVE PRICES                 -->
     <!-- ============================================================ -->
     <section id="loot" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num">03</span>賽季機制的錢從哪來？（高價掉落速查表）</h2>
+        <h2 class="sec-title"><span class="sec-num">04</span>賽季機制的錢從哪來？（高價掉落速查表）</h2>
         <p class="sec-sub">打下城堡開寶庫拿<strong>鍛印（做永久分裂詞綴用）</strong>，以及 T15+ 重開劇情三城堡刷<strong>賽維拉三印記（一套直賣 7D）</strong>。</p>
       </div>
 
@@ -683,7 +847,7 @@
           <div class="visual-body">
             <h3>👑 穩定保底：T15+ 城塞跳躍刷「三枚印記」</h3>
             <ul>
-              <li>打通《血王的承諾》主線後，在 T15+ 可靠「召喚軍閥」重複挑戰三座劇情城堡王，<strong>穩定掉門票印記</strong>。</li>
+              <li>打通《賽拉斯之主》主線後，在 T15+ 可靠「召喚軍閥」重複挑戰三座劇情城堡王，<strong>穩定掉門票印記</strong>。</li>
               <li>特別適合<strong>植物神諭者</strong>：直奔軍閥王釘身秒殺、拿 <code>1.76D～2.97D</code> 印記直接賣交易所！</li>
             </ul>
           </div>
@@ -755,11 +919,11 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 04: 5 LEAGUE MECHANICS PROFITABILITY RANKING         -->
+    <!-- SECTION 05: 5 LEAGUE MECHANICS PROFITABILITY RANKING         -->
     <!-- ============================================================ -->
     <section id="farming" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num">04</span>五大聯盟機制刷錢排行（附實價與掉率體感）</h2>
+        <h2 class="sec-title"><span class="sec-num">05</span>五大聯盟機制刷錢排行（附實價與掉率體感）</h2>
         <p class="sec-sub">依 <code>poe.ninja</code> 單價 × 日成交量 <code>vol</code>（用來過濾掉幾乎不會掉的假大獎），並搭配你目前 <strong>Lv 89 植物神諭者（混抗 66% / 30% 跑速 / 釘身陣地）</strong> 實戰相性排行：</p>
       </div>
 
@@ -836,7 +1000,7 @@
     </section>
 
     <footer class="source-foot">
-      <span>資料查證來源：poe.ninja 1.0 國際服即時行情（2026/12/26）・Maxroll 1.0 Conquerors Guide 實機截圖・PoE2DB 1.0 官方圖示</span>
+      <span>資料查證來源：poe.ninja 1.0 國際服即時行情（2026/12/26）・Maxroll 1.0 Conquerors Guide 實機截圖・PoE2DB 1.0 建築造價與官方圖示</span>
       <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
     </footer>
   </main>
