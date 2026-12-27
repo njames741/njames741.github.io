@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PoE 2 1.0 瓦爾克拉斯征服者賽季機制＆刷錢攻略</title>
-  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、艾茲麥河畔保壘 23 棟建築順序實機標註、據點產兵與指揮官代刷、鍛印與賽維拉印記即時價，以及深淵／祭祀／探險／譫妄／裂痕刷錢排行。">
+  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、艾茲麥河畔保壘 23 棟建築順序實機標註、據點產兵與指揮官代刷、鍛印與賽維拉印記即時價、五大機制刷錢排行，以及 1.0 碑牌高價詞綴實查與不拖圖快刷搭配。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -347,6 +347,57 @@
       color: var(--text);
       margin-top: auto;
     }
+    /* Tablet visual cards */
+    .tablet-list { display: flex; flex-direction: column; gap: 10px; }
+    .tablet-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .tablet-row img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #090d0c;
+      border: 1px solid var(--border-strong);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .tablet-row strong { font-size: 14px; color: var(--text); }
+    .tablet-row .desc { font-size: 12.8px; color: var(--text-2); line-height: 1.5; margin-top: 2px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .unique-tab-card {
+      background: linear-gradient(160deg, var(--bg-card), rgba(224, 140, 60, 0.08));
+      border: 1px solid rgba(224, 155, 78, 0.42);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+    .unique-tab-card img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      border-radius: 11px;
+      background: radial-gradient(circle, rgba(224, 155, 78, 0.18), #090d0c 74%);
+      border: 1px solid rgba(224, 155, 78, 0.48);
+      padding: 5px;
+    }
+    .unique-tab-card .ut-name { font-size: 14.8px; font-weight: 900; color: #f5b36b; line-height: 1.3; }
+    .unique-tab-card .ut-en { font-size: 11.8px; color: var(--text-mute); font-family: var(--font-mono); }
+    .unique-tab-card .ut-price { font-family: var(--font-mono); font-size: 16.5px; font-weight: 900; color: var(--gold); margin-top: 2px; }
+    .unique-tab-card .ut-note { font-size: 12.5px; color: var(--text-2); line-height: 1.48; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
 
     /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -536,7 +587,8 @@
         <a href="#loop">02 四張實機圖懂玩法</a>
         <a href="#ezomyte-build">03 河畔保壘建築順序</a>
         <a href="#loot">04 鍛印與印記實價</a>
-        <a href="#farming">05 五大聯盟機制排行</a>
+        <a href="#farming">05 五大機制排行</a>
+        <a href="#tablets">06 碑牌估價＆快刷用法</a>
       </div>
     </div>
   </header>
@@ -548,7 +600,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:7px;">
           <span class="badge badge-gold">PoE 2 · 1.0 瓦爾克拉斯征服者</span>
           <span class="badge badge-emerald">全實機截圖白話版</span>
-          <span class="badge badge-sky">行情更新：2026/12/26（1D = 24.5C）</span>
+          <span class="badge badge-sky">行情更新：2026/12/27（1D = 25C）</span>
         </div>
       </div>
       <h1>1.0 賽季機制怎麼玩？現在刷哪個機制最賺？</h1>
@@ -999,8 +1051,225 @@
       </div>
     </section>
 
+    <!-- ============================================================ -->
+    <!-- SECTION 06: 1.0 PRECURSOR TABLETS PRICING & FAST-MAP GUIDE   -->
+    <!-- ============================================================ -->
+    <section id="tablets" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">06</span>碑牌怎麼用＆哪些詞真的值錢？（1.0 實查直購價＋不拖圖快刷表）</h2>
+        <p class="sec-sub">討厭一張圖塞滿機制打很久？記住一句話：<strong>「全部先花 3E（0.2C）點滿 4 詞刮獎 → 中大獎賣掉 → 零停頓碑牌留著自己插滿 3 格速刷衝補給！」</strong>（以下全為 2026/12/27 市集 <code>Instant Buyout Only</code> 滿 10 次實查價，<code>1D = 25C = 377E</code>）</p>
+      </div>
+
+      <!-- 3-step SOP strip -->
+      <div class="rule-strip" style="margin-bottom:20px;">
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">① 撿到先全點滿 4 詞（僅花 0.2C）</strong>
+          <span>點金 <code>1.3E</code>／富豪 <code>0.93E</code>／崇高 <code>1E</code>，點滿 4 詞不到 <code>0.2C</code>！<strong>千萬別刷過 1 次變 9 次才想賣</strong>，買家只收滿 10 次。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--emerald-border);">
+          <strong style="color:var(--emerald);">② 討厭拖圖＝只插「零停頓」碑牌</strong>
+          <span>6 詞換界石會解鎖地圖儀全部 <strong>3 格碑牌</strong>，塞滿<strong>輻照＋督軍（或譫妄）</strong>就能 2 分鐘照常衝王，<strong>補給與掉落照樣翻倍</strong>！</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--purple-border);">
+          <strong style="color:var(--purple);">③ 煩人機制＆神詞全變現</strong>
+          <span>深淵／祭祀底價本來就值 <code>4C～8C</code>，點出神詞更是直衝 <code>1.2D～20D</code>；自己不想打的機制直接賣給別人賺 D！</span>
+        </div>
+      </div>
+
+      <!-- Block A: 3-column visual classification (Self-use fast vs Sell base vs 3-to-1) -->
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-emerald">看圖秒分類</span>
+        沒中大獎詞的 8 種碑牌，怎麼處理最快最賺？（不愛一堆機制版）
+      </h3>
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="plan-card" style="border-top:3px solid var(--emerald);">
+          <h3><span class="badge badge-emerald">✅ 自己插滿速刷</span>零停頓快節奏組</h3>
+          <div class="tablet-list">
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_irradiated.webp" decoding="async" alt="輻照碑牌">
+              <div>
+                <strong>輻照碑牌</strong> <span class="badge">底價 3C</span>
+                <div class="desc"><strong>最推薦塞 2～3 塊！</strong>只加照射（怪 +1 等＆變密），<strong>零額外停頓機制</strong>，衝補給最爽。</div>
+              </div>
+            </div>
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_overseer.webp" decoding="async" alt="督軍碑牌">
+              <div>
+                <strong>督軍碑牌</strong> <span class="badge">底價 1C</span>
+                <div class="desc">只強化你<strong>本來就要殺的地圖王</strong>，零繞路；沒人買，拿來湊滿 3 格剛剛好。</div>
+              </div>
+            </div>
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_delirium.webp" decoding="async" alt="譫妄碑牌">
+              <div>
+                <strong>譫妄碑牌</strong> <span class="badge">底價 2–5C</span>
+                <div class="desc">進門撞鏡子一路殺到王，<strong>不用停下來點東西</strong>；偶爾想多賺斷片可混 1 塊。</div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-meta">⚡ <strong>不拖圖最佳 3 格</strong>：<code style="white-space:nowrap;">輻照×2＋督軍×1</code> 或 <code style="white-space:nowrap;">輻照×3</code>（照常 2 分鐘清完拿滿補給！）</div>
+        </div>
+
+        <div class="plan-card" style="border-top:3px solid var(--gold);">
+          <h3><span class="badge badge-gold">💰 懶得打直接賣</span>高底價變現組</h3>
+          <div class="tablet-list">
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_abyss.webp" decoding="async" alt="深淵碑牌">
+              <div>
+                <strong>深淵碑牌</strong> <span class="badge badge-gold">底價 6–8C</span>
+                <div class="desc">就算沒中神詞，<strong>滿 10 次底價就值 6C（藍）～8C（黃）</strong>！討厭清坑洞直接整疊賣。</div>
+              </div>
+            </div>
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_ritual.webp" decoding="async" alt="祭祀碑牌">
+              <div>
+                <strong>祭祀碑牌</strong> <span class="badge badge-gold">底價 4–5C</span>
+                <div class="desc">打 4 圈＋翻商店太拖？先點 4 詞刮 <strong>6.5D～20D 頭獎</strong>，沒中也值 4–5C 直接賣掉！</div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-meta">💡 <strong>白賺心法</strong>：刷上面 3 塊輻照圖會掉很多深淵／祭祀碑牌，不打賣掉照樣賺回十倍成本！</div>
+        </div>
+
+        <div class="plan-card" style="border-top:3px solid var(--text-mute);">
+          <h3><span class="badge">♻️ 重鑄 3 合 1</span>低底價抽獎組</h3>
+          <div class="tablet-list">
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_expedition.webp" decoding="async" alt="探險碑牌">
+              <div>
+                <strong>探險碑牌</strong> <span class="badge">底價 1C</span>
+                <div class="desc">擺炸藥看字最拖時間！垃圾詞直接丟重鑄台 <strong>3 合 1</strong>，中維里西姆立刻變 <strong>30C</strong>。</div>
+              </div>
+            </div>
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_breach.webp" decoding="async" alt="裂痕碑牌">
+              <div>
+                <strong>裂痕碑牌</strong> <span class="badge">底價 1–3C</span>
+                <div class="desc">1.0 改版後所有單詞實查都在 <code>1–4C</code>，不愛追圈就直接丟 3 合 1 或跳過。</div>
+              </div>
+            </div>
+            <div class="tablet-row">
+              <img src="assets/conquerors_1_0/tab_temple.webp" decoding="async" alt="神廟碑牌">
+              <div>
+                <strong>神廟碑牌</strong> <span class="badge">底價 2–4C</span>
+                <div class="desc">1.0 新基底，普通詞不貴，不想多跑額外機制同樣留著 3 合 1 即可。</div>
+              </div>
+            </div>
+          </div>
+          <div class="plan-meta">♻️ <strong>省格技巧</strong>：這 3 種低價垃圾詞懶得擺 1C 浪費倉庫格，直接重鑄台 3 合 1 最省事。</div>
+        </div>
+      </div>
+
+      <!-- Block B: Verified High-Value Mods Table -->
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-gold">千萬別自己刷掉！</span>
+        1.0 實查「真正值錢」的碑牌大獎詞綴（滿 10 次・即時直購價）
+      </h3>
+      <div class="table-scroll" style="margin-bottom:14px;">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th>碑牌基底（實物圖）</th>
+              <th>點出來必賣的大獎詞綴（附英文對照）</th>
+              <th>即時直購價（12/27）</th>
+              <th>實戰備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_ritual.webp" alt=""><div><strong>祭祀碑牌</strong><br><span class="vol-muted">Ritual Tablet</span></div></div></td>
+              <td><strong>額外重骰恩惠次數 ＋ 成為預兆機率（雙詞同出）</strong><br><span class="vol-muted">rerolling Favours an additional time + chance to be Omens</span></td>
+              <td><span class="price-strong">18D ～ 20D</span></td>
+              <td>🏆 <strong>碑牌界頭獎！</strong>看到直接鎖起來上架</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_ritual.webp" alt=""><div><strong>祭祀碑牌</strong><br><span class="vol-muted">Ritual Tablet</span></div></div></td>
+              <td><strong>祭壇可額外重骰恩惠次數（單詞）</strong><br><span class="vol-muted">Ritual Altars allow rerolling Favours an additional time</span></td>
+              <td><span class="price-strong">160C ～ 165C</span><span class="vol-muted">約 6.5 D</span></td>
+              <td>只要出這單條就是 <strong>6.5D 起跳</strong>，絕對別自用</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_irradiated.webp" alt=""><div><strong>輻照碑牌</strong><br><span class="vol-muted">Irradiated Tablet</span></div></div></td>
+              <td><strong>地圖額外隨機詞綴 ＋ 稀有怪 30%+ ＋ 物品稀有度 10%+</strong><br><span class="vol-muted">additional random Modifier + Rare Monsters + Rarity</span></td>
+              <td><span class="price-strong">180C ～ 8D</span></td>
+              <td>頂級打寶三詞組合，滿 10 次高價秒出</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_irradiated.webp" alt=""><div><strong>輻照碑牌</strong><br><span class="vol-muted">Irradiated Tablet</span></div></div></td>
+              <td><strong>地圖有額外隨機詞綴（單詞，輻照基底）</strong><br><span class="vol-muted">Map has # additional random Modifier</span></td>
+              <td><span class="price-strong">55C ～ 60C</span><span class="vol-muted">約 2.3 D</span></td>
+              <td>你最常撿到的輻照碑牌刮到這條直接賺 <strong>2D+</strong>！</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_abyss.webp" alt=""><div><strong>深淵碑牌</strong><br><span class="vol-muted">Abyss Tablet</span></div></div></td>
+              <td><strong>深淵通往深淵深處機率（單詞）</strong><br><span class="vol-muted">increased chance to lead to an Abyssal Depths</span></td>
+              <td><span class="price-strong">40C</span><span class="vol-muted">約 1.6 D</span></td>
+              <td>深淵最貴單詞；同基底出「額外隨機詞綴」也值 <code>15–19C</code></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_expedition.webp" alt=""><div><strong>探險碑牌</strong><br><span class="vol-muted">Expedition Tablet</span></div></div></td>
+              <td><strong>額外一個維里西姆遺物・滿溢機率（單詞）</strong><br><span class="vol-muted">Surpassing chance to contain an additional Verisium Remnant</span></td>
+              <td><span class="price-strong">30C</span><span class="vol-muted">約 1.2 D</span></td>
+              <td>探險唯一大獎單詞，其餘詞全 <code>5E～1C</code></td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/tab_ritual.webp" alt=""><div><strong>祭祀碑牌</strong><br><span class="vol-muted">Ritual Tablet</span></div></div></td>
+              <td><strong>祭祀恩惠成為預兆機率（單詞）</strong><br><span class="vol-muted">Ritual Favours have #% increased chance to be Omens</span></td>
+              <td><span class="price-strong">15C ～ 18C</span></td>
+              <td>中階現金獎，比底價翻 3 倍</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-top:0;margin-bottom:24px;">
+        <strong>🔍 實查避坑（別被舊攻略誤導，這些其實很便宜！）：</strong><br>
+        • 祭祀「降重骰／延後花費」實查僅 <code>2C～3C</code>；深淵「+1 深淵 / 四條深淵 / 褻瀆機率」僅 <code>3C～4C</code>；探險「日誌掉落 / 複製符文怪」僅 <code>5E～1C</code>；督軍「雙詞頭目數量＋稀有度」僅 <code>8C</code>。<br>
+        • 一般雙詞「稀有度＋稀有怪」僅 <code>1E～4E</code>；且舊版的 <strong>物品數量（Quantity）已在 1.0 移除</strong>（市集 0 筆），所以普通 4 詞輻照拿來自用真的完全不虧！
+      </div>
+
+      <!-- Block C: The ONLY 4 Expensive Unique Tablets -->
+      <h3 style="margin:0 0 12px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-purple">看圖記這 4 塊</span>
+        橘色傳奇碑牌：全 11 塊裡「只有這 4 塊值大錢」（其餘全 1E～5C！）
+      </h3>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="unique-tab-card">
+          <img src="assets/conquerors_1_0/tab_u_grand_project.webp" decoding="async" alt="偉大計劃">
+          <div class="ut-name">偉大計劃</div>
+          <div class="ut-en">The Grand Project</div>
+          <div class="ut-price">210C (~8.4D)</div>
+          <div class="ut-note">輻照傳奇（1 次）<br>最貴傳奇碑牌，開周遭地圖直達必賣</div>
+        </div>
+        <div class="unique-tab-card">
+          <img src="assets/conquerors_1_0/tab_u_visions.webp" decoding="async" alt="天堂異象">
+          <div class="ut-name">天堂異象</div>
+          <div class="ut-en">Visions of Paradise</div>
+          <div class="ut-price">3 D</div>
+          <div class="ut-note">輻照傳奇（1 次）<br>讓未照射圖完成後變照射，穩定高價</div>
+        </div>
+        <div class="unique-tab-card">
+          <img src="assets/conquerors_1_0/tab_u_anoint_blood.webp" decoding="async" alt="鮮血祝聖">
+          <div class="ut-name">鮮血祝聖</div>
+          <div class="ut-en">Anoint in Blood</div>
+          <div class="ut-price">2D ～ 3D</div>
+          <div class="ut-note">1.0 新輻照傳奇（3 次）<br>召喚席羅佐瑪與大量元素獸群</div>
+        </div>
+        <div class="unique-tab-card">
+          <img src="assets/conquerors_1_0/tab_u_unforeseen.webp" decoding="async" alt="始料未及的後果">
+          <div class="ut-name">始料未及的後果</div>
+          <div class="ut-en">Unforeseen Consequences</div>
+          <div class="ut-price">2 D</div>
+          <div class="ut-note">深淵傳奇（1 次）<br>整張圖塞爆 14–18 道深淵，懶得打快賣</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text-mute);padding:0 4px;">
+        ※ 其餘非核心傳奇碑牌實查均為地板價（<code>信仰的自由 4–5C</code>・<code>狩獵季節 1C</code>・<code>晴朗天空 1C</code>・<code>被圍攻的瓦爾克拉斯 2E–1C</code>・<code>殘酷霸權 2E</code>・<code>精通領域 1E</code>），掉到不用特別查價。
+      </div>
+    </section>
+
     <footer class="source-foot">
-      <span>資料查證來源：poe.ninja 1.0 國際服即時行情（2026/12/26）・Maxroll 1.0 Conquerors Guide 實機截圖・PoE2DB 1.0 建築造價與官方圖示</span>
+      <span>資料查證來源：PoE 2 官方市集 1.0 即時直購（2026/12/27）・poe.ninja 1.0 即時行情・Maxroll 1.0 實機截圖・PoE2DB 1.0 建築造價與官方圖示</span>
       <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
     </footer>
   </main>
