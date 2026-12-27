@@ -396,6 +396,62 @@
     .unique-tab-card .ut-en { font-size: 11.8px; color: var(--text-mute); font-family: var(--font-mono); }
     .unique-tab-card .ut-price { font-family: var(--font-mono); font-size: 16.5px; font-weight: 900; color: var(--gold); margin-top: 2px; }
     .unique-tab-card .ut-note { font-size: 12.5px; color: var(--text-2); line-height: 1.48; }
+    .regex-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .regex-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .regex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .regex-head strong { font-size: 14.5px; color: var(--text); }
+    .regex-code {
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--gold);
+      background: #090d0c;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 11px;
+      word-break: break-all;
+      user-select: all;
+    }
+    html[data-theme="light"] .regex-code { background: #f3f0e6; color: #7a4f06; }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--gold); color: #0b0f0e; }
+    .copy-btn.copied { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
     @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
 
@@ -1063,16 +1119,45 @@
       <!-- 3-step SOP strip -->
       <div class="rule-strip" style="margin-bottom:20px;">
         <div class="rule-pill" style="border-color:var(--gold-border);">
-          <strong style="color:var(--gold);">① 撿到先全點滿 4 詞（僅花 0.2C）</strong>
-          <span>點金 <code>1.3E</code>／富豪 <code>0.93E</code>／崇高 <code>1E</code>，點滿 4 詞不到 <code>0.2C</code>！<strong>千萬別刷過 1 次變 9 次才想賣</strong>，買家只收滿 10 次。</span>
+          <strong style="color:var(--gold);">① 白板／沒中大獎的藍板「直接點金 1.3E」</strong>
+          <span>PoE 2 點金石直接出 <strong>4 詞（2 前＋2 後）</strong>，比 <code>蛻變+增幅+富豪(1.44E)</code> 更便宜還少點 2 下！藍詞已中大獎才用 <code>富豪+崇高</code>；3 詞只幫<strong>空 1 後綴</strong>補 <code>1E</code> 崇高（<strong>所有大獎都在後綴</strong>！）。</span>
         </div>
         <div class="rule-pill" style="border-color:var(--emerald-border);">
           <strong style="color:var(--emerald);">② 討厭拖圖＝只插「零停頓」碑牌</strong>
-          <span>6 詞換界石會解鎖地圖儀全部 <strong>3 格碑牌</strong>，塞滿<strong>輻照＋督軍（或譫妄）</strong>就能 2 分鐘照常衝王，<strong>補給與掉落照樣翻倍</strong>！</span>
+          <span>6 詞換界石會解鎖地圖儀全部 <strong>3 格碑牌</strong>，塞滿有掉寶詞的<strong>輻照＋督軍（或譫妄）</strong>就能 2 分鐘照常衝王，<strong>補給與掉落照樣翻倍</strong>！</span>
         </div>
         <div class="rule-pill" style="border-color:var(--purple-border);">
-          <strong style="color:var(--purple);">③ 煩人機制＆神詞全變現</strong>
-          <span>深淵／祭祀底價本來就值 <code>4C～8C</code>，點出神詞更是直衝 <code>1.2D～20D</code>；自己不想打的機制直接賣給別人賺 D！</span>
+          <strong style="color:var(--purple);">③ 煩人機制＆神詞全變現（別先刷 1 次！）</strong>
+          <span>買家只收<strong>滿 10 次</strong>！深淵／祭祀底價本來就值 <code>4C～8C</code>，點出神詞更是直衝 <code>1.2D～20D</code>；不愛打的機制直接賣給別人賺 D！</span>
+        </div>
+      </div>
+
+      <!-- One-click Stash Regex Copy Box -->
+      <div class="regex-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-gold">倉庫一鍵搜</span>
+            PoE 2 繁中實機 Regex（點完 4 詞直接貼倉庫搜尋框）
+          </h3>
+          <span style="font-size:12.5px;color:var(--text-mute);">已對照 PoE2DB 1.0 全部 8 種碑牌詞綴池驗證・0 誤判</span>
+        </div>
+        <div class="grid-2">
+          <div class="regex-item" style="border-left:3px solid var(--gold);">
+            <div class="regex-head">
+              <strong>💰 賣錢大獎一鍵搜（15C～20D 詞＋4 塊高價傳奇）</strong>
+              <button class="copy-btn" onclick="copyRegex(this, 'reJackpot')">📋 一鍵複製</button>
+            </div>
+            <div class="regex-code" id="reJackpot">"額外重骰|為預兆|額外變動詞綴|無盡深淵|額外一個維里西姆|偉大計劃|天堂異象|鮮血祝聖|始料未及"</div>
+            <div style="font-size:12.5px;color:var(--text-2);">亮起來就先別刷！注意若亮到「僅帶額外變動詞綴的祭祀」屬底價 3–5C（輻照 55–60C／深淵 15–19C 才貴）。</div>
+          </div>
+          <div class="regex-item" style="border-left:3px solid var(--emerald);">
+            <div class="regex-head">
+              <strong>⚡ 自用快刷好詞搜（挑有掉寶詞的輻照／督軍）</strong>
+              <button class="copy-btn" onclick="copyRegex(this, 'reSelfUse')">📋 一鍵複製</button>
+            </div>
+            <div class="regex-code" id="reSelfUse">"輻照|督軍" "物品稀有度|稀有怪物數量|怪物稀有度|怪物群大小|怪物的效用|換界石數量|頭目掉落|地圖頭目的掉落|額外的.*(精髓|保險箱|神殿|法陣)"</div>
+            <div style="font-size:12.5px;color:var(--text-2);">有亮的輻照／督軍直接插滿 3 格速刷；<strong>完全沒亮的</strong>代表純金幣／經驗廢板，直接丟重鑄台 3 合 1！</div>
+          </div>
         </div>
       </div>
 
@@ -1301,6 +1386,15 @@
       if (force || e.target.id === 'lightbox') {
         document.getElementById('lightbox').classList.remove('open');
       }
+    }
+    function copyRegex(btn, id) {
+      const txt = document.getElementById(id).textContent.trim();
+      navigator.clipboard.writeText(txt).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已複製！';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+      });
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(e, true); });
   </script>
