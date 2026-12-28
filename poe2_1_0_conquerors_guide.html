@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PoE 2 1.0 瓦爾克拉斯征服者賽季機制＆刷錢攻略</title>
-  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、艾茲麥河畔保壘 23 棟建築順序實機標註、據點產兵與指揮官代刷、鍛印與賽維拉印記即時價、五大機制刷錢排行，以及 1.0 碑牌高價詞綴實查與不拖圖快刷搭配。">
+  <meta name="description" content="Path of Exile 2 1.0 瓦爾克拉斯征服者白話入門圖解：三大陣營比較、艾茲麥河畔保壘 23 棟建築順序實機標註、據點產兵與指揮官代刷、鍛印與賽維拉印記即時價、五大機制刷錢排行、1.0 碑牌高價詞綴實查，以及 1.0 創生之樹四大母胎實機點法圖解。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -612,8 +612,148 @@
       color: var(--text-mute);
     }
 
+    /* Section 07: Genesis Tree Tabs & Layout */
+    .womb-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+    }
+    .womb-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 13.8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .womb-tab img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 5px;
+      background: #0a0e0d;
+      padding: 1px;
+      border: 1px solid var(--border);
+    }
+    .womb-tab:hover { border-color: var(--gold); color: var(--text); }
+    .womb-tab.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--text);
+      box-shadow: 0 0 0 1px var(--purple-border) inset;
+    }
+    .womb-panel { display: none; }
+    .womb-panel.active { display: block; }
+    .womb-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .womb-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .womb-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .womb-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .womb-subtab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .womb-subtab:hover { border-color: var(--gold); color: var(--gold); }
+    .womb-subtab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+    .womb-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.7px;
+      color: var(--text-2);
+      line-height: 1.72;
+    }
+    .womb-steps li { margin-bottom: 6px; }
+    .womb-steps strong { color: var(--text); }
+    .womb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-link:hover { filter: brightness(1.12); text-decoration: none; }
+    .btn-link-purple {
+      border-color: var(--purple-border);
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .womb-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .womb-mini {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12.2px;
+      color: var(--text-2);
+    }
+    .womb-mini img { width: 32px; height: 32px; margin: 0 auto 4px; object-fit: contain; }
+    .womb-mini strong { display: block; color: var(--text); font-size: 12.6px; }
+
     @media (max-width: 860px) {
-      .rule-strip, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .rule-strip, .grid-3, .grid-2, .womb-split { grid-template-columns: 1fr; }
+      .womb-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -645,6 +785,7 @@
         <a href="#loot">04 鍛印與印記實價</a>
         <a href="#farming">05 五大機制排行</a>
         <a href="#tablets">06 碑牌估價＆快刷用法</a>
+        <a href="#genesis" style="color:var(--purple);">07 創生之樹點法（實圖）</a>
       </div>
     </div>
   </header>
@@ -1353,8 +1494,284 @@
       </div>
     </section>
 
+    <!-- ============================================================ -->
+    <!-- SECTION 07: 1.0 GENESIS TREE REAL GUIDE                      -->
+    <!-- ============================================================ -->
+    <section class="sec" id="genesis">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num" style="background:var(--purple-soft);color:var(--purple);border-color:var(--purple-border);">07</span>創生之樹怎麼點？直接看 1.0 實圖照著點</h2>
+        <p class="sec-sub">位於<strong>看守者的修道院</strong>的 1.0 裂痕系統：把打到的「胎贈」塞進對應母胎，消耗「巢裔之血」生育通貨與裝備。<strong>5 個母胎各自獨立算點數（互不搶點）</strong>，且洗點 <strong>100% 免費</strong>！</p>
+      </div>
+
+      <!-- 3-Card Beginner Cheat Sheet -->
+      <div class="rule-strip" style="margin-bottom:20px;">
+        <div class="rule-pill" style="border-color:var(--purple-border);">
+          <strong style="color:var(--purple);">① 點數怎麼拿滿？</strong>
+          <span>基礎全母胎 <strong>8 點</strong>（進蜂巢+2／首清+1／堡壘+1／雙王+2／Xesht+2）→ 點完裂痕輿圖拿 <strong>+2 全母胎</strong>、<strong>+5 通貨</strong>、<strong>+5 項鍊</strong>，最終上限：<code>通貨 15｜項鍊 15｜戒指 10｜腰帶 10</code>。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">② 哪個母胎最賺？</strong>
+          <span>首推<strong>通貨母胎（奢華之胎贈）</strong>，走「全催化劑＋14% 精製珠寶催化劑」印 <code>1.92D 精製死靈催化劑</code>；次推<strong>戒指母胎</strong>印雙召喚裂痕戒、<strong>啟示之胎贈</strong>直換 <code>0.99D 裂痕石</code>！</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--emerald-border);">
+          <strong style="color:var(--emerald);">③ 免費洗點＆秒開技巧</strong>
+          <span>上方 <code>重置天賦</code> 隨時 <strong>0 成本免費洗點</strong>；把胎贈放進母胎後按住 <strong><code>Ctrl + 左鍵</code></strong> 即可整疊批次快速生育，不用一顆一顆慢慢點！</span>
+        </div>
+      </div>
+
+      <!-- Block A: Real In-Game Overview + Real TW Breach Atlas 8-pt -->
+      <div class="grid-2" style="margin-bottom:22px;">
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/conquerors_1_0/genesis_ingame_overview.webp', 'PoE 2 1.0 創生之樹遊戲內實機介面')">
+            <img src="assets/conquerors_1_0/genesis_ingame_overview.webp" loading="lazy" decoding="async" alt="PoE 2 1.0 創生之樹遊戲內實機畫面">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-purple">遊戲實機畫面</span>五座母胎對應哪種胎贈？</h3>
+            <p style="margin:0 0 8px;font-size:13.5px;color:var(--text-2);">上方顯示剩餘<strong>巢裔之血</strong>與免費重置按鈕，樹幹下方 5 個紫色囊袋各自獨立放對應胎贈：</p>
+            <div class="womb-mini-grid">
+              <div class="womb-mini"><img src="assets/conquerors_1_0/ico_womb_lavish.webp" alt=""><strong>奢華之胎贈</strong>通貨(15點)</div>
+              <div class="womb-mini"><img src="assets/conquerors_1_0/ico_womb_ornate.webp" alt=""><strong>華麗之胎贈</strong>項鍊(15點)</div>
+              <div class="womb-mini"><img src="assets/conquerors_1_0/ico_womb_signet.webp" alt=""><strong>圖章之胎贈</strong>戒指(10點)</div>
+              <div class="womb-mini"><img src="assets/conquerors_1_0/ico_womb_banded.webp" alt=""><strong>捆扎之胎贈</strong>腰帶(10點)</div>
+              <div class="womb-mini"><img src="assets/conquerors_1_0/ico_womb_revelatory.webp" alt=""><strong>啟示之胎贈</strong>裂痕石(0點)</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/conquerors_1_0/genesis_breach_atlas.webp', 'PoE2DB 1.0 裂痕輿圖必點 8 點（全母胎 +2 / 通貨 +5 / 項鍊 +5）')">
+            <img src="assets/conquerors_1_0/genesis_breach_atlas.webp" loading="lazy" decoding="async" alt="PoE 2 1.0 裂痕輿圖天賦實圖">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-gold">必先點滿</span>裂痕輿圖核心 8 點（直接多 +7 點母胎天賦！）</h3>
+            <ul>
+              <li><strong>左路 2 點</strong>：過路 → <strong>育種計畫</strong>（多選直接選 <strong><code>奢華之胎贈</code></strong>，+100% 掉落機率！）</li>
+              <li><strong>右路 6 點</strong>：過路 → <strong>多樣控制</strong>（全母胎 <strong>+2 點</strong>）→ 上方 <strong>增長財富</strong>（通貨 <strong>+5 點</strong>）＋ 右上 <strong>精緻設計</strong>（項鍊 <strong>+5 點</strong>）。</li>
+            </ul>
+            <div class="womb-actions">
+              <a class="btn-link" href="https://poe2db.tw/tw/atlas-skill-tree/AAAABgAACGPLUwQvV3I9R70TBy8K0AAAAA==" target="_blank" rel="noopener">🔗 開啟 PoE2DB 繁中裂痕輿圖樹</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Block B: Interactive 4-Womb Visual Picker -->
+      <h3 style="margin:0 0 6px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-emerald">照圖點不會錯</span>
+        四大母胎實圖點法（切換分頁看各母胎，每張圖皆可點開放大！）
+      </h3>
+      <p style="margin:0 0 12px;font-size:13.8px;color:var(--text-2);">
+        下方全部使用 <strong>PoE2DB 1.0 官方繁中創生之樹實圖</strong>（形狀與遊戲內 1:1 相同，右側直接附完整中文效果清單），也可一鍵開啟互動網頁把滑鼠移上去確認每顆節點名稱。
+      </p>
+
+      <div class="womb-tabs" role="tablist">
+        <button class="womb-tab active" onclick="switchWomb('currency', this)">
+          <img src="assets/conquerors_1_0/ico_womb_lavish.webp" alt="">通貨母胎（15 點・最賺）
+        </button>
+        <button class="womb-tab" onclick="switchWomb('amulet', this)">
+          <img src="assets/conquerors_1_0/ico_womb_ornate.webp" alt="">項鍊母胎（15 點）
+        </button>
+        <button class="womb-tab" onclick="switchWomb('ring', this)">
+          <img src="assets/conquerors_1_0/ico_womb_signet.webp" alt="">戒指母胎（10 點）
+        </button>
+        <button class="womb-tab" onclick="switchWomb('belt', this)">
+          <img src="assets/conquerors_1_0/ico_womb_banded.webp" alt="">腰帶母胎（10 點）
+        </button>
+      </div>
+
+      <!-- TAB 1: CURRENCY WOMB (15 PTS) -->
+      <div class="womb-panel active" id="womb-currency">
+        <div class="womb-subtabs">
+          <button class="womb-subtab active" onclick="switchCurrencyMode('wild', this)">🔥 方案 A：精製催化劑＋瘋狂增生（15 點・一發噴 6 顆上限最高）</button>
+          <button class="womb-subtab" onclick="switchCurrencyMode('dup', this)">🛡️ 方案 B：精製催化劑＋全複製滿溢（15 點・+150% 同種複製最穩）</button>
+        </div>
+
+        <div class="womb-split">
+          <div>
+            <div class="ss-frame" id="currShotFrame" onclick="openLightbox(this.dataset.src, this.dataset.title)" data-src="assets/conquerors_1_0/genesis_currency_15pt_wild.webp" data-title="通貨母胎 15 點｜方案 A：精製催化劑＋瘋狂增生流（PoE2DB 1.0 繁中實圖）">
+              <img id="currShotImg" src="assets/conquerors_1_0/genesis_currency_15pt_wild.webp" loading="lazy" decoding="async" alt="通貨母胎 15 點實圖">
+              <span class="zoom-hint">🔍 點擊放大看路線</span>
+            </div>
+            <div class="womb-actions">
+              <a id="currPoe2dbLink" class="btn-link" href="https://poe2db.tw/tw/the-genesis-tree/AAAABgAAECsrUgggWMMz_XZZRlcsdX5zHe5Zh-WnckDOITjIE_OdAAA=" target="_blank" rel="noopener">🔗 開啟 PoE2DB 繁中互動樹（懸停看每顆節點）</a>
+            </div>
+          </div>
+
+          <div class="womb-card">
+            <h3 id="currPlanTitle"><span class="badge badge-gold">最賺首選</span>通貨母胎 15 點：精製催化劑＋瘋狂增生</h3>
+            <ol class="womb-steps">
+              <li><strong>【前 8 點起手核心（沒裂痕輿圖就能直接點！）】</strong><br>
+                從「通貨母胎」出發 → <code>額外物品機率 (+20%)</code> → 向左連點 <strong>4 顆</strong> <code>催化劑機率</code> → 點出 <strong>提煉完成（只可產出催化劑！）</strong>。</li>
+              <li><strong>【第 7–8 點必拿大獎開關】</strong><br>
+                從最左邊第 4 顆催化劑機率往左延伸 → <code>珠寶催化劑機率 (+4%)</code> → <strong>強化造物 (+10%)</strong>！合計 <strong>14% 機率直出「精製珠寶催化劑」</strong>（中一顆精製死靈直接賺 <strong>1.92D</strong>！）。</li>
+              <li id="currStep915"><strong>【第 9–15 點滿配（方案 A：瘋狂增生暴擊流）】</strong><br>
+                ① 從起點第 1 顆小點往左上連點 4 顆 <code>額外物品機率</code> → 點出 <strong>瘋狂增生</strong>（<code>100% 必多生 1 顆</code>＋<code>10% 機率直接額外噴 5 顆同種</code>，暴擊精製死靈單發 <strong>11.5D</strong>！）。<br>
+                ② 最後 2 點點出「提煉完成」上方的 <strong>2 顆複製催化劑</strong>（+60% 同種複製，對精製催化劑同樣生效！）。</li>
+            </ol>
+            <div class="callout danger" style="margin-top:12px;padding:11px 13px;font-size:13px;">
+              <strong>⚠️ 地雷避坑（這 3 顆千萬別亂點！）：</strong><br>
+              • <strong>滿溢貪婪</strong>：所有物品全變金幣（自殺點）！<br>
+              • <strong>已知價值</strong>：禁止生育神聖石！<br>
+              • <strong>拒絕歸一／摒棄肉身／無知於力量</strong>：1.0 實機是「多選單禁」（每顆只能禁其中 1 種催化劑，且 1.0 論壇傳出偶爾有失效 Bug），不如把點數全砸在 <strong>強化造物 +14% 精製</strong> 與 <strong>複製／瘋狂增生</strong> 收益更穩！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AMULET WOMB (15 PTS) -->
+      <div class="womb-panel" id="womb-amulet">
+        <div class="womb-split">
+          <div>
+            <div class="ss-frame" onclick="openLightbox('assets/conquerors_1_0/genesis_amulet_15pt.webp', '項鍊母胎 15 點｜日冕＋虛無＋禁攻擊＋後綴滿數值（PoE2DB 1.0 繁中實圖）')">
+              <img src="assets/conquerors_1_0/genesis_amulet_15pt.webp" loading="lazy" decoding="async" alt="項鍊母胎 15 點實圖">
+              <span class="zoom-hint">🔍 點擊放大看路線</span>
+            </div>
+            <div class="womb-actions">
+              <a class="btn-link" href="https://poe2db.tw/tw/the-genesis-tree/AAAABgAAEH7LIGHG9l-3f3bERkXpSLwzA1fhuj-e9CN3wxVRaL1yAAA=" target="_blank" rel="noopener">🔗 開啟 PoE2DB 繁中互動樹（項鍊 15 點）</a>
+            </div>
+          </div>
+          <div class="womb-card">
+            <h3><span class="badge badge-sky">高價底材＋法系鍊</span>項鍊母胎 15 點路線</h3>
+            <ol class="womb-steps">
+              <li><strong>【右路 9 點：專洗高價特殊底材】</strong><br>
+                <code>詞綴階級(20)</code> → 往上連點 3 顆 <code>額外物品機率</code> → 順手拿 <strong>權威之重（5% 日冕護身符）</strong> → <code>減少巢裔之血(-5%)</code> → 拿 <strong>不流血者（10% 不扣血）</strong> ＋ <strong>超知形體（10% 悼亡／惡兆／虛無）</strong> → <strong>增加虛無護身符機率 (+100%)</strong>。</li>
+              <li><strong>【中路 2 點：封殺廢攻擊詞】</strong><br>
+                從第 1 顆額外物品往左上 → <code>額外物品機率</code> → <strong>繳械（無法擁有攻擊詞綴）</strong>，讓法系最愛的 <code>+3 法術等級／精魂／暴擊／施法速度</code> 更容易出！</li>
+              <li><strong>【左路 4 點：後綴全鎖定頂 Roll】</strong><br>
+                從起點往左 → <code>後綴詞綴數值</code> → <code>後綴詞綴階級(30)</code> → <code>後綴詞綴數值</code> → <strong>預感應驗（所有後綴直接取最高數值！）</strong>。</li>
+            </ol>
+            <div class="callout" style="margin-top:12px;padding:11px 13px;font-size:13px;">
+              <strong>💡 基礎只有 8～10 點怎麼先點？</strong><br>
+              先點完「右路 9 點（日冕＋虛無＋不流血者）」，多出來再補 <strong>繳械</strong> 與 <strong>預感應驗</strong> 即可！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: RING WOMB (10 PTS) -->
+      <div class="womb-panel" id="womb-ring">
+        <div class="womb-subtabs">
+          <button class="womb-subtab active" onclick="switchRingView('poe2db', this)">🗺️ PoE2DB 繁中清晰圖（附中文效果表）</button>
+          <button class="womb-subtab" onclick="switchRingView('ingame', this)">🎮 遊戲內 1.0 實機紫樹對照圖（400D 印戒實測）</button>
+        </div>
+        <div class="womb-split">
+          <div>
+            <div class="ss-frame" id="ringShotFrame" onclick="openLightbox(this.dataset.src, this.dataset.title)" data-src="assets/conquerors_1_0/genesis_ring_10pt.webp" data-title="戒指母胎 10 點｜裂痕戒＋雙召喚詞（PoE2DB 1.0 繁中實圖）">
+              <img id="ringShotImg" src="assets/conquerors_1_0/genesis_ring_10pt.webp" loading="lazy" decoding="async" alt="戒指母胎 10 點實圖">
+              <span class="zoom-hint">🔍 點擊放大看路線</span>
+            </div>
+            <div class="womb-actions">
+              <a class="btn-link" href="https://poe2db.tw/tw/the-genesis-tree/AAAABgAAC5MT_WXbhmynHBnLJaCLmdzCo9xF1D0AAA==" target="_blank" rel="noopener">🔗 開啟 PoE2DB 繁中互動樹（戒指 10 點）</a>
+            </div>
+          </div>
+          <div class="womb-card">
+            <h3><span class="badge badge-purple">賣錢黑馬</span>戒指母胎 10 點：裂痕戒＋雙召喚詞</h3>
+            <ol class="womb-steps">
+              <li><strong>【起手 2 點：開裂痕底材】</strong><br>
+                <code>詞綴階級(20)</code> → 正上方必拿 <strong>異界抓握（10% 機率出裂痕戒指！）</strong>。</li>
+              <li><strong>【左路 5 點：強鎖雙召喚詞】</strong><br>
+                從起點往左 → <strong>死墓埋手</strong>（解鎖召喚詞）→ <code>額外物品機率</code> → <strong>屍骨之握</strong>（必 1 條召喚詞）→ <code>召喚物詞綴數值</code> → <strong>活埋（必出兩條召喚物詞綴！）</strong>。</li>
+              <li><strong>【最後 3 點：拉滿 T1 召喚傷害】</strong><br>
+                從「屍骨之握」往左 → <code>召喚物詞綴階級(35)</code> → <code>額外物品機率</code> → <strong>召喚物傷害詞綴階級（至少 60 最低等級！）</strong>。1.0 召喚大軍熱門，雙高階召傷裂痕戒隨便賣大錢！</li>
+            </ol>
+            <div class="callout emerald" style="margin-top:12px;padding:11px 13px;font-size:13px;">
+              <strong>🌱 植物先知想自洗法系戒指？</strong><br>
+              免費重置把左路換成<strong>右路施法分支</strong>：<code>首次運作 → 額外物品 → 自然編織 → 施法詞綴階級(35) → 施法詞綴數值 → 力量吞噬（必 2 條施法詞）＋ 施法暴擊詞綴階級(60)</code>，一樣剛好 10 點！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: BELT WOMB (10 PTS) -->
+      <div class="womb-panel" id="womb-belt">
+        <div class="womb-split">
+          <div>
+            <div class="ss-frame" onclick="openLightbox('assets/conquerors_1_0/genesis_belt_10pt.webp', '腰帶母胎 10 點｜雙召喚詞＋前綴 50 階級（PoE2DB 1.0 繁中實圖）')">
+              <img src="assets/conquerors_1_0/genesis_belt_10pt.webp" loading="lazy" decoding="async" alt="腰帶母胎 10 點實圖">
+              <span class="zoom-hint">🔍 點擊放大看路線</span>
+            </div>
+            <div class="womb-actions">
+              <a class="btn-link" href="https://poe2db.tw/tw/the-genesis-tree/AAAABgAAC-EKJmNS40gi0xI7GPifxJCuOQK35AUAAA==" target="_blank" rel="noopener">🔗 開啟 PoE2DB 繁中互動樹（腰帶 10 點）</a>
+            </div>
+          </div>
+          <div class="womb-card">
+            <h3><span class="badge badge-gold">高價流派腰帶</span>腰帶母胎 10 點：雙召喚詞路線</h3>
+            <ol class="womb-steps">
+              <li><strong>【前 4 點：解鎖召喚詞池】</strong><br>
+                <code>詞綴階級(20)</code> → 往左上 <strong>腐屍之臭</strong>（可骰召喚詞）→ <code>額外物品機率</code> → <strong>壞死（必出 1 條召喚詞）</strong>。</li>
+              <li><strong>【第 5–7 點：雙召喚詞＋專屬工藝詞】</strong><br>
+                往右上 <code>召喚物詞綴數值（重骰 2 次取高）</code> → 同時點出 <strong>恐懼壟罩（必出兩條召喚物詞綴！）</strong> ＋ <strong>超越死亡（5% 專屬工藝詞：無盡之／僕從的）</strong>。</li>
+              <li><strong>【第 8–10 點：保底高階前綴】</strong><br>
+                從「壞死」往左上 <code>召喚物詞綴階級(35)</code> → <code>額外物品機率</code> → <strong>召喚物前綴階級（至少 50 最低等級！）</strong>。</li>
+            </ol>
+            <div class="callout" style="margin-top:12px;padding:11px 13px;font-size:13px;">
+              <strong>🌱 想自洗法系施法腰帶？</strong><br>
+              把左路對稱換成<strong>右路施法分支</strong>：<code>殘缺犧牲 → 額外物品 → 術者之痕 → 施法詞綴數值 → 邪術烙印（必 2 條施法詞）＋ 奧法附身 ＋ 施法詞綴階級(35) → 施法後綴階級(50)</code>，一樣 10 點！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block C: Live 1.0 Catalyst Prices + All-in-One 50pt Overview Button -->
+      <div class="callout" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong>🗺️ 想一次對照全部四個母胎 50 點總圖？</strong><br>
+          <span style="font-size:13.2px;">點擊右側按鈕可直接放大 50 點完整合圖，或一鍵開啟 PoE2DB 官方繁中完整配置。</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn" onclick="openLightbox('assets/conquerors_1_0/genesis_all_50pt.webp', 'PoE2DB 1.0 創生之樹四大母胎 50 點完整總覽圖')">🔍 檢視四母胎 50 點總圖</button>
+          <a class="btn-link btn-link-purple" href="https://poe2db.tw/tw/the-genesis-tree/AAAABgAANisrUgggWMMz_XZZRlcsdX5zHcgT852IsGZNWpTnh7CafssgYcb2X7d_dsRGRelIvDMDV-G6P570I3fDFVFovXKTE_1l24ZspxwZyyWgi5ncwqPcRdQ94QomY1LjSCLTEjsY-J_EkK45ArfkBQAA" target="_blank" rel="noopener">🔗 開啟 PoE2DB 50 點總覽樹</a>
+        </div>
+      </div>
+
+      <h3 style="margin:22px 0 10px;font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-gold">即時行情</span>
+        為什麼通貨母胎必點「強化造物 +14% 精製催化劑」？（poe.ninja 1.0 實查，2026/12/28，<code>1D = 19.8C</code>）
+      </h3>
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th>產出通貨</th>
+              <th>即時價格</th>
+              <th>日成交量</th>
+              <th>獲利重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_cat_ref_necrotic.webp" alt=""><div><strong>精製死靈催化劑</strong><br><span class="vol-muted">Refined Necrotic Catalyst（珠寶催化劑）</span></div></div></td>
+              <td><span class="price-strong">1.92 D</span><span class="vol-muted">約 37.9 C</span></td>
+              <td><span class="vol-muted">1,180 D</span></td>
+              <td>🏆 <strong>催化劑界頭獎！</strong>點出「強化造物」才吃得到，觸發複製／瘋狂增生直接起飛</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_breachstone.webp" alt=""><div><strong>裂痕石</strong><br><span class="vol-muted">Breachstone（啟示之胎贈直出）</span></div></div></td>
+              <td><span class="price-strong">0.99 D</span><span class="vol-muted">約 19.5 C</span></td>
+              <td><span class="vol-muted">1,501 D</span></td>
+              <td>打到「啟示之胎贈」直接塞最下方第 5 母胎，免點天賦 1 顆換 1D！</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_cat_reaver.webp" alt=""><div><strong>掠奪催化劑</strong><br><span class="vol-muted">Reaver Catalyst（攻擊品質）</span></div></div></td>
+              <td><span class="price-strong">7.3 C</span><span class="vol-muted">約 0.37 D</span></td>
+              <td><span class="vol-muted">3,093 D</span></td>
+              <td>成交量最大、變現最快的普通催化劑（精製版 <code>5.4C</code>）</td>
+            </tr>
+            <tr>
+              <td><div class="item-cell"><img src="assets/conquerors_1_0/ico_cat_sibilant.webp" alt=""><div><strong>嘶鳴催化劑</strong><br><span class="vol-muted">Sibilant Catalyst（施法品質）</span></div></div></td>
+              <td><span class="price-strong">3.1 C</span><span class="vol-muted">約 54 E</span></td>
+              <td><span class="vol-muted">1,299 D</span></td>
+              <td>法系剛需，與各類精製元素催化劑（<code>2.8–3.3C</code>）都是穩定現金流</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <footer class="source-foot">
-      <span>資料查證來源：PoE 2 官方市集 1.0 即時直購（2026/12/27）・poe.ninja 1.0 即時行情・Maxroll 1.0 實機截圖・PoE2DB 1.0 建築造價與官方圖示</span>
+      <span>資料查證來源：PoE 2 官方市集 1.0 即時直購・poe.ninja 1.0 即時行情（2026/12/28）・PoE2DB 1.0 官方繁中創生之樹與裂痕輿圖實圖・1.0 實機截圖</span>
       <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
     </footer>
   </main>
@@ -1395,6 +1812,55 @@
         btn.classList.add('copied');
         setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
       });
+    }
+    function switchWomb(key, btn) {
+      document.querySelectorAll('.womb-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.womb-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('womb-' + key).classList.add('active');
+    }
+    function switchCurrencyMode(mode, btn) {
+      btn.parentElement.querySelectorAll('.womb-subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const frame = document.getElementById('currShotFrame');
+      const img = document.getElementById('currShotImg');
+      const link = document.getElementById('currPoe2dbLink');
+      const title = document.getElementById('currPlanTitle');
+      const step = document.getElementById('currStep915');
+      if (mode === 'wild') {
+        const src = 'assets/conquerors_1_0/genesis_currency_15pt_wild.webp';
+        frame.dataset.src = src;
+        frame.dataset.title = '通貨母胎 15 點｜方案 A：精製催化劑＋瘋狂增生流（PoE2DB 1.0 繁中實圖）';
+        img.src = src;
+        link.href = 'https://poe2db.tw/tw/the-genesis-tree/AAAABgAAECsrUgggWMMz_XZZRlcsdX5zHe5Zh-WnckDOITjIE_OdAAA=';
+        title.innerHTML = '<span class="badge badge-gold">最賺首選</span>通貨母胎 15 點：精製催化劑＋瘋狂增生';
+        step.innerHTML = '<strong>【第 9–15 點滿配（方案 A：瘋狂增生暴擊流）】</strong><br>① 從起點第 1 顆小點往左上連點 4 顆 <code>額外物品機率</code> → 點出 <strong>瘋狂增生</strong>（<code>100% 必多生 1 顆</code>＋<code>10% 機率直接額外噴 5 顆同種</code>，暴擊精製死靈單發 <strong>11.5D</strong>！）。<br>② 最後 2 點點出「提煉完成」上方的 <strong>2 顆複製催化劑</strong>（+60% 同種複製，對精製催化劑同樣生效！）。';
+      } else {
+        const src = 'assets/conquerors_1_0/genesis_currency_15pt_dup.webp';
+        frame.dataset.src = src;
+        frame.dataset.title = '通貨母胎 15 點｜方案 B：精製催化劑＋全複製滿溢流（PoE2DB 1.0 繁中實圖）';
+        img.src = src;
+        link.href = 'https://poe2db.tw/tw/the-genesis-tree/AAAABgAAECsrUgggWMMz_XZZRlcsdX5zHcgT852IsGZNWpTnh7CaAAA=';
+        title.innerHTML = '<span class="badge badge-emerald">最穩印鈔</span>通貨母胎 15 點：精製催化劑＋全複製滿溢';
+        step.innerHTML = '<strong>【第 9–15 點滿配（方案 B：全複製滿溢最穩流）】</strong><br>不賭 10% 瘋狂增生，把剩餘 7 點全投資在催化劑分支的複製節點：① 「提煉完成」上方 <strong>2 顆 (+60%)</strong> ＋ ② 第 1 顆催化劑機率上方 <strong>3 顆 (+90%)</strong> ＋ ③ 第 3 顆催化劑機率上方 <strong>2 顆異種 (+60%)</strong>。合計 <strong>+150% 同種複製（中 1 顆精製死靈直接變 2～3 顆！）＋ 60% 異種滿溢</strong>！';
+      }
+    }
+    function switchRingView(mode, btn) {
+      btn.parentElement.querySelectorAll('.womb-subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const frame = document.getElementById('ringShotFrame');
+      const img = document.getElementById('ringShotImg');
+      if (mode === 'poe2db') {
+        const src = 'assets/conquerors_1_0/genesis_ring_10pt.webp';
+        frame.dataset.src = src;
+        frame.dataset.title = '戒指母胎 10 點｜裂痕戒＋雙召喚詞（PoE2DB 1.0 繁中實圖）';
+        img.src = src;
+      } else {
+        const src = 'assets/conquerors_1_0/genesis_ring_ingame.webp';
+        frame.dataset.src = src;
+        frame.dataset.title = '戒指母胎 10 點｜遊戲內 1.0 實機紫樹截圖（SaVeQ 400D 印戒實測）';
+        img.src = src;
+      }
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(e, true); });
   </script>
