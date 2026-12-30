@@ -4,11 +4,11 @@
   "version": 3,
   "scope": "Poe2",
   "appVersion": "",
-  "exportedAt": "2026-12-30T13:30:18.371Z",
+  "exportedAt": "2026-12-30T13:55:54.454Z",
   "folders": [
     {
       "id": "fd-1-0-rage-plant-shaman-endgame-v2",
-      "name": "1.0 盛怒植物薩滿 v2 無坑配平採買 (力157/滿三抗/回魔/流血)",
+      "name": "1.0 盛怒植物薩滿 v2 無坑配平採買 (力157/滿三抗/回魔)",
       "icon": "🔥",
       "parentId": null,
       "collapsed": false,
@@ -17,20 +17,7 @@
       "bookmarks": [
         {
           "id": "bm-rage-shaman-v2-1",
-          "name": "01A 主手法杖(80D頂配流血)｜+4物法 ≥30%更多法傷 暴擊破甲 卡魯物理流血 (28D–35D)",
-          "searchId": "H4sIAAAAAAAACoWR2WrDMBBF_-U-iyDvtn6lhKBK4yJwJVdL02D870VNExxiWj2NmDvnzrIgRBlTgFjg5michUAglbx8nQgr-8kHiJcF8TITBKTVYBjNFMlfE0ZDgL7mySgTD7ngVLScd7wruwoMn3JKlB3ejYWoVwZtQuZriFFOgVa2C2n6thyaoS-fGBX_A6IpkPIykv7tpezbYhiarnjiFDuYYwb9M17f8npo67rC3XX0UsXkb6YbxZHdVqdcsnGniSy5O14Xfdr8N6GSkd6cvzzc60xydvZwzpdZGbz0Jj4qrLPJmo9EWPP7BsvzQUb2AQAA",
-          "league": "Conquerors of Wraeclast",
-          "site": "intl",
-          "realm": "",
-          "type": "search",
-          "poeVersion": "Poe2",
-          "pinned": false,
-          "isDone": false,
-          "createdAt": 1798637418372
-        },
-        {
-          "id": "bm-rage-shaman-v2-2",
-          "name": "01B 主手法杖(高CP主力)｜+4物法 ≥40%更多法傷 暴擊破甲 (1D–12D)",
+          "name": "01A 主手法杖(推薦首選)｜+4物法 ≥40%更多法傷 暴擊破甲 (1D–12D)",
           "searchId": "H4sIAAAAAAAACn2Qy4rDMAxF_-WuTUkyzcu_MpTixupgcO3Ulvsg-N-Lp7NIaRmtJK50pKsFkRWnCLnAz2y8g0SkKQV1sIQsfvUI-b2A7zNBQjkNgaOxTOEpGA0Jus3WTIY3ZWBfd1XVV33Tf0HgomyisuFkHOQ2C2gTC19DHpWNlMVHSDt0zdiOQ_POqP6BaIo0BcWk_25phq4ex7av3zj1B8wu71b2nrb3q3qVTorpx4f7y_eupGbvNtfypywQVDD82uG8S86cEyGXeAC6tIQahAEAAA",
           "league": "Conquerors of Wraeclast",
           "site": "intl",
@@ -39,7 +26,20 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418373
+          "createdAt": 1798638954456
+        },
+        {
+          "id": "bm-rage-shaman-v2-2",
+          "name": "01B 主手法杖(進階選配流血·非必買)｜+4物法 ≥30%更多 破甲 卡魯流血 (28D–35D)",
+          "searchId": "H4sIAAAAAAAACoWR2WrDMBBF_-U-iyDvtn6lhKBK4yJwJVdL02D870VNExxiWj2NmDvnzrIgRBlTgFjg5michUAglbx8nQgr-8kHiJcF8TITBKTVYBjNFMlfE0ZDgL7mySgTD7ngVLScd7wruwoMn3JKlB3ejYWoVwZtQuZriFFOgVa2C2n6thyaoS-fGBX_A6IpkPIykv7tpezbYhiarnjiFDuYYwb9M17f8npo67rC3XX0UsXkb6YbxZHdVqdcsnGniSy5O14Xfdr8N6GSkd6cvzzc60xydvZwzpdZGbz0Jj4qrLPJmo9EWPP7BsvzQUb2AQAA",
+          "league": "Conquerors of Wraeclast",
+          "site": "intl",
+          "realm": "",
+          "type": "search",
+          "poeVersion": "Poe2",
+          "pinned": false,
+          "isDone": false,
+          "createdAt": 1798638954457
         },
         {
           "id": "bm-rage-shaman-v2-3",
@@ -52,7 +52,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418374
+          "createdAt": 1798638954458
         },
         {
           "id": "bm-rage-shaman-v2-4",
@@ -65,7 +65,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418375
+          "createdAt": 1798638954459
         },
         {
           "id": "bm-rage-shaman-v2-5",
@@ -78,7 +78,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418376
+          "createdAt": 1798638954460
         },
         {
           "id": "bm-rage-shaman-v2-6",
@@ -91,7 +91,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418377
+          "createdAt": 1798638954461
         },
         {
           "id": "bm-rage-shaman-v2-7",
@@ -104,7 +104,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418378
+          "createdAt": 1798638954462
         },
         {
           "id": "bm-rage-shaman-v2-8",
@@ -117,7 +117,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418379
+          "createdAt": 1798638954463
         },
         {
           "id": "bm-rage-shaman-v2-9",
@@ -130,7 +130,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418380
+          "createdAt": 1798638954464
         },
         {
           "id": "bm-rage-shaman-v2-10",
@@ -143,7 +143,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418381
+          "createdAt": 1798638954465
         },
         {
           "id": "bm-rage-shaman-v2-11",
@@ -156,7 +156,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418382
+          "createdAt": 1798638954466
         },
         {
           "id": "bm-rage-shaman-v2-12",
@@ -169,7 +169,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418383
+          "createdAt": 1798638954467
         },
         {
           "id": "bm-rage-shaman-v2-13",
@@ -182,7 +182,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418384
+          "createdAt": 1798638954468
         },
         {
           "id": "bm-rage-shaman-v2-14",
@@ -195,7 +195,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418385
+          "createdAt": 1798638954469
         },
         {
           "id": "bm-rage-shaman-v2-15",
@@ -208,7 +208,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418386
+          "createdAt": 1798638954470
         },
         {
           "id": "bm-rage-shaman-v2-16",
@@ -221,7 +221,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418387
+          "createdAt": 1798638954471
         },
         {
           "id": "bm-rage-shaman-v2-17",
@@ -234,7 +234,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418388
+          "createdAt": 1798638954472
         },
         {
           "id": "bm-rage-shaman-v2-18",
@@ -247,7 +247,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418389
+          "createdAt": 1798638954473
         },
         {
           "id": "bm-rage-shaman-v2-19",
@@ -260,7 +260,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418390
+          "createdAt": 1798638954474
         },
         {
           "id": "bm-rage-shaman-v2-20",
@@ -273,7 +273,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418391
+          "createdAt": 1798638954475
         },
         {
           "id": "bm-rage-shaman-v2-21",
@@ -286,7 +286,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798637418392
+          "createdAt": 1798638954476
         }
       ]
     }
