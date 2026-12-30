@@ -4,7 +4,7 @@
   "version": 3,
   "scope": "Poe2",
   "appVersion": "",
-  "exportedAt": "2026-12-30T13:55:54.454Z",
+  "exportedAt": "2026-12-30T16:32:37.129Z",
   "folders": [
     {
       "id": "fd-1-0-rage-plant-shaman-endgame-v2",
@@ -17,8 +17,8 @@
       "bookmarks": [
         {
           "id": "bm-rage-shaman-v2-1",
-          "name": "01A 主手法杖(推薦首選)｜+4物法 ≥40%更多法傷 暴擊破甲 (1D–12D)",
-          "searchId": "H4sIAAAAAAAACn2Qy4rDMAxF_-WuTUkyzcu_MpTixupgcO3Ulvsg-N-Lp7NIaRmtJK50pKsFkRWnCLnAz2y8g0SkKQV1sIQsfvUI-b2A7zNBQjkNgaOxTOEpGA0Jus3WTIY3ZWBfd1XVV33Tf0HgomyisuFkHOQ2C2gTC19DHpWNlMVHSDt0zdiOQ_POqP6BaIo0BcWk_25phq4ex7av3zj1B8wu71b2nrb3q3qVTorpx4f7y_eupGbvNtfypywQVDD82uG8S86cEyGXeAC6tIQahAEAAA",
+          "name": "01A 主手法杖(推薦首選)｜+4物法 ≥30%更多法傷 暴擊破甲 (1D–8D)",
+          "searchId": "H4sIAAAAAAAACoWQ3WoDIRCF3-VcS9jddP98lRKC1UkRrG51bBoW373Y0JCwgXo1Mme-M3NWJFacE-SKsLANHhKJdI7qzRGK-O0nyNcVfFkIEsobCJysY4rXhjWQoO_FWW15VweO7dA0YzN24x4CX8plqg4f1kO-FAFjU-UbyJNyiYp4CumnoZv7eeo2jH3zBHKomP_26qahned-bHEzNZRIR8VktpqD-Dtbh-x5s0hbquRmeg3pePe_K7Vieg_x8pD1mdQS_O5cUy0CUUXLjwoffPb2MxNKfT_97c2msgEAAA",
           "league": "Conquerors of Wraeclast",
           "site": "intl",
           "realm": "",
@@ -26,7 +26,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954456
+          "createdAt": 1798648357138
         },
         {
           "id": "bm-rage-shaman-v2-2",
@@ -39,7 +39,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954457
+          "createdAt": 1798648357139
         },
         {
           "id": "bm-rage-shaman-v2-3",
@@ -52,7 +52,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954458
+          "createdAt": 1798648357140
         },
         {
           "id": "bm-rage-shaman-v2-4",
@@ -65,7 +65,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954459
+          "createdAt": 1798648357141
         },
         {
           "id": "bm-rage-shaman-v2-5",
@@ -78,7 +78,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954460
+          "createdAt": 1798648357142
         },
         {
           "id": "bm-rage-shaman-v2-6",
@@ -91,7 +91,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954461
+          "createdAt": 1798648357143
         },
         {
           "id": "bm-rage-shaman-v2-7",
@@ -104,7 +104,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954462
+          "createdAt": 1798648357144
         },
         {
           "id": "bm-rage-shaman-v2-8",
@@ -117,7 +117,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954463
+          "createdAt": 1798648357145
         },
         {
           "id": "bm-rage-shaman-v2-9",
@@ -130,7 +130,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954464
+          "createdAt": 1798648357146
         },
         {
           "id": "bm-rage-shaman-v2-10",
@@ -143,7 +143,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954465
+          "createdAt": 1798648357147
         },
         {
           "id": "bm-rage-shaman-v2-11",
@@ -156,7 +156,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954466
+          "createdAt": 1798648357148
         },
         {
           "id": "bm-rage-shaman-v2-12",
@@ -169,7 +169,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954467
+          "createdAt": 1798648357149
         },
         {
           "id": "bm-rage-shaman-v2-13",
@@ -182,7 +182,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954468
+          "createdAt": 1798648357150
         },
         {
           "id": "bm-rage-shaman-v2-14",
@@ -195,7 +195,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954469
+          "createdAt": 1798648357151
         },
         {
           "id": "bm-rage-shaman-v2-15",
@@ -208,7 +208,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954470
+          "createdAt": 1798648357152
         },
         {
           "id": "bm-rage-shaman-v2-16",
@@ -221,7 +221,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954471
+          "createdAt": 1798648357153
         },
         {
           "id": "bm-rage-shaman-v2-17",
@@ -234,7 +234,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954472
+          "createdAt": 1798648357154
         },
         {
           "id": "bm-rage-shaman-v2-18",
@@ -247,7 +247,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954473
+          "createdAt": 1798648357155
         },
         {
           "id": "bm-rage-shaman-v2-19",
@@ -260,7 +260,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954474
+          "createdAt": 1798648357156
         },
         {
           "id": "bm-rage-shaman-v2-20",
@@ -273,7 +273,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954475
+          "createdAt": 1798648357157
         },
         {
           "id": "bm-rage-shaman-v2-21",
@@ -286,7 +286,7 @@
           "poeVersion": "Poe2",
           "pinned": false,
           "isDone": false,
-          "createdAt": 1798638954476
+          "createdAt": 1798648357158
         }
       ]
     }
