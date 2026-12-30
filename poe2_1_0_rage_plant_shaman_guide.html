@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoE 2 1.0 盛怒植物薩滿（極光之盾＋創傷信仰不死流）轉職＆80D 採買攻略</title>
+  <meta name="description" content="Path of Exile 2 1.0 德魯伊狂徒薩滿終局流派：極光之盾 51% 格擋＋38,000 護甲＋創傷信仰＋61 盛怒狂戰。附 PoB2 實算對比、1.0 實機戰況、80D 一次到位採買清單、16 組可匯入即時直購市集書籤、全套符文插法、技能循環與 PoE2DB 繁中天賦實圖。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --bg-elev: #111816;
+      --bg-card: #141e1b;
+      --bg-soft: #192521;
+      --bg-chip: #1d2b26;
+      --border: rgba(212, 175, 96, 0.20);
+      --border-strong: rgba(212, 175, 96, 0.38);
+      --text: #eef3f0;
+      --text-2: #bfd0c8;
+      --text-mute: #829990;
+      --gold: #e0b96a;
+      --gold-soft: rgba(224, 185, 106, 0.13);
+      --gold-border: rgba(224, 185, 106, 0.40);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.38);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --sky-border: rgba(56, 189, 248, 0.38);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.11);
+      --danger-border: rgba(248, 113, 113, 0.38);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.12);
+      --purple-border: rgba(192, 132, 252, 0.38);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --radius: 14px;
+      --font-sans: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f4ef;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ef;
+      --bg-chip: #e8efe9;
+      --border: rgba(28, 54, 43, 0.14);
+      --border-strong: rgba(28, 54, 43, 0.28);
+      --text: #131c18;
+      --text-2: #33463e;
+      --text-mute: #5d736a;
+      --gold: #966812;
+      --gold-soft: rgba(154, 109, 22, 0.10);
+      --gold-border: rgba(154, 109, 22, 0.34);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --emerald-border: rgba(4, 120, 87, 0.32);
+      --sky: #0369a1;
+      --sky-soft: rgba(3, 105, 161, 0.09);
+      --sky-border: rgba(3, 105, 161, 0.32);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.32);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.09);
+      --purple-border: rgba(126, 34, 206, 0.32);
+      --shadow: 0 6px 20px rgba(15, 24, 20, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 840px 380px at 14% -4%, rgba(248, 113, 113, 0.10), transparent 72%),
+        radial-gradient(ellipse 700px 360px at 88% 8%, rgba(52, 211, 153, 0.08), transparent 72%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    /* Unified Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 14.5px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--gold-border);
+      background: #090d0c;
+      object-fit: contain;
+    }
+    .site-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .site-tab {
+      font-size: 12.6px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: var(--text-2);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .site-tab:hover { color: var(--text); background: var(--bg-chip); text-decoration: none; }
+    .site-tab.current {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .subnav-bar { border-top: 1px solid var(--border); background: var(--bg-elev); }
+    .subnav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.8px;
+    }
+    .subnav-label { color: var(--text-mute); font-weight: 700; }
+    .subnav-inner a { color: var(--text-2); font-weight: 700; }
+    .subnav-inner a:hover { color: var(--gold); text-decoration: none; }
+
+    /* Layout & Hero */
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: linear-gradient(150deg, var(--bg-card), var(--bg-soft));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-2);
+    }
+    .badge-gold { color: var(--gold); background: var(--gold-soft); border-color: var(--gold-border); }
+    .badge-emerald { color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .badge-danger { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .badge-sky { color: var(--sky); background: var(--sky-soft); border-color: var(--sky-border); }
+    .badge-purple { color: var(--purple); background: var(--purple-soft); border-color: var(--purple-border); }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.1vw, 31px);
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .hero-deck { margin: 0 0 18px; color: var(--text-2); font-size: 15px; max-width: 880px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn-link:hover { filter: brightness(1.14); text-decoration: none; }
+    .btn-link-emerald { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
+    .btn-link-purple { border-color: var(--purple-border); background: var(--purple-soft); color: var(--purple); }
+    .btn-link-sky { border-color: var(--sky-border); background: var(--sky-soft); color: var(--sky); }
+    .btn-link.copied { border-color: var(--emerald-border); background: var(--emerald-soft); color: var(--emerald); }
+
+    .rule-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rule-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .rule-pill > strong { display: block; font-size: 14px; margin-bottom: 5px; }
+    .rule-pill span { font-size: 13.2px; color: var(--text-2); line-height: 1.58; display: block; }
+    .rule-pill span strong { color: var(--text); }
+
+    /* Sections */
+    .sec { margin-top: 42px; scroll-margin-top: 108px; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-title {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .sec-sub { margin: 0; color: var(--text-2); font-size: 14.5px; }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Screenshot Frame */
+    .ss-frame {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #080b0a;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+    }
+    .ss-frame img { width: 100%; height: auto; transition: transform 0.25s ease; }
+    .ss-frame:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      font-size: 11.8px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 12, 11, 0.88);
+      color: #eef3f0;
+      border: 1px solid rgba(224, 185, 106, 0.45);
+      pointer-events: none;
+    }
+
+    .visual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .visual-card .ss-frame { border: none; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+    .visual-body { padding: 14px 16px 16px; }
+    .visual-body h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .visual-body p { margin: 0; font-size: 13.4px; color: var(--text-2); line-height: 1.62; }
+
+    /* Stat Compare Strip */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12.4px; color: var(--text-mute); font-weight: 700; }
+    .stat-val { font-family: var(--font-mono); font-size: 20px; font-weight: 900; color: var(--gold); margin: 3px 0; }
+    .stat-sub { font-size: 12.4px; color: var(--text-2); line-height: 1.48; }
+
+    /* Checklist & Callouts */
+    .callout {
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      font-size: 14px;
+      color: var(--text-2);
+      margin-top: 16px;
+    }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); color: var(--text); }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--text); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); border-color: var(--purple-border); color: var(--text); }
+
+    .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .check-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .check-item.ok { border-left-color: var(--emerald); }
+    .check-item > strong { display: block; font-size: 14.8px; color: var(--text); margin-bottom: 5px; }
+    .check-item p { margin: 0; font-size: 13.5px; color: var(--text-2); line-height: 1.64; }
+    .check-item p strong { color: var(--text); }
+
+    /* Bookmark Import Box */
+    .import-box {
+      background: linear-gradient(145deg, var(--bg-card), rgba(224, 185, 106, 0.07));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .import-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .import-head h3 { margin: 0; font-size: 16.5px; font-weight: 900; color: var(--gold); }
+    .import-steps {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.68;
+    }
+    .code-preview {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      color: var(--text-mute);
+      background: #090d0c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .code-preview { background: #f3f0e6; }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+    table.poe-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    table.poe-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-soft);
+      color: var(--gold);
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.poe-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--text-2);
+    }
+    table.poe-table tr:last-child td { border-bottom: none; }
+    .item-cell { display: flex; align-items: center; gap: 10px; }
+    .item-cell img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #090d0c;
+      border: 1px solid var(--border-strong);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .price-strong { font-family: var(--font-mono); font-weight: 800; color: var(--gold); font-size: 14.5px; white-space: nowrap; }
+    .vol-muted { font-family: var(--font-mono); font-size: 12px; color: var(--text-mute); display: block; }
+
+    /* Skill Cards */
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skill-head { display: flex; align-items: center; gap: 10px; }
+    .skill-head img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 9px;
+      background: #090d0c;
+      border: 1px solid var(--border-strong);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .skill-head h3 { margin: 0; font-size: 15.2px; font-weight: 900; line-height: 1.3; }
+    .skill-head .sub { font-size: 11.8px; color: var(--text-mute); }
+    .sup-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sup-chip {
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .skill-note { font-size: 13px; color: var(--text-2); line-height: 1.58; margin-top: auto; }
+
+    /* Rotation Flow */
+    .rot-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .rot-box h3 { margin: 0 0 10px; font-size: 15.8px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .rot-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .rot-step {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13.2px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .rot-step small { display: block; font-size: 11.5px; color: var(--text-mute); font-weight: 500; }
+    .rot-arrow { color: var(--gold); font-weight: 900; font-size: 16px; }
+
+    /* Ascendancy & Tree Breakdown */
+    .ws-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .ws-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ws-card ul { margin: 0; padding-left: 18px; font-size: 13.6px; color: var(--text-2); line-height: 1.72; }
+    .ws-card li strong { color: var(--text); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 8, 7, 0.93);
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto 12px;
+      color: #eef3f0;
+      font-weight: 800;
+    }
+    .lightbox-img-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+    .lightbox-img-wrap img {
+      max-width: 97%;
+      max-height: 87vh;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .source-foot {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.6px;
+      color: var(--text-mute);
+    }
+
+    @media (max-width: 980px) {
+      .skill-grid, .compare-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .rule-strip, .grid-3, .grid-2, .check-list, .skill-grid, .compare-grid, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/rage_plant_shaman_1_0/ico_aegis_aurora.webp" decoding="async" alt="PoE 2 1.0 攻略站">
+        <span>PoE 2 1.0 攻略站</span>
+      </div>
+      <nav class="site-tabs" aria-label="站內攻略分頁切換">
+        <a class="site-tab" href="index.html">🏠 總覽</a>
+        <a class="site-tab" href="path_of_exile_2_1_0.html">📖 六章拓荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_guide.html">🌱 植物先知開荒</a>
+        <a class="site-tab" href="poe2_1_0_plant_oracle_lv78_budget_guide.html">⚡ Lv 78 低配雙傳奇</a>
+        <a class="site-tab current" href="poe2_1_0_rage_plant_shaman_guide.html">🔥 盛怒植物薩滿</a>
+        <a class="site-tab" href="poe2_1_0_atlas_guide.html">🗺️ 1.0 輿圖攻略</a>
+        <a class="site-tab" href="poe2_1_0_conquerors_guide.html">⚔️ 1.0 征服者＆刷錢</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ 淺色</button>
+      </div>
+    </div>
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <span class="subnav-label">本頁跳轉：</span>
+        <a href="#showcase">01 不死機制＆實機</a>
+        <a href="#checklist">02 轉職五大地雷</a>
+        <a href="#shopping" style="color:var(--gold);">03 80D 採買＆市集書籤</a>
+        <a href="#runes">04 符文偶象插法</a>
+        <a href="#skills">05 技能連線＆輸出循環</a>
+        <a href="#tree" style="color:var(--emerald);">06 昇華＆天賦樹（實圖）</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <span class="badge badge-danger">PoE 2 · 1.0 德魯伊・狂徒薩滿</span>
+          <span class="badge badge-emerald">PoB2 實算認證（無蒼白君主 80D 版）</span>
+          <span class="badge badge-gold">即時直購價：2026/12/30（1D = 13.4C = 355E）</span>
+        </div>
+      </div>
+      <h1>盛怒植物薩滿（極光之盾＋創傷信仰不死流）終局轉職手冊</h1>
+      <p class="hero-deck">
+        專為從<strong>植物先知</strong>打完第 4 昇華直接轉職<strong>薩滿</strong>打造的 80D 一次到位終局版：保留你熟悉的纏繞＋藤蔓痛打手感，透過 <strong>極光之盾 51% 格擋 ＋ 實戰 38,000 護甲 ＋ 創傷信仰 ＋ 61 盛怒狂戰</strong>，把 T16 幻象、200% 譫妄與終局 Boss 打成怪越多回越快的站樁割草！
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-link" href="assets/rage_plant_shaman_1_0/rage-plant-shaman-bookmarks.json" download="rage-plant-shaman-bookmarks.json">📥 下載市集書籤 JSON（16 組直購）</a>
+        <button class="btn-link btn-link-emerald" id="heroCopyBmBtn" onclick="copyPayload('bmCodeStore', this)">📋 複製市集書籤匯入碼</button>
+        <button class="btn-link btn-link-purple" id="heroCopyPobBtn" onclick="copyPayload('pobCodeStore', this)">📋 複製完整 PoB2 匯入碼</button>
+        <a class="btn-link btn-link-sky" href="https://poe2db.tw/tw/passive-skill-tree/AAAABgsCqAFYAfoDiAWZBz8HVgyzEsoWPxZgFpEXdhkQGVob2B5mHq8fGCJ_IzEltieTKI4o1Cm5Knkr8C3dMekx6jPuNh83Ajf4OBI4Zz2mP0xBUUKlQ-pE2UWcSTpJhkoPUO5RcFRAVeBZJF2EY1Vjn2m8avxrvWz8bUxtYm28b6JxFnE1dx54KnkDegZ8HX3Cfe9-NX7af1V_6YC3gMSBzYO6hCCFi4ZvhwqHOYg3i7KL94xQlFaU2ZjbmXCbHpw2nVSdeZ25n-GhsqKto26lDapxq0KtC63Prn2uva9Ir5eyQLM9tIW07rUwtdq2JLhAuq67O7zXvQO9qL5gv-PAaMCcwNPBi8MSw47DuMQoxU7FfsXCxoDKbc20zhzU8NT51XDYftlJ2lDagtwd3gzeZeNH4_vlG-a-5-LqfOtR79vwd_HR8gvzFvTV9-37Zf0A_QL95AAA" target="_blank" rel="noopener">🌳 開啟 PoE2DB 1.0 繁中天賦樹</a>
+      </div>
+
+      <div class="rule-strip">
+        <div class="rule-pill" style="border-color:var(--emerald-border);">
+          <strong style="color:var(--emerald);">🛡️ 生存質變（對比你原本植物先知）</strong>
+          <span>能量護盾 <code>2,711</code> → <strong><code>8,282+</code></strong>（CI 免疫混沌＆流血）；護甲 <code>2,276</code> → 實戰近 <strong><code>38,000</code></strong>；格擋 <code>0%</code> → <strong><code>51%</code></strong>（越往怪堆裡鑽回越快！）</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--danger-border);">
+          <strong style="color:var(--danger);">💥 傷害暴漲 3 ～ 6 倍（PoB2 實算）</strong>
+          <span>纏繞清圖 <code>39.9k</code> → <strong><code>126.7k DPS</code></strong>（＋惡性生長全屏紫花）；藤蔓痛打爆發 <code>73.9k</code> → <strong><code>379.2k × 3 株</code></strong>（自然統治者＋咒符 4 實戰破 <strong>210 萬 DPS</strong>！）</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">💰 80D 預算一次換到位（無蒼白君主）</strong>
+          <span>拿掉 108D 蒼白君主、改點右上天賦<strong>風暴驅動（30% 元素補償 ES）</strong>：<strong>準畢業全換約 <code>45D–55D</code></strong>（加烏特雷的徵兆 <code>60D–68D</code>），80D 綽綽有餘！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: MECHANICS & REAL SCREENSHOTS -->
+    <section class="sec" id="showcase">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">01</span>為什麼近乎不死？1.0 實機戰況＆核心防禦循環</h2>
+        <p class="sec-sub">以下 3 張皆為 1.0 實際遊玩畫面（點擊可放大）。核心一句話：<strong>怪打得越密，你格擋回盾＋護甲補償越快，只要閃掉王的蓄力重槌就幾乎死不掉！</strong></p>
+      </div>
+
+      <div class="grid-3">
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/rage_plant_shaman_1_0/ss_tank_test.webp', '1.0 實機：Kosis ＆ 怪群站樁坦度測試（8,522/8,523 ES 滿盾）')">
+            <img src="assets/rage_plant_shaman_1_0/ss_tank_test.webp" loading="lazy" alt="Kosis 與怪群站樁測試，護盾維持 8522/8523">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-emerald">站樁扛傷</span>Kosis ＆ 怪海滿盾實測</h3>
+            <p>左下護盾死死鎖在 <strong>8,522 / 8,523</strong>、右下 <strong>61/61 盛怒</strong>常駐、<strong>0/220 精魂</strong>精準開滿 5 光環。怪海中心反而是這套最安全的位置！</p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/rage_plant_shaman_1_0/ss_simulacrum_t16.webp', '1.0 實機：T16 幻象異界全螢幕惡性生長紫花爆炸')">
+            <img src="assets/rage_plant_shaman_1_0/ss_simulacrum_t16.webp" loading="lazy" alt="T16 幻象異界實機，8523 滿盾與滿屏紫花">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-purple">高難刷圖</span>T16 幻象異界（Simulacrum）</h3>
+            <p>纏繞＋閃電風暴連按，過度生長觸發滿螢幕紫色<strong>惡性生長爆裂花</strong>，全程 8,523 滿盾游泳，尾波 6 隻王約 1 分鐘清完。</p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/rage_plant_shaman_1_0/ss_arbiter_kill.webp', '1.0 實機：神聖仲裁者 4 秒融化爆發展示')">
+            <img src="assets/rage_plant_shaman_1_0/ss_arbiter_kill.webp" loading="lazy" alt="神聖仲裁者實機，藤蔓痛打爆發融化">
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-danger">終局王殺手</span>神聖仲裁者 &lt;4 秒融化</h3>
+            <p>副手鐘鳴長杖開咒符之力＋自然統治者後切回主手種 3 株藤蔓痛打，一階 &lt;4 秒、二階 &lt;5 秒、Xesht 約 8 秒。（註：此擊殺片段為作者配盛怒頭 75 盛怒展示，CI 坦克版同樣秒殺）</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="compare-grid">
+        <div class="stat-box">
+          <div class="stat-label">① 極光之盾 51% 格擋回盾</div>
+          <div class="stat-val">7,500+ ES/秒</div>
+          <div class="stat-sub">每格擋回 2% 護甲的 ES（實戰 ~760 ES／次且獨立疊加），怪群每秒摸 20 下直接回滿！</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">② 護甲雙引擎＋轉元素減傷</div>
+          <div class="stat-val">14.5k → 38k</div>
+          <div class="stat-sub"><strong>木質外膚 (Q20)</strong>＋<strong>拾荒者護板</strong>實戰衝近 3.8 萬護甲，加上胸甲＋天賦 100%+ 護甲套用元素！</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">③ 創傷信仰（未格擋也回盾）</div>
+          <div class="stat-val">5% ~ 100% 回補</div>
+          <div class="stat-sub">沒格擋到也沒關係：護甲減免掉的物理傷害依怪階（白怪 5%／稀有 25%／王 100%）直接補償成 ES！</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">④ 61 盛怒永動＋狂戰放大</div>
+          <div class="stat-val">+432% / 52% 更多</div>
+          <div class="stat-sub">薩滿<strong>狂怒源泉</strong>永不掉盛怒，開<strong>狂戰 (+72% 效果)</strong>直接榨出 432% 增加傷害＋52% 更多法傷！</div>
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <strong>💡 實戰唯一注意事項：</strong>這套靠「被打格擋＋護甲減免」瘋狂回盾，所以<strong>千萬別怕怪海而跑離怪堆</strong>（沒怪打你反而回不了 ES！）；唯一能秒你的只有終局王的<strong>蓄力超高單下重槌（Slam）</strong>，看到紅圈用<strong>閃現</strong>拉開就無敵。
+      </div>
+    </section>
+
+    <!-- SECTION 02: 5 SWITCH PITFALLS -->
+    <section class="sec" id="checklist">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">02</span>昇華 4 轉職前必看：五大地雷檢查表</h2>
+        <p class="sec-sub">你目前是植物先知，打完第 4 昇華洗成薩滿並一次換裝時，照著這 5 條檢查才不會卡關或暴斃：</p>
+      </div>
+
+      <div class="check-list">
+        <div class="check-item">
+          <strong>⚠️ 地雷 1：裝備未齊就先點「創傷信仰」</strong>
+          <p>創傷信仰規定<strong>「能量護盾不能恢復超過護甲值」</strong>且關閉自然充能！務必等極光之盾、純護甲頭、護甲 ES 胸甲全穿上，確認藏身處<strong>護甲值 &gt; 最大 ES</strong>（例：14,500 護甲 &gt; 8,300 ES）後再點創傷信仰與異靈之體。</p>
+        </div>
+        <div class="check-item">
+          <strong>⚠️ 地雷 2：全身忘記找「1 條每秒生命回復」</strong>
+          <p>開<strong>狂戰</strong>會持續扣血！雖然點了 CI 只剩 1 滴血，但只要在<strong>腰帶或頭盔留 1 條 ≥10 每秒生命回復</strong>就能完全抵消，而且能讓血量常駐 1/1 滿血，穩定觸發手套的「滿血時增加施法速度」。</p>
+        </div>
+        <div class="check-item">
+          <strong>⚠️ 地雷 3：想沿用冰緩鞋＋插免冰凍護符</strong>
+          <p><strong>不行！</strong>這套 220 精魂完全靠「空 3 個護符格 × 神聖流向 40 = 120 精魂」撐起來，多插 1 個免凍護符會直接少 40 精魂開不了光環。請務必直接買<strong>無法被冰凍鞋</strong>，緩速交給唯一插槽的<strong>斧頭之隕</strong>反開猛攻！</p>
+        </div>
+        <div class="check-item">
+          <strong>⚠️ 地雷 4：去買 99D 雙詞鐘鳴長杖當盤子</strong>
+          <p>市集上同時帶「自然統治者」＋「統治者持續時間」的鐘鳴長杖被炒到 99D。直接買 <strong>2D–3D 單詞 ≥30% 自然統治者</strong>鐘鳴長杖，插一顆 <strong>3.6C 崇敬聲望符文</strong>就有連結 +30% 持續＋30% 恢復加快！</p>
+        </div>
+        <div class="check-item ok" style="grid-column: 1 / -1;">
+          <strong>✅ 地雷 5（80D 無蒼白君主關鍵補丁）：天賦右上必點「風暴驅動（Storm Driven）」！</strong>
+          <p>作者滿配有一顆 <code>108D</code> 的蒼白君主（中階神盾）提供元素補償；我們 80D 不買蒼白君主，記得在天賦樹右上方多點 4 點把 <strong>風暴驅動（Storm Driven）＋前置 3 小點</strong>點起來，直接白嫖 <strong>30% 承受元素傷害補償為能量護盾</strong>，實測坦度幾乎無感差異，而且胸甲／戒指／手套／腰帶全都<strong>不用</strong>刻意湊法術或物理詞綴，買裝便宜超多！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 80D SHOPPING LIST & IMPORTABLE BOOKMARKS -->
+    <section class="sec" id="shopping">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">03</span>80D 一次到位採買清單＆一鍵匯入市集書籤</h2>
+        <p class="sec-sub">全表 16 組連結皆已於 <strong>2026/12/30</strong> 經 PoE 2 官方市集<strong>「即時直購（Instant Buyout Only）」</strong>逐條實測驗證有貨，匯入插件或直接點右側按鈕就能照單掃貨！</p>
+      </div>
+
+      <!-- 3 Budget Tiers -->
+      <div class="rule-strip" style="margin-bottom:20px;">
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">🏆 推薦一次到位（準畢業）｜約 45D – 55D</strong>
+          <span>含 <code>+3 信仰稜鏡 (20D)</code> ＋ <code>3× 時光紅寶石 (7D)</code> ＋ <code>4× 完美鍛鐵符文 (7.9D)</code> ＋ 全身核心高配裝備與傳奇，<strong>直接成形無需二次換裝</strong>！</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--purple-border);">
+          <strong style="color:var(--purple);">⚡ 80D 預算花滿（+烏特雷）｜約 60D – 68D</strong>
+          <span>在準畢業基礎上再補一顆 <code>烏特雷的徵兆 (14.3D)</code> 插狂戰 +2 等，其餘留 12D–20D 買完美滾詞或備用通貨！</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--sky-border);">
+          <strong style="color:var(--sky);">💰 精省先體驗版｜約 18D – 25D</strong>
+          <span>信仰稜鏡先用 <code>+2 (10C)</code>、手套先用無抗版、頭胸先插高階鍛鐵符文，不用動主力骨架就能爽刷 T15–16！</span>
+        </div>
+      </div>
+
+      <!-- Bookmark Import Box -->
+      <div class="import-box">
+        <div class="import-head">
+          <h3>🔖 PoE 2 市集書籤包（16 組即時直購，一鍵匯入插件）</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="btn-link" href="assets/rage_plant_shaman_1_0/rage-plant-shaman-bookmarks.json" download="rage-plant-shaman-bookmarks.json">📥 下載 JSON 書籤檔</a>
+            <button class="btn-link btn-link-emerald" onclick="copyPayload('bmCodeStore', this)">📋 複製匯入碼（BetterTrading / poe-market-zh）</button>
+          </div>
+        </div>
+        <ol class="import-steps">
+          <li>如果你用 <strong>poe-market-zh（中文市集書籤外掛）</strong>：點上方「📥 下載 JSON 書籤檔」→ 打開插件匯入備份／書籤 JSON，或直接貼上「📋 複製匯入碼」。</li>
+          <li>如果你用 <strong>Better PathOfExile Trading</strong>：點「📋 複製匯入碼」→ 在市集側欄點 <code>Import Folder</code> 直接貼上即可生成完整 16 筆採買資料夾。</li>
+          <li>沒裝外掛也沒關係：直接點下方表格每一列最右側的 <strong>「🔍 直購搜尋」</strong>按鈕，一樣直達已設好條件的即時直購頁！</li>
+        </ol>
+        <div class="code-preview" title="點擊上方按鈕一鍵複製完整匯入碼">匯入碼預覽（7,542 字元）：3:eyJpY24iOiJwb2UyLWRpdmluZSIsInRpdCI6IjEuMCDnm5vmgJLmpI3nianolqnmu78g5LiA5qyh5Yiw5L2N5o6h6LK3ICg4METmupbnlaLmpa0pIiwidm...</div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th style="width:26%;">部位＆目標裝備</th>
+              <th>必備詞綴＆挑貨避坑提醒</th>
+              <th style="width:14%;">12/30 即時價</th>
+              <th style="width:13%;">官方市集</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_dueling_wand.webp" loading="lazy" alt="破甲物理法杖（推薦決鬥法杖）">
+          <div>
+            <strong>01 主手武器｜破甲物理法杖（推薦決鬥法杖）</strong>
+            <span class="vol-muted">Wand (Break Armour on Crit)</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>+4 物理法術技能等級</strong> ＋ <strong>≥30% 更多法術傷害</strong> ＋ <strong>褻瀆：法術暴擊破壞護甲</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">核心發動機！沒褻瀆破甲就觸發不了拾荒者護板。有 2 洞最佳（插艾珊德菈＋格特野性符文）；詞綴順帶物理法術流血更讚。</div>
+      </td>
+      <td>
+        <span class="price-strong">1D – 8D</span>
+        <span class="vol-muted">20 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2Q3U7DMAyF3-VcR1Pb0b-8Cpom03goUkhK4jCmKu-OwrjoBMJXto79-dgbkpDkBL0hrGKDh0biJUd6cYyivvUE_bxBbitDg7yBwsU64XgXrIEGf67OLlYOdeDcDk0zNmM3HqHwQS5z3fBmPfRTUTA2Vb6BvpBLXNSfkH4aurmfp-4X49j8AzGceIkkbH68dNPQznM_tiinctp5v9903tW7dCHh1xBvD6-5Mq3BH671CUUhUrTy2OGDz96-Z0ap8QXxlhdhYQEAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_aegis_aurora.webp" loading="lazy" alt="極光之盾（2 洞已腐化）">
+          <div>
+            <strong>02 副手盾牌｜極光之盾（2 洞已腐化）</strong>
+            <span class="vol-muted">Aegis Aurora · Deified Crest Shield</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>格擋時 4 秒內回復 2% 護甲的 ES</strong>（固定值）＋ <strong>2 洞</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">不死流心臟！2% 回盾所有極光之盾都一樣，挑 2 洞（插公牛魔偶＋缺的抗性符文）、護甲/ES 詞綴高一點即可。</div>
+      </td>
+      <td>
+        <span class="price-strong">8C – 1D</span>
+        <span class="vol-muted">1,461 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACk2LOw7DMAxDr1Jw9pRRW85RBIGTqoXR-FNJHgrDdw-SyZz4HsEGNW9VQQ25WMgJBOW9it8ORncwlgjCzJ-gj7lKFg93vxT0bLB_YRB8esHhHQ5juYalLwM28K-GEjnZOsihSk28at6_bDfHkEBTv3ICru9f5KQAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_chiming_staff.webp" loading="lazy" alt="鐘鳴長杖（自然統治者）">
+          <div>
+            <strong>03 武器組 2｜鐘鳴長杖（自然統治者）</strong>
+            <span class="vol-muted">Chiming Staff · 內建咒符之力</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>植物過度生長時 ≥30% 機率獲得自然統治者</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">⚠️ <strong>別買帶持續時間被炒到 99D 的！</strong>買 2D–3D 單詞長杖，插一顆 <code>3.6C</code> 崇敬聲望符文就直接送 +30% 持續＋30% 恢復加快！</div>
+      </td>
+      <td>
+        <span class="price-strong">2D – 3D</span>
+        <span class="vol-muted">181 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAClWPwQrCMBBEf0XmHKTaCpqrn-BRSolNqgtpWpONWEr-XWIR6px2mZ19zIzAimOAnDGMTIODRDBt9OpmDZIAT6OBxPlBPbn75sKq6yC-sQB5nX8HymkIdGTZ-MUgDQnzHi21xNscaMrD7lhVp2pfQOClbDQZ3JODLIskoClkrobslA0m1ale_VxYzWpfjV554umvhxtcdPSMBinrA0BLJPzsAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_perfect_iron.webp" loading="lazy" alt="護甲／ES 複合胸甲（高配）">
+          <div>
+            <strong>04 胸甲｜護甲／ES 複合胸甲（高配）</strong>
+            <span class="vol-muted">Armour / ES Body Armour</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>護甲 ≥1,400</strong> ＋ <strong>ES ≥400</strong> ＋ <strong>≥35% 護甲套用至元素傷害</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">配合天賦「遠古神盾」再放大 60%！無蒼白君主<strong>不需要</strong>刻意找法術詞綴。預算緊可降到 1,100/350 只要 1C。</div>
+      </td>
+      <td>
+        <span class="price-strong">8C – 1D</span>
+        <span class="vol-muted">215 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp1Qy2oDMQz8lzmbsJulSfGvlBBUW2kNXntjy6HB-N-LE9puKL1UJ4nRPKSKLCQlQ1fERVwM0MhsSqJXz2jqhmfolwq5LgwNChYKJ-eFUwcOTdXVWOEsNPhj8c442XT-cZp22-dxu99NULiQL9wNZxegp6emYF3ufhb6RD5zV7ypWM5sEgnb_-kc1FdqE0uQX6Sx9ZXv8Pcbj6t51RoSfovp-vAqSnMsaWPeOUv_VqLk5HElxFCCOxdGa02Bz8UtMwf5w4bST7pxGDojr44cWq9PHftzbbcBAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_perfect_iron.webp" loading="lazy" alt="超高純護甲頭盔">
+          <div>
+            <strong>05 頭盔｜超高純護甲頭盔</strong>
+            <span class="vol-muted">Pure Armour Helmet (1,500+)</span>
+            <span class="badge badge-gold" style="margin-top:4px;">超高 CP</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>純護甲 ≥1,500</strong> ＋ <strong>元素抗性 ≥30%</strong>（2 洞插雙鍛鐵符文）</div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">頭盔護甲「一魚三吃」：算進總護甲、拉高木質外膚上限，還靠「符文堅盔」每 8 點護甲送 1 點最大 ES！</div>
+      </td>
+      <td>
+        <span class="price-strong">1C – 2C</span>
+        <span class="vol-muted">4,429 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPwWrEMAxE_2XOZkkpvfhXyhLUWNsKHDsryYUl-N-LGyjZQ3XRiBG8mR3m5M0Qd9TNpRZEGC9N6SMzevj1DfF9hz82RgSVhICbZGc9DEmI2IxbqpdjzV6d8syZVy5DKZuYU1kYAd-UGw_iKgXxdeoBSWwAE-KNsnG_9uuJcbDn032SCzl_Vn08VSBda9PLF-eVfdRQUvHnn1JLK3JvjN57AN-bbCPuPxzSv8gvb9PUx_wAE1SvUD8BAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_rune_fenumus.webp" loading="lazy" alt="ES 滿血施速手套（帶抗性）">
+          <div>
+            <strong>06 手套（高配）｜ES 滿血施速手套（帶抗性）</strong>
+            <span class="vol-muted">ES Gloves · Desecrated Full-Life Cast Speed</span>
+            <span class="badge badge-gold" style="margin-top:4px;">推薦一次到位</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>ES ≥180</strong> ＋ <strong>褻瀆：滿血時增加施法速度</strong> ＋ <strong>元素抗 ≥30%</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">點 CI 後血量永遠是 1/1（100% 滿血），滿血施速直接常駐生效！2 洞插菲恩絲轉動符文＋高階鍛鐵符文。</div>
+      </td>
+      <td>
+        <span class="price-strong">2D – 3D</span>
+        <span class="vol-muted">85 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnWPzYrDMAyE32XOJvSHhq5fZSlBG6vF4NipJRdK8Lsv3iwlPVQXjZgR-rRAlLQI7II0q08RFsJjyfQTGNX8-QL7vUCfM8OCooPB1QflvBrewcKx8JhJ2XVtZehP_eFr35_OqOY_MgsXl7q1DZqUwsCBJ45NZRYvSnFkGDwoFG5Qk4-wx101cF4ak4O9UhCul3rZYKx4w2beyJGUbyk_376kPKWSu1tID5b2aabs9T0TUyzR3wuj1mrA9-LnhvvhDssLeX_e1Va_NLdAUmEBAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_rune_fenumus.webp" loading="lazy" alt="ES 滿血施速手套（無抗過渡）">
+          <div>
+            <strong>06B 手套（省錢）｜ES 滿血施速手套（無抗過渡）</strong>
+            <span class="vol-muted">Budget ES Gloves (No Res)</span>
+            <span class="badge badge-sky" style="margin-top:4px;">省錢替代</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>ES ≥180</strong> ＋ <strong>褻瀆：滿血時增加施法速度</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">若戒指與項鍊抗性已滿，可直接買無抗版本省 2D。</div>
+      </td>
+      <td>
+        <span class="price-strong">10C – 1D</span>
+        <span class="vol-muted">大量直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACnVOzQqDMAx-l-8sMgeK66sMkc5mUtBW01QQ6bsP9aKH5RASvt8NQbTEALXBT2K9g0KgLrL-DISUHXiAem-QdSIoaGeQ4WsHIT4Ba6BgKFDHWsjku6Styur5KqqyRmpScxGcRu3lv5ydFuo9r7c-mkcfOe8Hv1DYO7FmK3eO8y46O0dCSikDzdFOIzn5k0PHHq2DKupH2ucH6rA1XgsBAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_rune_farrul.webp" loading="lazy" alt="無法被冰凍高 ES 跑鞋">
+          <div>
+            <strong>07 鞋子｜無法被冰凍高 ES 跑鞋</strong>
+            <span class="vol-muted">Cannot be Frozen · 30% MS · 200+ ES</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>無法被冰凍</strong> ＋ <strong>≥30% 移動速度</strong> ＋ <strong>ES ≥200</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">站怪堆必備！免冰凍鎖定在鞋子，就能把 3 個護符格全留空給薩滿「神聖流向」換 120 精魂。插費爾羅追擊符文。</div>
+      </td>
+      <td>
+        <span class="price-strong">5C – 1D</span>
+        <span class="vol-muted">4,327 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACm2Q0YrDIBBF_2WeJaSbpVv8laUEq5NlwKh1xtIS_PfFhC0tWV9U5si53gVYjBQGvUBMQjGABkZbsrl4hKrWOYP-XkAeCUGDCQ4UTOQF8zYgBxoSY3Gx27aRgs1oGN04xxvOGGTkhNhe3owv2HwzBdBDXxU44qZzoCfjGeu5qmVvwHvyZEm6Fmk8fR1Pw-E4fEKDV2DKxkrJ6HbEWf2lt7EE2aU41IY8jdtfx5f7y9EawZ-YH2-VmTzHkrtLjMKttWwyyTsSYiiBrgWh1qoAr4XSWsz_GuRnuo--r239AmjdDrytAQAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_rune_assandra.webp" loading="lazy" alt="+3 全法術 ES 項鍊（未腐化）">
+          <div>
+            <strong>08 項鍊｜+3 全法術 ES 項鍊（未腐化）</strong>
+            <span class="vol-muted">+3 All Spells · ≥40% Max ES · Uncorrupted</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>+3 所有法術技能等級</strong> ＋ <strong>≥40% 最大能量護盾</strong> ＋ <strong>元素抗 ≥30%</strong>（未腐化）</div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">務必買未腐化才能<strong>塗油「戰鬥狂熱 Battle Trance」（+8 最大盛怒）</strong>；有餘力上嘶鳴催化劑衝高品質。</div>
+      </td>
+      <td>
+        <span class="price-strong">10C – 1D</span>
+        <span class="vol-muted">2,423 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACn2Q3WrDMAyF30XXpjQ_hcyvMkrQHHUIHDuz5LEQ_O7DzU1Ku11ZRjqfjs4GoqhZwG4QF-UYwIKQywk_PEEx976Afd9A14XAAoYJDNzYK6W9wRNYoJ_Fs2M9VcHYtH3TNUN3BgPf6DPVBTMHsF0xMLFU_AT2hl6omJeMth_a4dJehrcnSH_-h7II5Sme9mfUqOhH8jRTqFUiYVEMjp6tvaJey_Vw7Z7CePgfSodKnzGtD2GicyQS03rCOXvSmmnCxPo4FmLIgb8yQSnFwMzi_toSU8qLVocH_d1s1ZbyC5sqb3jUAQAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_rune_wildness.webp" loading="lazy" alt="施速＋秘能波動效用雙戒">
+          <div>
+            <strong>09 戒指 ×2｜施速＋秘能波動效用雙戒</strong>
+            <span class="vol-muted">Cast Speed + Arcane Surge Effect Rings (×2)</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>≥14% 施法速度</strong> ＋ <strong>≥22% 秘能波動效果</strong> ＋ <strong>元素抗 ≥30%</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">買兩顆把秘能波動效果撐高（作者兩顆合計 +75%，同時拉高施速與回魔！），順便補齊三抗 75%（留 20% 給自然統治者也可，建議裸體就盡量接近滿抗）。</div>
+      </td>
+      <td>
+        <span class="price-strong">1E – 2D ×2</span>
+        <span class="vol-muted">4,379 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACoWR0WrDMAxF_0XPJiRpOlL_yhjBs9UicO3MkstCyL8XN9toSVn1YhlJR5erGViMZAY9QxyFYgANjDYn8-kRFnWrM-j3GWQaETSY4EDBkbxgWgvkQAN-j54sSVUGhrY_NE3ftYceFFyMz1g2nCmAbrpFgSMuCxzoo_GMi_qhjIzZxWp9Boli_IAezxhKlpCJxQSLG-qufkL9KNxXSpt697av-323YbbtP0odMtpkBN1LznNt6tdQG3OQrU1LafkTv9o_3P3vUmsETzFND1c01iJzTFOVKJzKKZNJJI9NIYYc6CsjLCWuSpARUw8CAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_ox_idol.webp" loading="lazy" alt="3 護符格＋每秒回血腰帶">
+          <div>
+            <strong>10 腰帶｜3 護符格＋每秒回血腰帶</strong>
+            <span class="vol-muted">3 Charm Slots (2+1) + Life Regen Belt</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>3 個護符欄位（基底 2 格＋詞綴 +1 格）</strong> ＋ <strong>≥10 每秒生命回復</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">加章節 +1 格共 4 格護符（留 3 格空 = 120 精魂）！每秒回血用來抵消「狂戰」扣血；若順帶「藥劑期間法傷／施速」搭拉維安加之泉就是永久增傷！</div>
+      </td>
+      <td>
+        <span class="price-strong">1C – 1D</span>
+        <span class="vol-muted">123 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2R0WrDMAxF_0XPpjROExL_yijFtZUhcO3MlsdCyL8Xt9tIaNjD9CRxpaOLNENizTmBmiGMTMGDgoQmR311CIt46AnU2ww8jQgKtLcgYCDHGJ8CWVBAt9GRIT6UgUt1qlrZy76XIOBTu4xlw408KLkIsJQK34IatEu4iG8Ifq0hdS2brquPsn2BVMcdyrlwXoxtmU1z6vq-3fFV_eFriNpwjmj_AzmLn9OZkD3vzJSWX9_PQ19W9So1mvE9xGnzL20MphTidLii4_K0qCPxtskHnz19ZISlxB0DWmCF-QEAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_prism_belief.webp" loading="lazy" alt="信仰稜鏡（+3 藤蔓痛打）">
+          <div>
+            <strong>11 傳奇珠寶（頂配）｜信仰稜鏡（+3 藤蔓痛打）</strong>
+            <span class="vol-muted">Prism of Belief · +3 Thrashing Vines</span>
+            <span class="badge badge-purple" style="margin-top:4px;">準畢業首選</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>+3 所有藤蔓痛打技能等級</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">全流派單件最大傷害提升（約 <strong>+30% 總傷害</strong>）！80D 預算建議直接一步到位收這顆。</div>
+      </td>
+      <td>
+        <span class="price-strong">19D – 20D</span>
+        <span class="vol-muted">3 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXNywrCMBBG4Vcp_zq46EXaWfoE7qVIbCYwkF7IpKLEvLtU14ePk6HJpl1BGeuWZF1AUJ72aB-BUQwSxxmEaxSdq9VXFw7CHuYHFXTLSO-NQbCLg4GXkDj-gzgQ-LUFmSSdDnBv274b6vPQf-qmg8HThp2P-ywLqCkGTvR4O5C3QbmMZSxfB4cknKcAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_prism_belief.webp" loading="lazy" alt="信仰稜鏡（+2 藤蔓痛打）">
+          <div>
+            <strong>11B 傳奇珠寶（省錢）｜信仰稜鏡（+2 藤蔓痛打）</strong>
+            <span class="vol-muted">Prism of Belief · +2 Thrashing Vines</span>
+            <span class="badge badge-sky" style="margin-top:4px;">省錢替代</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>+2 所有藤蔓痛打技能等級</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">只要 10C！如果當下 +3 缺貨或想先省 19D 試手感，先插 +2 一樣能爽刷 T15–16。</div>
+      </td>
+      <td>
+        <span class="price-strong">10C</span>
+        <span class="vol-muted">58 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACiXNywrCMBBG4VeRfx1c1FbaWfoE7qVIbCYwkF7ITEWpeXeprg8fZ4Oat1VBG-bFZJ5AUB7W7B-JURyM8wjCNYuOhzkeLpyEI9wPKui2wd4Lg-CnAIcoyTj_gwQQ-LUkGcSOO7jXddt01blrP9WpgcPTp5X3-ygTqCoOQXR_B1D0Sbn0pS9fIOIBHacAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_timelost_ruby.webp" loading="lazy" alt="時光紅寶石 ×3（核心 +1 盛怒）">
+          <div>
+            <strong>12 時光珠寶 ×3｜時光紅寶石 ×3（核心 +1 盛怒）</strong>
+            <span class="vol-muted">Time-Lost Ruby · Notables +1 Max Rage</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>半徑內核心天賦賦予 +1 最大盛怒</strong> ＋ 防禦% / 核心效果% / 火抗</div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">買 3 顆插在大點最密集的槽位（合計覆蓋 10 個核心大點 = <strong>+10 最大盛怒 ≈ +14% 更多傷害</strong>），順便白嫖大量火焰抗性與護甲 ES！</div>
+      </td>
+      <td>
+        <span class="price-strong">1D – 3D ×3</span>
+        <span class="vol-muted">329 筆直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACqWQ3QqCMACFXyXO9QqdTteeoavoLiSmThjMH9wWiezdw6KuhISuz_m-A2eGddJ5CzGjH5zuOwhYVflRlkYhELhpUBC46FbtT711u7MvJ5AXZyGu86chuxoEjTZOje9A1xBQj8HoSrvDAtxinmZHHjEegeAujVfLcqs7iDgQ1NouuzVEI41VoQhk_qWkOU9ilrPsuElJViUpTVKWJ0nK_pDQLI9oTCnfJim-51a979wKE4rwBFUy-yyhAQAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_lavianga.webp" loading="lazy" alt="拉維安加之泉">
+          <div>
+            <strong>13 傳奇魔力藥劑｜拉維安加之泉</strong>
+            <span class="vol-muted">Lavianga's Spirits · Gargantuan Mana Flask</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>無法使用，但效果常駐生效</strong>（打 20% 品質）</div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">常駐回魔＋永久觸發腰帶上「魔力藥劑／任意藥劑期間法術傷害與施法速度」詞綴！</div>
+      </td>
+      <td>
+        <span class="price-strong">15C (~1.1D)</span>
+        <span class="vol-muted">海量直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LMQqAMAwF0KvIX1x6gpzBzVEcokYJaC1NFKT07qLz4xWYs18GKjiT6xlBMJmvzNMuqAEu-QCh41s5btxa0yfN6obwXwMNBf4kAYHjgoBVd5f8wVjH-gLnW26CYwAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="item-cell">
+          <img src="assets/rage_plant_shaman_1_0/ico_fall_axe.webp" loading="lazy" alt="斧頭之隕 白銀護符">
+          <div>
+            <strong>14 傳奇銀護符｜斧頭之隕 白銀護符</strong>
+            <span class="vol-muted">The Fall of the Axe · Silver Charm</span>
+            <span class="badge badge-gold" style="margin-top:4px;">核心必買</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div><strong>受到緩速時自動觸發，賦予猛攻（Onslaught）</strong></div>
+        <div style="font-size:12.6px;color:var(--text-mute);margin-top:4px;line-height:1.5;">全身 4 個護符格<strong>唯一要插的護符</strong>！其餘 3 格務必保持全空換 120 精魂。遇到冰緩地面直接反開猛攻跑更快！</div>
+      </td>
+      <td>
+        <span class="price-strong">1D</span>
+        <span class="vol-muted">大量直購</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <a class="btn-link" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACh3LQQqAIBAF0KvIX3uC2bXpBO3ChdVIgqnoCIV496j143VUsdIqqCNl8SmCUHlvxW6BMTSEywXCcrKabQgqOSUnq-lm6D9X0NohT2YQbDyg4XwQLh-YYcYLfhqSLmQAAAA" target="_blank" rel="noopener">🔍 直購搜尋</a>
+      </td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: RUNES & IDOLS (ALVA EXCHANGE) -->
+    <section class="sec" id="runes">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">04</span>艾瓦交易所採買：全套符文、魔偶＆插槽對照</h2>
+        <p class="sec-sub">薩滿第 2 昇華<strong>「聖賢智慧（Wisdom of the Maji）」</strong>會啟動全身符文與魔偶的<strong>連結（Bonded）詞綴</strong>，下面這些幾乎都是幾顆 C 的神級 CP 值必插項！</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="poe-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">插槽位置</th>
+              <th style="width:29%;">符文／魔偶名稱（TW / EN）</th>
+              <th style="width:15%;">12/30 交易所價</th>
+              <th>核心效果＆薩滿「連結」收益</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+  <tr>
+    <td><strong>主手破甲法杖（孔 1）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_rune_assandra.webp" loading="lazy" alt="流浪女巫艾珊德菈的智慧符文">
+        <div>
+          <strong>流浪女巫艾珊德菈的智慧符文</strong>
+          <span class="vol-muted">Hedgewitch Assandra's Rune of Wisdom</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">2.5 C</span></td>
+    <td><strong>+1 全部法術等級</strong>｜連結：統治者恢復期加快 30%</td>
+  </tr>
+
+  <tr>
+    <td><strong>主手破甲法杖（孔 2）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_rune_wildness.webp" loading="lazy" alt="爵士格特的野性符文">
+        <div>
+          <strong>爵士格特的野性符文</strong>
+          <span class="vol-muted">Thane Girt's Rune of Wildness</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">2.9 E</span></td>
+    <td><strong>連結：每點盛怒 +1% 法術傷害</strong>（搭狂戰等於免費 +104% 法傷！）</td>
+  </tr>
+
+  <tr>
+    <td><strong>副手極光之盾（孔 1）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_ox_idol.webp" loading="lazy" alt="公牛魔偶">
+        <div>
+          <strong>公牛魔偶</strong>
+          <span class="vol-muted">Ox Idol</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">0.87 C</span></td>
+    <td><strong>+15% 格擋機率</strong>｜連結：敵人擊中你的傷害有 15% 機率不利（大幅降暴斃風險！）</td>
+  </tr>
+
+  <tr>
+    <td><strong>副手極光之盾（孔 2）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_thunderstorm.webp" loading="lazy" alt="高階暴風符文（或任一抗性符文）">
+        <div>
+          <strong>高階暴風符文（或任一抗性符文）</strong>
+          <span class="vol-muted">Greater Storm Rune</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">< 1 E</span></td>
+    <td>+18% 閃電抗性（依你全身抗性缺口自由改插火抗／冰抗符文）</td>
+  </tr>
+
+  <tr>
+    <td><strong>武器組 2 鐘鳴長杖（2 孔）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_rune_renown.webp" loading="lazy" alt="崇敬聲望符文 ＋ 高階啟發符文">
+        <div>
+          <strong>崇敬聲望符文 ＋ 高階啟發符文</strong>
+          <span class="vol-muted">Rune of Renown + Greater Inspiration Rune</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">3.6 C</span></td>
+    <td><strong>統治者恢復加快 30%＋連結：統治者持續時間 +30%</strong>（直接省下 97D 買長杖！）</td>
+  </tr>
+
+  <tr>
+    <td><strong>頭盔（2 孔）＆ 胸甲（2 孔）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_perfect_iron.webp" loading="lazy" alt="完美鍛鐵符文 ×4（省錢先用高階）">
+        <div>
+          <strong>完美鍛鐵符文 ×4（省錢先用高階）</strong>
+          <span class="vol-muted">Perfect Iron Rune ×4</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">1.98 D ×4 (7.9D)</span></td>
+    <td>每顆 +20% 護甲／閃避／ES，4 顆把頭甲撐爆直接拉高 ES 上限與木質外膚！省錢先插高階鍛鐵（18%）幾乎免費。</td>
+  </tr>
+
+  <tr>
+    <td><strong>手套（2 孔）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_rune_fenumus.webp" loading="lazy" alt="菲恩絲的轉動符文 ＋ 高階鍛鐵符文">
+        <div>
+          <strong>菲恩絲的轉動符文 ＋ 高階鍛鐵符文</strong>
+          <span class="vol-muted">Fenumus' Rune of Spinning + Greater Iron Rune</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">5.8 E</span></td>
+    <td><strong>+8% 施法速度</strong>｜<strong>連結：低魔力時 +20% 魔力消耗效率</strong>（解決連放植物缺魔關鍵！）</td>
+  </tr>
+
+  <tr>
+    <td><strong>鞋子（1 孔）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_rune_farrul.webp" loading="lazy" alt="費爾羅的追擊符文">
+        <div>
+          <strong>費爾羅的追擊符文</strong>
+          <span class="vol-muted">Farrul's Rune of the Chase</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">2.0 C</span></td>
+    <td>+5% 移動速度｜連結：+10% 冷卻時間恢復速率（加速閃現 CD）</td>
+  </tr>
+
+  <tr>
+    <td><strong>選配頂配輔助（插狂戰）</strong></td>
+    <td>
+      <div class="item-cell">
+        <img src="assets/rage_plant_shaman_1_0/ico_uhtred_omen.webp" loading="lazy" alt="烏特雷的徵兆（血脈輔助）">
+        <div>
+          <strong>烏特雷的徵兆（血脈輔助）</strong>
+          <span class="vol-muted">Uhtred's Omen</span>
+        </div>
+      </div>
+    </td>
+    <td><span class="price-strong">14.3 D</span></td>
+    <td><strong>被輔助技能 +2 等級</strong>（狂戰 Lv20→Lv22 再多 10%+ 盛怒放大！注意：狂戰只能再連「秘術 II」一顆輔助，其他孔全留空）</td>
+  </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>🧮 交易所小計：</strong>必備功能符文＆魔偶（艾珊德菈＋格特野性＋公牛魔偶＋崇敬聲望＋菲恩絲＋費爾羅）<strong>全部加起來不到 1D（約 9C）</strong>！高價項只有 <strong>4× 完美鍛鐵符文（7.9D）</strong> 與選配 <strong>烏特雷的徵兆（14.3D）</strong>，可直接去藏身處找艾瓦秒拉！
+      </div>
+    </section>
+
+    <!-- SECTION 05: SKILLS & ROTATION -->
+    <section class="sec" id="skills">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">05</span>技能寶石連線＆副手自然統治者循環</h2>
+        <p class="sec-sub">所有主動技能與輔助寶石皆核對 PoE 2 1.0 繁中官方名稱。記得把 <strong>220 精魂</strong>剛好分配給 5 個常駐技能（60+70+30+30+30 = 220）。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="rot-box" style="border-color:var(--emerald-border);">
+          <h3><span class="badge badge-emerald">日常刷圖</span>2 鍵無腦割草循環</h3>
+          <div class="rot-steps">
+            <div class="rot-step">① 纏繞<small>往怪堆放裂隙</small></div>
+            <span class="rot-arrow">→</span>
+            <div class="rot-step">② 閃電風暴<small>下雨引爆紫花</small></div>
+            <span class="rot-arrow">→</span>
+            <div class="rot-step">③ 閃現進下一群<small>常駐武器組 1 不必切武器</small></div>
+          </div>
+        </div>
+
+        <div class="rot-box" style="border-color:var(--purple-border);">
+          <h3><span class="badge badge-purple">打王／幻象／金怪</span>5 步自然統治者 210 萬爆發</h3>
+          <div class="rot-steps">
+            <div class="rot-step">① 咒符之力<small>自動切武器組 2 長杖</small></div>
+            <span class="rot-arrow">→</span>
+            <div class="rot-step">② 閃電風暴＋藤蔓 1~2 次<small>刷出自然統治者 (~30秒)</small></div>
+            <span class="rot-arrow">→</span>
+            <div class="rot-step">③ 按 1 下纏繞<small>瞬間切回主手法杖＋極光盾</small></div>
+            <span class="rot-arrow">→</span>
+            <div class="rot-step">④ 連種 3 株藤蔓痛打<small>吃滿主手等級＋3株上限！</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_thrashing_vines.webp" loading="lazy" alt="藤蔓痛打">
+      <div style="flex:1;min-width:0;">
+        <h3>藤蔓痛打</h3>
+        <div class="sub">Thrashing Vines · 主力打王爆發</div>
+      </div>
+      <span class="badge badge-danger">主力 6L · Q20%</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">分量 (Heft)</span><span class="sup-chip">變形疾速施法 (Shifting Rapid Casting)</span><span class="sup-chip">惡性生長 (Malignant Growth)</span><span class="sup-chip">野性殘暴 II (Brutality II)</span><span class="sup-chip">集中範圍 (Concentrated Area)</span>
+    </div>
+    <div class="skill-note">100% 純物理法術所以吃滿<strong>野性殘暴 II</strong>零副作用！自然統治者啟動後可同時在場上種 <strong>3 株</strong>並瞬間過度生長引爆紫花。</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_entangle.webp" loading="lazy" alt="纏繞">
+      <div style="flex:1;min-width:0;">
+        <h3>纏繞</h3>
+        <div class="sub">Entangle · 全圖清怪＋切回武器組 1 觸發鍵</div>
+      </div>
+      <span class="badge badge-emerald">綁定武器組 1 · Q20%</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">分量 (Heft)</span><span class="sup-chip">變形疾速施法 (Shifting Rapid Casting)</span><span class="sup-chip">惡性生長 (Malignant Growth)</span><span class="sup-chip">野性殘暴 II (Brutality II)</span><span class="sup-chip">增幅光環 II (Magnified Area II)</span>
+    </div>
+    <div class="skill-note">⚠️ <strong>必設：在技能面板只勾選「武器組 1」</strong>！切完副手長杖開完自然統治者，按一下纏繞就會秒切回「法杖＋極光之盾」且保留 Buff。打終局王可將增幅光環換成集中範圍。</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_thunderstorm.webp" loading="lazy" alt="閃電風暴">
+      <div style="flex:1;min-width:0;">
+        <h3>閃電風暴</h3>
+        <div class="sub">Thunderstorm · 觸發植物過度生長（+50% 更多傷害）</div>
+      </div>
+      <span class="badge badge-sky">輔助核心 · Q20%</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">增幅光環 II (Magnified Area II)</span><span class="sup-chip">變形疾速施法 (Shifting Rapid Casting)</span><span class="sup-chip">延長持續時間 II (Prolonged Duration II)</span>
+    </div>
+    <div class="skill-note">下雨讓場上纏繞＆藤蔓痛打立刻過度生長（+50% 更多傷害＋引爆惡性生長紫花），一場雨持續 12 秒，刷圖跟著纏繞 1-2 連按就行。</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_sigil_power.webp" loading="lazy" alt="咒符之力（鐘鳴長杖內建）">
+      <div style="flex:1;min-width:0;">
+        <h3>咒符之力（鐘鳴長杖內建）</h3>
+        <div class="sub">Sigil of Power · 武器組 2 爆發圈</div>
+      </div>
+      <span class="badge badge-purple">自動切武器組 2</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">延長持續時間 II (Prolonged Duration II)</span><span class="sup-chip">增幅光環 II (Magnified Area II)</span><span class="sup-chip">變形疾速施法 (Shifting Rapid Casting)</span><span class="sup-chip">緩行 (Reprieve·選配)</span>
+    </div>
+    <div class="skill-note">在圈內花魔疊滿 4 層給 <strong>4 × 15% 更多法術傷害</strong>！按下去自動切到鐘鳴長杖，接著開下雨＋藤蔓痛打刷出自然統治者。</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_berserk.webp" loading="lazy" alt="狂戰（60 精魂）">
+      <div style="flex:1;min-width:0;">
+        <h3>狂戰（60 精魂）</h3>
+        <div class="sub">Berserk · 盛怒效果 +72% 放大器</div>
+      </div>
+      <span class="badge badge-gold">常駐光環 · 60 精魂</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">秘術 II (Mysticism II，滿 ES +20% 更多法傷)</span><span class="sup-chip">烏特雷的徵兆 (Uhtred's Omen · 14.3D 頂配選用)</span>
+    </div>
+    <div class="skill-note">⚠️ <strong>防暴斃重點</strong>：裝備一定要有 1 條每秒生命回復抵消扣血；若裝「烏特雷的徵兆」，狂戰只能連「秘術 II」一顆其他輔助，剩下插槽務必留空！</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_barkskin.webp" loading="lazy" alt="木質外膚（30 精魂）">
+      <div style="flex:1;min-width:0;">
+        <h3>木質外膚（30 精魂）</h3>
+        <div class="sub">Barkskin · 護甲翻倍引擎</div>
+      </div>
+      <span class="badge badge-emerald">務必打 Q20% · 30 精魂</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">延長持續時間 II (Prolonged Duration II)</span>
+    </div>
+    <div class="skill-note">品質 20% 會把觸發比例從 60% 拉到 <strong>75%</strong>，被怪打就瘋狂把護甲疊到等同全身裝備護甲總和！</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_scavenged_plating.webp" loading="lazy" alt="拾荒者護板（30 精魂）">
+      <div style="flex:1;min-width:0;">
+        <h3>拾荒者護板（30 精魂）</h3>
+        <div class="sub">Scavenged Plating · 破甲疊護甲</div>
+      </div>
+      <span class="badge badge-emerald">常駐光環 · 30 精魂</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">延長持續時間 II (Prolonged Duration II)</span><span class="sup-chip">物理專精 (Physical Mastery)</span>
+    </div>
+    <div class="skill-note">靠主手法杖的「褻瀆：法術暴擊破壞護甲」秒疊滿層，跟木質外膚聯手把面板 14,500 護甲拉到實戰近 <strong>38,000</strong>！</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_magma_barrier.webp" loading="lazy" alt="熔岩屏障（30 精魂）">
+      <div style="flex:1;min-width:0;">
+        <h3>熔岩屏障（30 精魂）</h3>
+        <div class="sub">Magma Barrier · +9% 格擋率關鍵</div>
+      </div>
+      <span class="badge badge-gold">免連輔助 · 30 精魂</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">不需任何輔助寶石（單開即享 +9% 格擋機率！）</span>
+    </div>
+    <div class="skill-note">沒開它格擋會從 51% 掉到 42%，務必常駐！</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-head">
+      <img src="assets/rage_plant_shaman_1_0/ico_blink.webp" loading="lazy" alt="閃現（70 精魂）">
+      <div style="flex:1;min-width:0;">
+        <h3>閃現（70 精魂）</h3>
+        <div class="sub">Blink · 瞬進怪堆＆躲王秒殺大槌</div>
+      </div>
+      <span class="badge badge-sky">位移必備 · 70 精魂</span>
+    </div>
+    <div class="sup-chips">
+      <span class="sup-chip">冷卻時間恢復 II (Cooldown Recovery II)</span><span class="sup-chip">變形疾速施法 (Shifting Rapid Casting)</span><span class="sup-chip">效率 II (Efficiency II)</span><span class="sup-chip">清晰 I (Clarity I)</span>
+    </div>
+    <div class="skill-note">這套最怕的只有 Boss 蓄力秒殺重擊（Slam），平時閃進怪堆站樁回盾，看到地板紅圈秒閃出來躲開！</div>
+  </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: ASCENDANCY & PASSIVE TREE (REAL POE2DB TW IMAGES) -->
+    <section class="sec" id="tree">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">06</span>薩滿 4 昇華＆1.0 繁中天賦樹實圖</h2>
+        <p class="sec-sub">以下為 PoE2DB 1.0 繁體中文實機天賦樹截圖（點擊放大），下方附上武器組 1／武器組 2 雙 24 點拆分與 80D 無蒼白君主補點指南。</p>
+      </div>
+
+      <div class="hero-actions" style="margin-bottom:16px;">
+        <a class="btn-link btn-link-sky" href="https://poe2db.tw/tw/passive-skill-tree/AAAABgsCqAFYAfoDiAWZBz8HVgyzEsoWPxZgFpEXdhkQGVob2B5mHq8fGCJ_IzEltieTKI4o1Cm5Knkr8C3dMekx6jPuNh83Ajf4OBI4Zz2mP0xBUUKlQ-pE2UWcSTpJhkoPUO5RcFRAVeBZJF2EY1Vjn2m8avxrvWz8bUxtYm28b6JxFnE1dx54KnkDegZ8HX3Cfe9-NX7af1V_6YC3gMSBzYO6hCCFi4ZvhwqHOYg3i7KL94xQlFaU2ZjbmXCbHpw2nVSdeZ25n-GhsqKto26lDapxq0KtC63Prn2uva9Ir5eyQLM9tIW07rUwtdq2JLhAuq67O7zXvQO9qL5gv-PAaMCcwNPBi8MSw47DuMQoxU7FfsXCxoDKbc20zhzU8NT51XDYftlJ2lDagtwd3gzeZeNH4_vlG-a-5-LqfOtR79vwd_HR8gvzFvTV9-37Zf0A_QL95AAA" target="_blank" rel="noopener">🌳 開啟 PoE2DB 1.0 繁中互動天賦樹</a>
+        <button class="btn-link btn-link-purple" onclick="copyPayload('pobCodeStore', this)">📋 複製完整 PoB2 匯入碼（Path of Building 2）</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/rage_plant_shaman_1_0/tree_full_tw.webp', 'PoE2DB 1.0 繁中天賦樹全覽（德魯伊・狂徒薩滿 120 點＋雙武器組）')">
+            <img src="assets/rage_plant_shaman_1_0/tree_full_tw.webp" loading="lazy" alt="PoE2DB 1.0 繁中天賦樹全覽">
+            <span class="zoom-hint">🔍 點擊放大全圖</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-gold">全圖路線</span>德魯伊起點 → 上半部護甲／ES／盛怒弧線</h3>
+            <p>從德魯伊起點往左抓<strong>盛怒＆格擋</strong>、一路沿上方大弧線吃下<strong>護甲轉 ES、創傷信仰、雙屏障大點</strong>直抵最右側<strong>異靈之體（CI）</strong>。</p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="ss-frame" onclick="openLightbox('assets/rage_plant_shaman_1_0/tree_keystones_tw.webp', 'PoE2DB 1.0 繁中天賦樹特寫：核心基石與上方防禦大點')">
+            <img src="assets/rage_plant_shaman_1_0/tree_keystones_tw.webp" loading="lazy" alt="PoE2DB 1.0 核心基石與上方大點特寫">
+            <span class="zoom-hint">🔍 點擊放大特寫</span>
+          </div>
+          <div class="visual-body">
+            <h3><span class="badge badge-emerald">上方特寫</span>核心基石＆風暴驅動位置</h3>
+            <p>涵蓋<strong>荒野湧浪咒</strong>（左）、<strong>創傷信仰</strong>（中上）、<strong>堅忍／強化／維納利斯之障</strong>（上中右）、<strong>異靈之體</strong>（右），無蒼白君主就在最右上補出<strong>風暴驅動</strong>！</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <div class="ws-card">
+          <h3><span class="badge badge-danger">薩滿 4 昇華</span>8 點必點順序（轉職一次點滿）</h3>
+          <ul>
+            <li><strong>① 神聖流向（Sacred Flow）</strong>：每個空護符欄位 +40 精魂（留空 3 格直接送 <strong>+120 精魂</strong>！）。</li>
+            <li><strong>② 聖賢智慧（Wisdom of the Maji）</strong>：啟動全身所有符文與魔偶的<strong>連結（Bonded）</strong>詞綴（格特盛怒法傷、公牛敵傷不利、菲恩絲低魔省魔、崇敬聲望 +30% 統治者持續全靠它！）。</li>
+            <li><strong>③ 德魯伊之冠（Druidic Champion）</strong>：每 2 點盛怒給 1% 更多法術傷害（滿 61 盛怒開狂戰 = <strong>52% 更多法傷</strong>！）。</li>
+            <li><strong>④ 狂怒源泉（Furious Wellspring）</strong>：盛怒永不自然衰減、每秒回復 6% 最大盛怒、魔回套用盛怒回復、<strong>+7 最大盛怒</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="ws-card">
+          <h3><span class="badge badge-gold">必點核心＆塗油</span>基石、項鍊塗油與珠寶槽</h3>
+          <ul>
+            <li><strong>4 大基石</strong>：<strong>異靈之體（CI）</strong>、<strong>創傷信仰</strong>、<strong>荒野湧浪咒</strong>（植物/風暴法術 +50% 更多傷害、-50% 消耗）、<strong>廣域壁壘</strong>（+30% 格擋率）。</li>
+            <li><strong>防禦核心大點</strong>：<strong>遠古神盾</strong>（胸甲護甲/ES +60%）、<strong>符文堅盔</strong>（頭盔每 8 護甲 +1 ES）、<strong>受獵者康納爾＋風暴先知．摩根娜</strong>（護甲套用元素）、<strong>堅忍／強化／維納利斯之障</strong>、<strong>墓穴守護者＋骸骨護甲</strong>（褻瀆者 +10% 更多物法＆每次物擊減傷 150）。</li>
+            <li><strong>盛怒與塗油</strong>：天賦點出<strong>神秘盛怒＋野獸狂怒</strong>；項鍊務必塗油<strong>戰鬥狂熱（Battle Trance，+8 最大盛怒）</strong>！</li>
+            <li><strong>時光紅寶石 ×3</strong>：插在半徑涵蓋最多核心大點的 3 個珠寶槽（合計覆蓋 10 大點 = +10 最大盛怒）；剩餘 1 槽插<strong>信仰稜鏡（+3 藤蔓痛打）</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="ws-card" style="border-color:var(--danger-border);">
+          <h3><span class="badge badge-danger">武器組 1（紅色・24 點）</span>主手法杖＋極光之盾</h3>
+          <ul>
+            <li><strong>防禦姿態（Defensive Stance）</strong>：+4% 最大格擋機率上限（把格擋頂到 51% 關鍵！）。</li>
+            <li><strong>護體神盾（Fortified Aegis）</strong>：已裝備盾牌護甲／閃避／ES +100%。</li>
+            <li><strong>冶鍊之意（Tempered Mind）</strong>：完全破甲效用 +15%（放大法杖暴擊破甲增傷）。</li>
+            <li><strong>危險綻放 / 回歸自然 / 野心天才 / 心靈抹除 / 骨化</strong>：合計補進 +91% 物理傷害、+48% 植物傷害、10% 額外物傷與暴擊 10% 觸發秘能波動！</li>
+          </ul>
+        </div>
+
+        <div class="ws-card" style="border-color:var(--emerald-border);">
+          <h3><span class="badge badge-emerald">武器組 2（綠色・24 點）</span>副手鐘鳴長杖・自然統治者專精</h3>
+          <ul>
+            <li><strong>振奮統治者（Invigorating Archon）</strong>：統治者期間 <strong>+20% 全元素抗性 ＋ +10% 移動速度</strong>！</li>
+            <li><strong>恆久統治者 ＋ 活力統治者</strong>：把自然統治者持續時間拉長到近 <strong>30 秒</strong>（連同長杖崇敬聲望符文合計 +128% 持續！）。</li>
+            <li><strong>復行統治者</strong>：統治者恢復期加快，配合長杖符文與艾珊德菈符文幾乎無縫覆蓋！</li>
+            <li><strong>保存實力 / 時空法術 / 腳踏實地</strong>：全面強化咒符之力與統治者效用（+35% 統治者增益效果），主手完全零損耗！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout purple">
+        <strong>🟣 80D 無蒼白君主天賦微調（必看！）：</strong>作者 PoB2 滿配有 108D 的 <code>蒼白君主的號令（中階神盾）</code>；我們暫時不買蒼白君主，記得從「過路傷害小點」騰出 <strong>4 點天賦</strong>，點出天賦樹右上方（異靈之體旁）的 <strong>風暴驅動（Storm Driven）＋前置 3 小點</strong>，把「30% 承受元素傷害補償為能量護盾」補齊！將來賺到 110D 買了蒼白君主後再把這 4 點洗回傷害即可。
+      </div>
+    </section>
+
+    <footer class="source-foot">
+      <span>資料查證來源：goldfarming.guide 1.0 Rage Plant Shaman Endgame・本地 PoB2 引擎實算（80D 無蒼白君主配置）・PoE 2 官方市集 1.0 即時直購＆poe.ninja 行情（2026/12/30）・PoE2DB 1.0 繁中天賦實圖</span>
+      <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
+    </footer>
+  </main>
+
+  <!-- Hidden Copy Payloads (verbatim generated) -->
+  <textarea id="bmCodeStore" style="position:fixed;left:-9999px;top:-9999px;opacity:0;" readonly>3:eyJpY24iOiJwb2UyLWRpdmluZSIsInRpdCI6IjEuMCDnm5vmgJLmpI3nianolqnmu78g5LiA5qyh5Yiw5L2N5o6h6LK3ICg4METmupbnlaLmpa0pIiwidmVyIjoiMiIsInRycyI6W3sidGl0IjoiMDEg5Li75omL5q2m5Zmo772cKzTniannkIbms5XooZMgKzMwJeabtOWkmuazleWCtyAr5pq05pOK56C055Sy5rOV5p2WICgxROKAkzhEKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNuMlEzVTdETUF5RjMtVmNSMVBiMGItOENwb20wM2dvVWtoSzRqQ21LdS1Pd3Jqb0JNSlh0bzc5LWRnYmtwRGtCTDBockdLRGgwYmlKVWQ2Y1l5aXZ2VUVfYnhCYml0RGc3eUJ3c1U2NFhnWHJJRUdmNjdPTGxZT2RlRGNEazB6Tm1NM0hxSHdRUzV6M2ZCbVBmUlRVVEEyVmI2QnZwQkxYTlNma0g0YXVybWZwLTRYNDlqOEF6R2NlSWtrYkg2OGROUFF6bk1fdGlpbmN0cDV2OTkwM3RXN2RDSGgxeEJ2RDYtNU1xM0JINjcxQ1VVaFVyVHkyT0dEejk2LVowYXA4UVh4bGhkaFlRRUFBQSJ9LHsidGl0IjoiMDIg5Ymv5omL55u+54mM772c5qW15YWJ5LmL55u+IEFlZ2lzIEF1cm9yYSAy5rSeICg4Q+KAkzFEKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNrMkxPdzdETUF4RHIxSnc5cFJSVzg1UkJJR1Rxb1hSLUZOSkhnckRkdy1TeVp6NEhzRUdOVzlWUVEyNVdNZ0pCT1c5aXQ4T1JuY3dsZ2pDekotZ2o3bEtGZzkzdnhUMGJMQl9ZUkI4ZXNIaEhRNWp1WWFsTHdNMjhLLUdFam5aT3NpaFNrMjhhdDZfYkRmSGtFQlR2M0lDcnU5ZjVLUUFBQUEifSx7InRpdCI6IjAzIOatpuWZqOe1hDLplbfmnZbvvZzpkJjps7TplbfmnZYg4omlMzAl6Ieq54S257Wx5rK76ICFICgyROKAkzNEKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNsV1B3UXJDTUJCRWYwWG1IS1RhQ3Bxcm4tQlJTb2xOcWd0cFdwT05XRXItWFdJUjZweDJtWjE5ekl6QWltT0FuREdNVElPRFJEQnQ5T3BtRFpJQVQ2T0J4UGxCUGJuNzVzS3E2eUMtc1FCNW5YOEh5bWtJZEdUWi1NVWdEUW56SGkyMXhOc2NhTXJEN2xoVnAycGZRT0NsYkRRWjNKT0RMSXNrb0Nsa3JvYnNsQTBtMWFsZV9WeFl6V3BmalY1NTR1bXZoeHRjZFBTTUJpbnJBMEJMSlB6c0FBQUEifSx7InRpdCI6IjA0IOiDuOeUsijpq5jphY0p772c6K2355Sy4omlMTQwMCBFU+KJpTQwMCDorbfnlLLlpZfnlKjlhYPntKDiiaUzNSUgKDhD4oCTMUQpIiwibG9jIjoiMjpzZWFyY2g6SDRzSUFBQUFBQUFBQ3AxUXkyb0RNUXo4bHptYnNKdWxTZkd2bEJCVVcya05YbnRqeTZIQi1OLUxFOXB1S0wxVUo0blJQS1NLTENRbFExZkVSVndNME1oc1NxSlh6MmpxaG1mb2x3cTVMZ3dOQ2hZS0otZUZVd2NPVGRYVldPRXNOUGhqOGM0NDJYVC1jWnAyMi1keHU5OU5VTGlRTDl3Tlp4ZWdwNmVtWUYzdWZoYjZSRDV6Vjd5cFdNNXNFZ25iXy1rYzFGZHFFMHVRWDZTeDlaWHY4UGNiajZ0NTFSb1Nmb3ZwLXZBcVNuTXNhV1BlT1V2X1ZxTGs1SEVseEZDQ094ZEdhMDJCejhVdE13ZjV3NGJTVDdweEdEb2pyNDRjV3E5UEhmdHpiYmNCQUFBIn0seyJ0aXQiOiIwNSDpoK3nm5Qo6auY6YWNKe+9nOe0lOitt+eUsuKJpTE1MDAg5YWD57Sg5oqX4omlMzAlICgxQ+KAkzJDKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNuV1B3V3JFTUF4RV8yWE9aa2twdmZoWHloTFVXTnNLSERzcnlZVWwtTi1MR3lqWlEzWFJpQkc4bVIzbTVNMFFkOVROcFJaRUdDOU42U016ZXZqMURmRjloejgyUmdTVmhJQ2JaR2M5REVtSTJJeGJxcGRqelY2ZDhzeVpWeTVES1p1WVUxa1lBZC1VR3dfaUtnWHhkZW9CU1d3QUUtS05zbkdfOXV1SmNiRG4wMzJTQ3psX1ZuMDhWU0JkYTlQTEYtZVZmZFJRVXZIbm4xSkxLM0p2ak41N0FOLWJiQ1B1UHh6U3Y4Z3ZiOVBVeF93QUUxU3ZVRDhCQUFBIn0seyJ0aXQiOiIwNiDmiYvlpZco5bi25oqXKe+9nEVT4omlMTgwIOa7v+ihgOaWvemAnyjopLvngIYpIOaKl+KJpTMwJSAoMkTigJMzRCkiLCJsb2MiOiIyOnNlYXJjaDpINHNJQUFBQUFBQUFDbldQellyRE1BeUUzMlhPSnZTSGhxNWZaU2xCRzZ2RjROaXBKUmRLOExzdjNpd2xQVlFYalpnUi1yUkFsTFFJN0lJMHEwOFJGc0pqeWZRVEdOWDgtUUw3dlVDZk04T0Nvb1BCMVFmbHZCcmV3Y0t4OEpoSjJYVnRaZWhQX2VGcjM1X09xT1lfTWdzWGw3cTFEWnFVd3NDQko0NU5aUll2U25Ga0dEd29GRzVRazQtd3gxMDFjRjRhazRPOVVoQ3VsM3JaWUt4NHcyYmV5SkdVYnlrXzM3NmtQS1dTdTF0SUQ1YjJhYWJzOVQwVFV5elIzd3VqMW1yQTktTG5odnZoRHNzTGVYX2UxVmFfTkxkQVVtRUJBQUEifSx7InRpdCI6IjA2QiDmiYvlpZco55yB6Yyi54Sh5oqXKe+9nEVT4omlMTgwIOa7v+ihgOaWvemAnyjopLvngIYpICgxMEPigJMxRCkiLCJsb2MiOiIyOnNlYXJjaDpINHNJQUFBQUFBQUFDblZPelFxRE1BeC1sLThzTWdlSzY2c01rYzVtVXRCVzAxUVE2YnNQOWFLSDVSQVN2dDhOUWJURUFMWEJUMks5ZzBLZ0xyTC1ESVNVSFhpQWVtLVFkU0lvYUdlUTRXc0hJVDRCYTZCZ0tGREhXc2prdTZTdHl1cjVLcXF5Um1wU2N4R2NSdTNsdjV5ZEZ1bzlyN2MtbWtjZk9lOEh2MURZTzdGbUszZU84eTQ2TzBkQ1Npa0R6ZEZPSXpuNWswUEhIcTJES3VwSDJ1Y0g2ckExWGdzQkFBQSJ9LHsidGl0IjoiMDcg6Z6L5a2Q772c54Sh5rOV6KKr5Yaw5YeNICszMCXot5HpgJ8gRVPiiaUyMDAgKDVD4oCTMUQpIiwibG9jIjoiMjpzZWFyY2g6SDRzSUFBQUFBQUFBQ20yUTBZckRJQkJGXzJXZUphU2JwVnY4bGFVRXE1Tmx3S2gxeHRJU19QZkZoQzB0V1Y5VTVzaTUzZ1ZZakJRR3ZVQk1RakdBQmtaYnNybDRoS3JXT1lQLVhrQWVDVUdEQ1E0VVRPUUY4ellnQnhvU1kzR3gyN2FSZ3Mxb0dOMDR4eHZPR0dUa2hOaGUzb3d2Mkh3ekJkQkRYeFU0NHFaem9DZmpHZXU1cW1WdndIdnlaRW02Rm1rOGZSMVB3LUU0ZkVLRFYyREt4a3JKNkhiRVdmMmx0N0VFMmFVNDFJWThqZHRmeDVmN3k5RWF3Wi1ZSDItVm1UekhrcnRMak1LdHRXd3l5VHNTWWlpQnJnV2gxcW9BcjRYU1dzel9HdVJudW8tLXIyMzlBbWpkRHJ5dEFRQUEifSx7InRpdCI6IjA4IOmghemNiijmnKrohZDljJYp772cKzPlhajms5XooZMg5pyA5aSnRVPiiaU0MCUg5oqX4omlMzAlICgxMEPigJMxRCkiLCJsb2MiOiIyOnNlYXJjaDpINHNJQUFBQUFBQUFDbjJRM1dyRE1BeUYzMFhYcGpRX2hjeXZNa3JRSEhVSUhEdXo1TEVRX083RHpVMUt1MTFaUmpxZmpzNEdvcWhad0c0UUYtVVl3SUtReXdrX1BFRXg5NzZBZmQ5QTE0WEFBb1lKRE56WUs2Vzl3Uk5Zb0pfRnMyTTlWY0hZdEgzVE5VTjNCZ1BmNkRQVkJUTUhzRjB4TUxGVV9BVDJobDZvbUplTXRoX2E0ZEplaHJjblNIXy1oN0lJNVNtZTltZlVxT2hIOGpSVHFGVWlZVkVNanA2dHZhSmV5X1Z3N1o3Q2VQZ2ZTb2RLbnpHdEQyR2ljeVFTMDNyQ09YdlNtbW5DeFBvNEZtTElnYjh5UVNuRndNemlfdG9TVThxTFZvY0hfZDFzMVpieUM1c3FiM2pVQVFBQSJ9LHsidGl0IjoiMDkg5oiS5oyHw5cy772c5pa96YCf4omlMTQlIOenmOiDveazouWLleKJpTIyJSDlhYPntKDmipfiiaUzMCUgKDFF4oCTMkQpIiwibG9jIjoiMjpzZWFyY2g6SDRzSUFBQUFBQUFBQ29XUjBXckRNQXhGXzBYUEppUnBPbExfeWhqQnM5VWljTzNNa3N0Q3lMOFhOOXRvU1ZuMVlobEpSNWVyR1ZpTVpBWTlReHlGWWdBTmpEWW44LWtSRm5Xck0tajNHV1FhRVRTWTRFREJrYnhnV2d2a1FBTi1qNTRzU1ZVR2hyWV9ORTNmdFljZUZGeU16MWcybkNtQWJycEZnU011Q3h6b29fR01pX3Foakl6WnhXcDlCb2xpX0lBZXp4aEtscENKeFFTTEctcXVma0w5S054WFNwdDY5N2F2LTMyM1liYnRQMG9kTXRwa0JOMUx6bk50NnRkUUczT1FyVTFMYWZrVHY5b18zUDN2VW1zRVR6Rk5EMWMwMWlKelRGT1ZLSnpLS1pOSkpJOU5JWVljNkNzakxDV3VTcEFSVXc4Q0FBQSJ9LHsidGl0IjoiMTAg6IWw5bi2772cM+itt+espuagvCgyKzEpIOavj+enkueUn+WRveWbnuW+qeKJpTEwICgxQ+KAkzFEKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNwMlIwV3JETUF4Rl8wWFBwalJPRXhMX3lpakZ0WlVoY08zTWxzZEN5TDhYdDl0SWFOakQ5Q1J4cGFPTE5FTml6VG1CbWlHTVRNR0Rnb1FtUjMxMUNJdDQ2QW5VMnd3OGpRZ0t0TGNnWUNESEdKOENXVkJBdDlHUklUNlVnVXQxcWxyWnk3NlhJT0JUdTR4bHc0MDhLTGtJc0pRSzM0SWF0RXU0aUc4SWZxMGhkUzJicnF1UHNuMkJWTWNkeXJsd1hveHRtVTF6NnZxLTNmRlZfZUZyaU5wd2ptal9Bem1MbjlPWmtEM3Z6SlNXWDlfUFExOVc5U28xbXZFOXhHbnpMMjBNcGhUaWRMaWk0X0swcUNQeHRza0huejE5WklTbHhCMERXbUNGLVFFQUFBIn0seyJ0aXQiOiIxMSDnj6Dlr7Yo6aCC6YWNKe+9nOS/oeS7sOeonOmPoSArMyDol6TolJPnl5vmiZPnrYnntJogKDE5ROKAkzIwRCkiLCJsb2MiOiIyOnNlYXJjaDpINHNJQUFBQUFBQUFDaVhOeXdyQ01CQkc0VmNwX3pxNDZFWGFXZm9FN3FWSWJDWXdrRjdJcEtMRXZMdFUxNGVQazZISnBsMUJHZXVXWkYxQVVKNzJhQi1CVVF3U3h4bUVheFNkcTlWWEZ3N0NIdVlIRlhUTFNPLU5RYkNMZzRHWGtEai1nemdRLUxVRm1TU2REbkJ2Mjc0YjZ2UFFmLXFtZzhIVGhwMlAteXdMcUNrR1R2UjRPNUMzUWJtTVpTeGZCNGNrbktjQUFBQSJ9LHsidGl0IjoiMTFCIOePoOWvtijnnIHpjKLpgY7muKEp772c5L+h5Luw56ic6Y+hICsyIOiXpOiUk+eXm+aJk+etiee0miAoMTBDKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNpWE55d3JDTUJCRzRWZVJmeDFjMUZiYVdmb0U3cVZJYkNZd2tGN0lURVdwZVhlcHJnOGZaNE9hdDFWQkctYkZaSjVBVUI3VzdCLUpVUnlNOHdqQ05ZdU9oemtlTHB5RUk5d1BLdWkyd2Q0TGctQ25BSWNveVRqX2d3UVEtTFVrR2NTT083alhkZHQwMWJsclA5V3BnY1BUcDVYMy15Z1RxQ29PUVhSX0IxRDBTYm4wcFM5ZklPSUJIYWNBQUFBIn0seyJ0aXQiOiIxMiDnj6Dlr7bDlzPvvZzmmYLlhYnntIXlr7bnn7MgKzHmnIDlpKfnm5vmgJIgKCvpmLLnpqYv5qC45b+D5pWI5p6cL+eBq+aKlykgKDFE4oCTM0QpIiwibG9jIjoiMjpzZWFyY2g6SDRzSUFBQUFBQUFBQ3FXUTNRcUNNQUNGWHlYTzlRcWRUdGVlb2F2b0xpU21UaGpNSDl3V2llemR3Nkt1aElTdXpfbS1BMmVHZGRKNUN6R2pINXp1T3doWVZmbFJsa1loRUxocFVCQzQ2RmJ0VDcxMXU3TXZKNUFYWnlHdTg2Y2h1eG9FalRaT2plOUExeEJRajhIb1NydkRBdHhpbm1aSEhqRWVnZUF1alZmTGNxczdpRGdRMU5vdXV6VkVJNDFWb1Foa19xV2tPVTlpbHJQc3VFbEpWaVVwVFZLV0owbktfcERRTEk5b1RDbmZKaW0tNTFhOTc5d0tFNHJ3QkZVeS15eWhBUUFBIn0seyJ0aXQiOiIxMyDlgrPlpYfol43msLTvvZzmi4nntq3lronliqDkuYvms4kgTGF2aWFuZ2EgU3Bpcml0cyAoMTVDKSIsImxvYyI6IjI6c2VhcmNoOkg0c0lBQUFBQUFBQUNoM0xNUXFBTUF3RjBLdklYMXg2Z3B6QnpWRWNva1lKYUMxTkZLVDA3cUx6NHhXWXMxOEdLamlUNnhsQk1KbXZ6Tk11cUFFdS1RQ2g0MXM1YnR4YTB5Zk42b2J3WHdNTkJmNGtBWUhqZ29CVmQ1Zjh3VmpILWdMblcyNkNZd0FBQUEifSx7InRpdCI6IjE0IOWCs+Wlh+mKgOitt+espu+9nOaWp+mgreS5i+malSBUaGUgRmFsbCBvZiB0aGUgQXhlICgxRCkiLCJsb2MiOiIyOnNlYXJjaDpINHNJQUFBQUFBQUFDaDNMUVFxQUlCQUYwS3ZJWDN1QzJiWHBCTzNDaGRWSWdxbm9DSVY0OTZqMTQzVlVzZElxcUNObDhTbUNVSGx2eFc2Qk1UU0V5d1hDY3JLYWJRZ3FPU1VucS1sbTZEOVgwTm9oVDJZUWJEeWc0WHdRTGgtWVljWUxmaHFTTG1RQUFBQSJ9XX0=</textarea>
+  <textarea id="pobCodeStore" style="position:fixed;left:-9999px;top:-9999px;opacity:0;" readonly>eNrtfWtznLi26OedqvwHyrfOreyKnYCQeORm7ik_Y884icd2kpn5khIg3OzQ4ADtR6b83-9aEtDQDTRte8_O3JNUDeMWWkvS0tJ6SuL1f99MY-1KZHmUJj9tGC_0DU0kfhpEycVPGx_OD7acjf_-v0-fvD7hxeR9uDOLYnxFoOgfr-Uvjee-SILdmOf5Oz4VP22cTfiUJxuaP-EZ9wuRHYsrEW_PivRtGsD7kMe5gNdziL1sFgUbWoz1ftpwrQ1tyqPkLPW_iOJNls4uf9qwN7SCZxei-Fj1Vf9sbGhXkbhWWI_enrw_Pd_Ajv3j9UnMb0V2VvBCy-Hx08Y2DJFfiMOoABgezwDA1HWiv7AYYUS3HGfj5TDozizLiz0Y2YVYG8XZpRBBDWW8YEZv1ZNM7Ieh8IvoSuxmUbE74Yk_b9HQeyHXr_12FhfRZRyJrIYgvQCHHdj70Z-nBY_3Ts7qypSZpvHCcJipW8R0VwCm82nqb2MnBqo22zAc03FfuLblWswgdi_gp6iYLAFbpk2ggxYhtmFaw8BHF0lUiPsMD6FP0ihPk4cQ5z6D3p3FMazcJmg_aU9FLrIrXkTtfg6wUzr1ouR-FN3OBH8fKq4_5UE0y9-KIhP5nClf9K-Xtzzhu2neWNbUHax8IjKQV0ULRl8FcSb8FGRcE4YR64U7qqlu-P42j6NQrFF1vQGVEGt36J5j2T8bXXG9ccj6a3blnmP4xLN1qq43jhJirQ6dgg5qVaWDVbvRWy_0frCzdBaP7MxZMdcehmUOiJSvraqsXyDsiZv52idDGJs1WW_Fo6RodNEZQtiqqjsDXbxKUTqOINB5FnmzQoypieJ9__Bk3gPDcC3nBQhS13So1W80TG7zyOfxW34TTWdTUNXn_ItImpp6YCzH0cWkSEA39IETUC79ku4gykQfpElMc0hpxEFvm5Zr9g8YLJE07wONkrAX8B2O9WIGi260FhTBWkBnl1HWsDIJWVX1Q5KV7YzGPgcphc1IIT5niCFT1X-FdY8Sf8TSwpodAzAGAU5BGqFR7cViJET_gIeMUNXWhUjKBm8bRtMLOgh2LIQ_eQNOyCkftXRrmO1pOksKuZLXAdubZbwlT4Ytnnk1YrDhucTq4-YSa3bN5VATbZh1JgchuyeH6PSFNQi37uzUMOvNTg22xuzsJyK7uD2bRCKek9BhxBwFUdFil1-OA5ZT3MTQnGrTIiNb7ZoGfRTsulOxBLvelCyBrzE1n8YJcKy2LkVOm1GB4WprE_uK563xrZDdZf3WkidD2AOx4NcPLAgBXvN6ICdZ-i-MZsRrwsFY4vgeIPdtb0-EMcKlyMhgC40HGd3Edgas3rCAKSN0eC4VRHMqDZestAJVkOpUBDO_tTKs_tbqkNNOnPpfFkY0EK2q4STt1wTeLgruf9lLg4s153g9kHYfz2aXl6CucImMxoAWLtiCUcMfstmI2u9hiTclOR20hBdasNwRtRdb0Fcb-YsDGQ0yvi1pnS-0Q8mY6uPbqGf1LQjSKRgdMsb6Nm2GWcFvGYqz5gKmvzPg1D9RB7M4HhcRkzXboboBKZlew8AnGODO16wOXtBc4ff3JhPJt9vxLbTqj2tiPwlAFwNJx7eyCNLZ0M4sDHPNg-cxcMhPGzsiA2vzy6a2G3PwhW61o03tLb-Ycm2HZ1kkMvh5mxeRH-XTTe3M51ciuRCBBq2jYIei6CKKtTTUJBk3tfPJLAkAaZFm0w3NT6ceL1RT8GsGjZU_yv6cR1NQg3m-xwuuBWUc4CN0hSeFgfbHYiGRhbngmT-p8M5_HfA49kAOylKZ8TiI4kJke_AOSVPT7_VLmW-Rf-7y2M9Vd46Sy1mhJTKPMo1y_zNSClMigK7IZBpn_-Bgf_f86ON-NYQmTP4liuPPyWzqYRpA_b9hRZ0ppQhkiWN-mYugzt9E8OcZAp8JVIPQ3MzLVe2fNj5G4lq-3BMFj-J8HDpw5asMSxOZRDR_NwoVWHE-MEPexrQ_vcQ5FwEy4chOyWTEUndUX9CIQ34YSS2VBmriUjpwl-eFtJ9HodmV8YUmFiwZOZqj6SWPF-hblo2f8fPbS6EouEyYAt7lYLxEYeSvQeVGeqlFHx9WIPdvxyGRSZ02AlU0ClrlZdrgZdk40sqs0AJpVdk4RhM-v22Dq6Lx0HsCV38HjvLFKEy1S9fGUxenCaZRR6Haj8V2FKN6XmCVd2kiVxDIp7rCKIxvQcQp3b-A8X0xEVn1ZhQqWHsqNJsvrcmqfBy9ZGStRSosGTccGcxpwsqSkeIkWpIEZdm4yWmFKlpisvlmrLhdwHE6SyJfFo9CUJmLLRSybOxslt5VayZV2ThqVH52ixBl4bgVKFXC9lUaBcuCbPHlwzFKb-sxeobe1GPgqT3occgOYp5_WVh6ZVk_fJHNBsA_gN8PFuEDseDqfSAKXMQPRIEm8XQc-OmSxXQ6bCfNQWtbfbHpC5HfH0Ft198fhXJA7g8vbfvxKgWYF73BLp1Sv3ogsrNiltTRyjHjWtGvMbJkPDKlhNcbqxIHZfJtWdipF4-ACYyEw9EGbi-qOmJwKHiMu3DS-IEYFxOQY-ahFxmGhGeXPAkqdO_X8i36KZgWOWCVvuMexp7zh_UTbIPpbRPR65e1N_p6N03C6ELjavua_HEmCnQnVZN1kWwDvOIiKmIhdQefxYWqJQMFvpikMXjlpZe6O0FHE32lfNlJ7QI481NwsNeCmIA-XQcAt1RESJTdNMtmlxhc2M1uAYMURjUGfRgF0GMnzfMDeLWTpZLcFWidvukCDcQ0TQ7SbLrU5aEGBc5eZSpVEI5e79vohZFBuso5rwBNxxoFVxl3FdzKHmKEc7Ex12JjwE6aFDTHQCz2jq3uXmOrZQ01BmiJgKOawqD-J8G_JCLP15_tMh0Ai_yUJ83G7dWgZQxqDkNWwtR2dN1Dw15JG4yZ32O-EWy9-W6G8sfPt9zA3FgvZCVAFTq_x6Bq2PVGthTgHz-8duJorc6WIa05Sw01BgIrL0SmTLNxLDWttyjvzjIwCYu20zpfBeOQ7PHsy6dJlF-2Yp0jYSMwILAL29NpinwUjFMTHRjewIMH4l5IgBcjXoDwOfNlIG_NUZxxP8PQXMRj8DqmYhyHNeDBik0EblSAccS36_ZehmVvP-QPwBChvSojuP6XXdw7cCbicCQdcgz9vw8lBy4p6hpud5YX6fRtGgChRCb9bA0mzIvnJlKn3fIPBf6yA16ZPy9r-6c0nORP-ffR9DLNCk3c4P9OeFbc1uYdOIeobdRZikOeT2DNuKEQLHB0ato-FR6nhAtCuB2YjFm2R12TOJR6CvhY8AtMqUBzX2ciS7Mcsx-fMi7wDEahKp2CVTxFv2mfbGizXLyB9Q3OigiOCjE9FzdFOXRl82FhXtp5-Hdp5Wn5JL3GqG_F6uBLVCS7FvwyTVrmIEIqS9AsSXgqUzqvtNPt0_2nT3bEBKycYqK9iUGkieTpEzSIt47TvNBOZ97t0ycfkgiGpB3tvdJAEAlBTNO1uGPozPUYsSkzfWZ7hIaOEHqoU911POoTIxSOsB1dNzzDtBzGOXOfPtnNeAgDfqVhh58-OclEGN280v7MUG--0l-wu5_FtYjLlKEy_tHTnld9lybw62wWKkBfIbxrYCjbaCCaqyRUtQ3oCsheaNcXuAifPpHUk6rpleboT5_IP0_F11ca_FCVX2lnUx7HUHcKi8cHJ0q-_BNYP3_FZe7h7s9cNnjXbO9dWiC7ayc8z2GGNRnZz7Uo0RReDTgz1S4AotCeOVsG-ed_wUs_ExxWtobd06TDMbvUrmG9atjpHNq9lHRaC_1zQytSraS2psit-i9imfjl8eesJt9mCNRs_q4ryTeb8zfzcXfM0lodfMa2bBg_9BKnUmvOpepoUHrVm7PkSkQgRT5P02CTSyt8Uyh7aVNIxfY5l5rtrqLUn4EAz0uuQ-iolCtVP431Zolsma1JehOnHo815QtsaqXZpoGrqCkdqyklq2QaCDNpPVZ-m-wCGPIvGrZdqw5p1OmpYq6uQusqdULyJbL9ovigneJj-zIFHXkLrq0G1kOUDooPXTiEU8fydcYch3u6bgnKXRFYhsUEsRxH-H7Ibct3hKVTRyee6fnCCFGY6ER_DPFRz2yjopqgfqFirCFSlHh6qNyo2Vlx8JxXqw5J2PtxZTXav4WkMB5ZTkCTMHjoSktOTHnC5134t8kDDFlreOZD2w_RPoQpvh1c-8YjLHzjYcuedVsNGZ8iGfZvxeCKDx0_0A3OuRG4jBieGQS-6buwnpnn68QMbCz1XJ9Qk1HfDS3LJ4JbjucwndlG_4rv0ChrWg4VoNNW_uUMq1DmO3G9BNESHaiHSzXcXvWWu9aqbxsIa_KZteX2GgdLuNWAnxnWFqEtKDViNFtXNf7_idKt-1Lx0kMl4cNWsmM_fC3P5UH3arYWVvOHd0e_ftjHJRLlU5z6HQEOYPj0yV7Ep2kStBZzEFDL93zLDYRJQsGIa1u26-iG4_q6YxvCcXXfMWyD-nrouaFNBKxm8JIMGnDPchbUIl1YIMfRNIJZALK-0ozFBfLcRHLL-thNVH7nkwwctSi50D5GicjL2QKJoULFYpVZNUwpu49SHBjkDDcliegi-d_gb-X_J9f2BKiQoJtsemCHoeGDD0nt0ATbhpomswLiEIcR7tk2_MdcJB56TswMfN0mLuW-yQMu6CLZyDpke4O8mgNsnoODjpuQYIVvgzhIYFD1a9zKhktR2xYXUb78_g0sLfCLYU35qMHm70fR93Gs1u5Z6lROwABoj0LncxB_b9I40E6BTRZMUZ8BiT3LNdEgNSwv1D1QS65pWi43KKGe7_gOmKSWbjAj4NS3hGET5jDTYG642hR1TPNOEkyczbKLUp-YyxXv5J5ptArmRgHtwGdZ9h0O_CCdJYEa8FEp9FRdsqzb7nDXm4wfSpUVi-zW7Kh1VmQiuSgmTod2xGYbCQbo2S4HA-42L0CVRV4UA4fMy36d8VjOBBrr_UYwRgIajGrUCiVLLxt6Cv-5d6DeDNYS8Wr0KAdUjCREkrRxtO1lHIaFI3lmkLWQ-RyjqZ9zJOGm-rEpfyy59ICabRlWCzVSX5Pkb8QD1L6nZfjnz0xjyzT_iXKumpC6GzgBTUNaFnTazwsDfo6K3nCVTSznccgoRju4HOYyCYGh4d_dM2Jtme1ghKgtB8XwmuR4DbTubTpbqxFplxjOSqsZ25LrJl8hhBQPrZZEilwrxdFK_dtdgY1syWr2XJK7u5691GCneCSd4vEj7tXG6QeixjFHv7cQ-Ie2PZ3FomjJSTDEA5e71PAMIt13T1jC8blOLcZcXwTctJhNwGz3RGDouql7JjUDkKtc99wg6JeTIQZbZ1nDhL-r5FnQzECUBx7tQVBp03aCOyvtf3anTEbJT29ABEg5ZXZFCW3nrj5TKdQ2E9ao19EvdjdPf7KRstOkQyrf0luyE979CStiAqjutuM49UFT59oOCBqwU86z5jJvCJ-50EGHGWUDWlTzXZlLFn6PFd8zE8-fWWTL1iXiaWkiLxrf98R_94yyLaa3JMRgEz7QvzMG0R2YwOqdgrVzcp9LaaiX4lVaGkvStVQbF2JaI-uwZiX31TZsh8jsCCLjP-fuGdO3mLssMptcquHW94bH0xhM6XwR_b-aDk3JjA828VYbeL1uz1pSla0WqGylLC0p2l3PGWuULuZZ3m6_OdpFq1RZ3x_iIpqisY17IDW5LRF5oJigPE6KKJml6GE3ZLClm0znthOAFRpYNve5bxnMCaljBJ4QlLkgoh2XQRWTe67vetwgTPd9ZjmuIeiYsKnsRy1Aq7Oz6uAw-dxhM0qAclvgdhCIoDZGlbxGoFY8BARqLeH0AYFWx0BDbGHZDGEgAaxFCaA6qpX9nttbJY4lWw1NrbaVUQ5Fu-B4x9Jj8X0ng3RH0t9yEedFlk5RCCRPn_whEkzrfBR5IffuP32iQhpgLtvMevqkJexeadQ12qk6w2KB5_HAdH1QziF445RTeBJGLaEHngPcA_xjC90xHIs4nBPTdjmjtml41ggHh7FNsGbujjEBsAM0VN3bTvrUbxXe2dQ3DQVV81snKPxEtKzLFyJsDAa7U9v3ezvGXYnmEtPg-Xm6X6kFtW3DGgzzGw0GJ7Do1N16GPHTzp4-OZ0l4pUGi0OaykcZyuQZ4uh9MV8httlaIWZD5f-ZQd07qi8H-IdDX234nTQJcKafU72pslFCja2LKqcne9Gn3OeMhG4KaDGjNBnqDMX62Az0o8wtajwUEbL282cUUDlrmDGjMONoDUzoPi5e4w5HviDWFAU6WeBeNIGF98wFH1rX12qm3--VRlS_57vUv2pF3i2FzGG2qNIL0hFVHcKALVfLGdHXC1pTK7pqph3ARnNrOpN_l8abPKM6LkP0jLAtE0MMGd4O0PKOdxFLXvvFQ4HKVkiXrbJ_jNXWjzXWk-w1e3oacZuNkJ6uGvpq7WmsjJYbZFzSqjtn9Sa-vZxo73gUl_FusIz95cigCAMSUi90Q25SNwxBG3q6FQph-9TifsAIMUkQspAJIjyf6CzgLjF9Goaeyc3VSWoV8Cu3jELrrCM5PSZw-IKA_gVD706aX-0Nhk6n5pvnrDt1XxzPnZec9cQCO_zfuVP7TswyHo8JB7ZdWtYdDhzlui3mmONqk-ZA4lk6eXXFlru3FD-zQdgp_w7dtLkAadCq6u9lOQefAzkJm-X_quLNajdQKVVh3nLNkHkkw9WqCSwlk1Rfsn6-EIxsI-8NpBGyRdqRTuVitgXff4LEy4K7Cp2OIfJjbTRo6h9qbFE2bt9AtytehZfXcMVHB0WNe4RcB72XoQjketmZsVsLHua4D_XXHqcR-vKex_wqAnBe5fHU2V7gtTfgDYLNO-OJmkHp7rb0hBGadmA7IXjm1NUFYUIQzk1u2aHpUc8X3OC-LzzX4q6pO5YNLrur65zovhV4Bl_Oj7Sk5Vw6UnfIPz6fRHkZRQA-SNJC84SGm381MLdq0wcgq_y-jzvEOW4LXnCSa7Vy98zWtxy9YcIsu9eDjEOGpsLuVM6nUVhoeJRZjlVkESx-mXaciHjacH1dQtqxkUC4uusx1_IC6lPigq72qe86lkEtDxS55YQhCWxMwdpcUBbo1LICx_W5RT1L9Gvrpo1Xkmbu7y77ncgldJSr2nOHlLoTqyPaXWFy18HjDG2RHUglmt2bY-dBbGdVvLuy4O1ljT9ncPMx3WOnHUCi37t7XJkBc8Bq5aHLiX6wXvrB5c0cmprTAWeqLzjtYHB6hF-17Om5qJZdY4uQQVe6rcAWkXWsIVBm9qIyG3TT13VCH95F6fkTGLr1z74pfKykQmOJtayQnlSCym33bqquk9xsMYfak-Qeu1WGWI-iyN0H-6ADLqa72tlteaH2ajd0wfToVGdOpzo7TBMMP-xwlFS7k2iK25TOCh6GLe1FnCD0Dc_3qKUTEXqO7niWw4IwCDzKA4-FPDSgUNihIxzXsT3uUCJsZhHPC1BYrwrS2qY9z4siB59fp4cg8T7JkyJ2Zy5ApUPlZoF2TrQFqwA7VV7Tw30j4-nbcr90Cc8Gj29YMo15-46jPMvBup2kidGhlXAvQj2yep_LchPLkVqbtVMRXZoIn7hcTkWSXidVabUR6ijJwVAszfkFbWS2tRHr1RCGtXpv8AKoqY9yLdpAioRgy6mcjobWVRrgMSiYklxDnKF0PHp7ai7oT4kP74zTgvKyhXqrmExgvipTm4a9cBHcsg_XdmbbbltXSBbZSXtG3S1GVaCv9JY52Lc3RcaV_9b2cRd8t0WktmnBopJeqLtl2E6_0Jebbprp3BLVc7qUzlVbbbqSuuO3FL0wyx03Jt0y7RU7i_oimGOClqjt67DlqokeONNjSSwyBOvLo9tIFkyoaWo1V15Wifh6IqS7muG9gcg8eB3DRZZeP4LLOCLXK6d9fK53QN2YA1t1WjrHHaFymDWkbtweR7bcuTnL0gz4dU_gsUhgE2D9orZqKyeKus5S-tAw7fbGfeKaIbMcpJEIwjCgxGEmE8wMhRN6vmmIINCZEYCrFQTMN0NT5wahnuc5ruG5Q7mxHpFbCdczvCSyZf2_v9GOgjRuhQzbW12tJdllsCYrqwOmiin7TXayhnlPusz7dt3nhiONufrYeNui69EKrF48YZpV4g2kCl4Kgq78YVSgM4ALB5Gjt5_EM__L7aIMPuVRLtZL99TiAAxsouvgPKyX5nmgWfyctfag9O2n-Q9GhZWaUIHVMcFKD_lus2eXUxlOaZNSE19hoSBy0kxkyYpUy-VHZvJadCrGHjbk19wD47JHkYmDMSAQit1i7HwiNLyttdoRs32DO_aiGEcvb-taOI7sOAaxhElAENnCYIHuUmYJwpnumb7tCZszYjgh9xzC4aUQpqE7FtjOJkgsdyAE14rAGfpifkIG2OpJ4GBycBldw7Dbrca1sxi1WG02ZNO7cm2-T_KYz4DFUKPiMlaB3H5KGT25rDSdaofyzMEZ8G6S400FePblCplvQbgTSlt08_AIt2Fwl3o2NagrbMO2dDcwgYpQruvE8sG7oMQHKe86TsBMalJOQP77IXfYardjKejVtaPzc0durB_KGt4AauNulNJg6kiIdWwFuVu4zoOuimwdJbhPNrrAtWyP3wqyQt0txboORDKbznJlLNWOyNlllCQyCNQb-Fp2NVABPUrg65E1o9Nry3bjJPrKDeHXE7B-Mf9xnF63rPY1k3KNqVf5OTkawxqRn7tPXK7JU2M3xc63kVCyRe2H77JtrNquuFonzk6tu0LLjkkH6mXsrdSwPbbTsifV8n--zLIL6FljA8eChzXkC9kG2LrgyjiLJ0XmjKpEPzAb3kBfLodHVMGrNfAI_TtiJ8YIb0QRY1CXk8ETwns8n4DMmt3g7QAzME7j6PJSZMtKyjTamR0mrEDXXYNxKnSd-qYTOl7gmoQGtsWFyXSbEYI5HWF7ZqB7oLIslwUUs0F2aK11dLj6wsFHAfYUjKJrT8a9FBpGdvsBm1qpK1beOHhldSdmFnSYdU-1VOseDkwcV356pXvk3uQJdL61KbH_HIIS3i0HrCLwCkFvtAT9bgoWeXqdVInH21bufKxUU7F1Z8vSH0tSGt-BmFTDwo1zYyTl-PNjXWwIEpluEXv4EFkpYRfPVC-ELBfZoPToqkuTPotv6fS2EFJ0LziKXN2f2qlcSxm-W2fAD7L0G15mNHj0wGaPsIHBXh2OegyJv-IgbHca4gRjbzvyQPIpBwspEHjAG88coU-CXkq5n7h1ytszvIDp4AIEBDwDQxeGwULcF0680KIB5eAN-GHo69y1OXcdOzTx7LLuOdwwR9zxRJr5gT3pBtWXOatNCl17vhmx2pkMt9PvkHviXN0kd8o6ExlesFpeq8k6tr3VqYPOnnTlw3ULlEH13cMy9O58Hsw42K3Tr-aS5Gw4ioc814jWmKDWNo15NjOGHjRPNOhbtC2P5PmSWnKGeLJAXYI9Mi4OBDcNTIUaOtsyCO2Ni0PHis_YHZAwQJHFLi4KLiAfIfTumeG8ADvP_GfV0UYeAwyEMtSxdtQcZLNB-w_iVm43T24bG3vKvTH32WiH22Uo3aJu71a7ZpNdra1wUOoWKcMJsNjcEzmfpFmSa0F7Rx9yzmZDpF7xKWZ62smAZdn53Ggw3V9w7kux1-oLLRS7PMIOaPIXiGG3e3MTcsFZis773kzgJ-K1T3zhlgjL0UNPJw71CHGp7nuCWihgmWlT09Z9oIHLDJ8a3Dct2w8D6hDiGxZloS0ExiNGm7uGqVKskkmlWMKVcHjrZVFgDGSEK75rJ4WHs8EGmNaZaMj790mdeh6KtnRtNaaLIvaBEZhDEVyI66jwJ9p2jhd4Z3zR8v0U5UE6rQDOJ7jT8k2UFcv14gCvDh5IUbCO_MCqU6DdRvLDE7r7pTGNidP6SptcMwZ2C7cRkXaWotltHBOG00GJ8UBd3g2iav7NyLwnV-yUB_pxecwzxT37bjs5Rm1-ofqiMF55GrbWHNTeYgbAToFnO7dL11GjcVngWlKPON27aDg3lqtOTXlEioLT4fTnp1cgXM1uTeXnl5ditwMrsxhTy62TMWW9cbEVhvEE924HZuZLndpItOoGbkxuqdssFS_MkyHyxJSjUv6LkbgAPzbQ4Ut84dksWqX2FqYIP4IArBPCqi00-WErGXMdCu78W3czPywJo1jnUY7kVHO38mROv4rs_yZBx8W1_3iNdogWAdyR0qzy7xPvw-kxfsdPXTasdIk2p1YLyBmE0c6u-WU3oL4CEAZidkMOdpPcozVy326SoW7anZCHAjzsohuCdkLspMGt1voE1OK8GZ1wKlHVA0J6mkqLHohuAHWbSU8bnRB4GquPl1g_xFrTKiF6ZsXoZlh02XsAuttQdryxTrcUCFkfxFwfhK4PwtYHsbpBzE4Q5Zf1UMwaAFmLYtvrzsr2unNyLC7WawEB1moBDDm82j-tLODdNErWa7ITQ6MP0lI_CgCmC1peZKaZFORRkgZCTiml60HbrqXPweWvteAN2yENBOrnWhiI4TqNEaifa2GwdHAW5xjUzwoDuiVyJtBYfyeh0Efa0HIofNeQ9cqB-V_GOpANmf844GQdcKU57tcwKJAFQGWilB8L-Mfr84wH4kx-N_iTwHh6Xn5-Se6al3--SwuhPgssX9Q_X8sPCmhnk_R6O7hCz-g8TeO8_sIAv7wUyfx7UmAkF1HCy28oxuVnsl6XLpS69L_88m9RfvBYmkrgdksL_qeNJM2mPC73SjXfl36vXH74rQBY4ty_RX-9bl1-QmB2id9BgHL81Cy82z4-xs8jy6J853bv5Kz6rECr8ADTG_ihg6mHO7vx49vlt67K7rZuZlSli592AN8sngHjJuW3vhvfYfBwbBvg30TJ9pwKkgQLZfKTWOV3n_Gr0GVfBX4MuhqnKMz5D-CEhsWoKWfppw2c21eG-6qO0mxqzShN9eGJ10ABzVd-QDkF-kZV0PhSmI9H5WS31KBV7KTuX7OQtAtr8lwo8flWFDzgBVfc9xLafykHDn80XWWgmuoOmg8oIuClL7-E3KjytckUiKRqoFlNfTx8Q345HCbyKAnEDTBaFLeLSsLL8iv1_e2jYKHBal2qHn_fvEDmvFA6JOXOju9z6mV-UX2ZtJp5qY3qmW9u_OyZ-QaSB056ozf_4TmfzzNpMEDf-lduVVsIOK8a53Y2tda5ne-JF_I5MzQ-tjOXA3ZLDrROYPTxQwPPAxmi2aOX_USTcA2ylb__rUSrNd6JyHL5tRsfzyTNCdekG5ipMSgDEWjVF0W1o6Me8tV1q6plU4qUson7UbMPMaL8Xon7ll8k8viBSnP1EriuB9ag4P3ELTHX1bH2gwnbwvY3IKq65eFcTC_T80kmRDdJQRqH8nDAKb-MVNoTfg3TVVYta5ZkVQ3cj7BNdBVdJb7vlbKn4jKLoB_dFJ2_HaRhWethorPCUiJ9kD6VuO-hTVVfl2yopjqVf_dPptGaSgX4lxhGOyDURdZnFNVv63kkzYksX1cT2JiVCvB74t-mtL2FpeZH-bRfzlY1VovYqmZDvDZlZvX6O5WXDap8mBSZCPL3U_y-ZxdRVIUqBKXqDZFG1cd6HSwyf_n3Xrr6Xz1f1crl2RcgeNLjyc5f96zd8n3X4q1Af1iiXSt6hHn5PXjwfwMWPvP5Fd6rHwChlc3VHZSpqml1vW6eXsT3QKdssXc_lsP_QMes2urwVu7cuO2hbrUfoq41pBYXUD6MSxeQPYYu_c8Jov-YGVx_Fkt-FavHGl74dlafFGrjetjsLvTrOzUcD0VYdC8M9WZoMWCNh9EIMSyw_Y9IxP-YSMT-zWWc4ocH32TpdTEZCJzF0UWCHyFUFYepuoD1wZpvAd_fQO_tZLNC0qeXonWNlS5yXfPBdKwx_Q0ouJsmeMBRbupUUd1uOjbryajuMDGb1edR3fsSdBHb39t-0P_y2a7thxkQOcvxFp6elFK7Sp_pMK_zUMOh0dqPpMePpMcPU-OHn_2dRahae0y-0xAVrP4p3-FZFvXuFZBVtLpOt2Rv4nmYZG_16EfIfK2QeRwl81SXQVvWrHrXEyzHl6ciF9mVXE9dQfOFKt-tFDsCwZDMhgz75RskVmncCqIC6A6cL9b6oUy7lOnfWUM2rvjt5a7G9VOr2GpetZuh5u__Du5gLI839yw59VJbtc5UtQ7xU775Ef69l2LYTwqeXMSiJ_A7fz1XD0Zjdqr3D1PsdSs_orw_orw_XK8fUd4fUd4fG3f_khjWg91HdafOv8OJrM8alE3cjwvk3wt8sFRGWmX1yLsms2fuVB9LPddB2_Lv8uRc-UsdhDsH6VudYJNNGNUBMfil8dwXSQA2Xp6XR7dVCQfTFy9DzRIuO7CXzaIA3vpVTTxJrn40ahlyVuR2AcW0uTwnmQZ4oM2kdJPp1qar002Dmuam4TAGD9vZxBujN6lj6JvMctkms4kDD9vetHQAsKiBD1fftA14YdsO2bQRFo-KbjqOaWzihWebrsUAs27Ab0M3oZKhU4ZPy8ESx4YmDUIdeNoUSgi2gE8oMYkLsKbsEdURlprQFjwRJ6Wmu2kwbNiwCPbfsglgsHULn6ZjwdMiAItnT3FMFEoch0B9x2XuJtFtw4GnA60Tg1n4dB26SQjWJ6ZL4ckogZqM6eYmAcxQBzDjk0H_iQ1jxKcDT0fXCT5dfEK34OkyLHehpqlTGIupQ4fg6drupmkQE4hs2EABExqGtwTahCe8hye1sYS5NjxtyuDpwnzA04JyqAp1TBvGYgJRoYTC-OBJDahJma3D0zKwxLEBijETyplsneHcmMyFMZq2i63AHMNbF-fIdGEE8LQNfLowvVQntgVP0zDxCbNDYYjuJjWAQPC0oG_QOIyFEsKgjmmZ-HQo2aRAPKhJKfAPpZaFf9v4FnqFb3FElFkm_M0cB-pYBFuxTJgXeMJcUIsxfFow79Q2LHza2CvbNZE7TWriE8ZOgU0ADzAU9NYF4sKTMPzb1B18WljCKNR0XegtAy4m8AR-hCcBbmY6Q2bXGcO3FsESB8sNB_iKEQsYmwExoD5lBsEnllML-AR6CXPBGPIbwAOHMCZbsUzqwtPBdWa5MHbgGwef2B_mWEAB5uowX1Ad-iPPKMOTwFqwgOlNeDLACU_gWMtwdfzbBVgLuEWHp4UrEiYb3sK6gL-pDVSCJ-CE9elaG-U1cTy73W4LFin_ChBFHzHUjadsjc_VrfOvP5wel9J3UhSX-auXL6-vr19c8mKShuImisULP52-vARUIMS2pFDcQlwvt-HfzkW--3X74PftMN2Ltj_9sfPNOfx4cfttP08_ndz8cXFwuf9bMPny65uPqUd22PTwqxO-2f3589G3_biIxPkvRzQ1dqfsl-RL5uyawVvx5cb618ns3cQxt_8V0vc7R_SPb2R6ot_sfPjwS_zr1uU--fDJPzu__HnyJT358J6d-gen2x_Fzh8_H5D9342P_0rI1OFXN9nVp2-O9-Gm-H1KHM_6-eYg2TeCG0ahrT1x8Ydz-Ju5Gwp3691vNg-Nj5-t33fNi7dnO99-f29NdncPIvrH1eT66-H73y_MyP7l2KU3v8YH_AP541_e9Ldd7_DymiQfzwLxB2HJ1ptJ_vWXIiVWvMcvb77qvxS7lnmSJWR2xd2jjInbX4_fusXRJ93OPlwXwVfy8_Fke_bVst_b3367-vW9-_WYXVxtnWzzt7v-9buTnch5e3ZN7b3Z21_Tmw_2QZj_tnuT7v2C31n-Nvn2wXl3zozf9n4Pi_hnAq1eFNeBefFN_CHeHdLPV_GbLb7Fto6_hu-LU9u9ug4-H546F1ffDq7OP7pbpv1HqG9__vXYZTCPpU6reeH1p-oSGqPSIFL8z-V9S7AroV2KZSmKpfgtRW4pYHtEqxShlUiUAlCKuFIcKaEhRYFaUHLJ1Fq47iapuil1WKlRpIYopb-S71JqV3JZSWQlhaXMLWWikoZKDjYloJR9Lak3l3SVFJDrX615XO0L9xjklZ2jfs7vLjE7b3BYrse6r2pYrmj1XMmwXLPv6oXlmnbfFQsvW6N7jZ8uyqJA1KP9qEzWqrz8zoO8SccGYd8YkzP_vvsQGEO92Og3aY2wHw7sD7dxWYVU06PgQJk26CRVxBg406Z6Y8qkcB83PkaNJhwognHtGc35lCpiDrdd3clfQ4Jr8a60D9EIlMYLOgVFWaosRWWwSQOsZdIo00UZJ6VRgeZEZQZIA6BU98vKXan1uSovFbRSwUrhKkWplCOqP_SJsqpnTUtT2pWlZSetM2VnldYHWgFzVm0zJ7AuGOLKbEdbvTbaP0biGvQp3n5xVmRoSMt7IsAn24uA3Jm8GbvyJb6laXUTha1-_YZr2ngBJgP800G8EFX-O7C8y14AnXXHdUECyY69fnkC6vZ9uDOLYrxjjUDZ_wM0zhec</textarea>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-bar">
+      <span id="lbTitle">實機畫面檢視</span>
+      <button class="btn" onclick="closeLightbox(event, true)">✕ 關閉 (Esc)</button>
+    </div>
+    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="實機截圖放大">
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') !== 'light';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 深色' : '☀️ 淺色';
+    }
+    function openLightbox(src, title) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+    function copyPayload(storeId, btn) {
+      const el = document.getElementById(storeId);
+      const txt = el.value.trim();
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已複製到剪貼簿！';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => {
+          el.select(); document.execCommand('copy'); done();
+        });
+      } else {
+        el.select(); document.execCommand('copy'); done();
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(e, true); });
+  </script>
+</body>
+</html>
