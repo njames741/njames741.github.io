@@ -886,8 +886,9 @@
         <a href="#my-next-10" style="color:#fb7185;font-weight:800;">🎯 目前 45→55 補點實機圖</a>
         <a href="#order">01 四步驟開圖</a>
         <a href="#atlas-tree">02 兩張大字天賦圖（75 點）</a>
-        <a href="#masters" style="color:var(--emerald);font-weight:800;">🧙 03 希爾妲／多里亞尼 12 宮格</a>
-        <a href="#toolbox">04 47 顆多選天賦／最賺機制</a>
+        <a href="#masters" style="color:var(--emerald);font-weight:800;">🧙 03 三大師 12 宮格</a>
+        <a href="#league-trees" style="color:var(--gold);font-weight:800;">🌳 04 六大聯盟天賦實圖</a>
+        <a href="#toolbox">05 47 顆多選／清單</a>
       </div>
     </div>
   </header>
@@ -1577,11 +1578,186 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 04: CLEAN TABBED TOOLBOX (NO MORE LONG SCROLL!)      -->
+    <!-- SECTION 04: ALL 6 LEAGUE MECHANIC SUBTREES (ANNOTATED MAPS)  -->
+    <!-- ============================================================ -->
+    <section id="league-trees" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">04</span>六大聯盟分支輿圖天賦樹（PoE 2 1.0 真實圖＋三階段點法順序）</h2>
+        <p class="sec-sub">1.0 每條聯盟分支皆為獨立點數（24～36 點即可填滿整盤、不需洗點），直接採用 <strong>PoE2DB 1.0 官方節點座標與 GGG 圖示</strong>繪製成三階段實圖（<strong>翠綠 ①前期必搶 → 金黃 ②中期核心 → 天藍 ③終局補滿</strong>），點擊圖片可全螢幕 1:1 放大！</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn purple-tab active" onclick="switchTab('sub', 'sub-abyss', this)">🟣 深淵 Abyss (35點・T0)</button>
+        <button class="tab-btn gold-tab" onclick="switchTab('sub', 'sub-ritual', this)">🟡 祭祀 Ritual (36點・T0)</button>
+        <button class="tab-btn sky-tab" onclick="switchTab('sub', 'sub-delirium', this)">🔵 譫妄 Delirium (31點・T1)</button>
+        <button class="tab-btn" onclick="switchTab('sub', 'sub-breach', this)">🟠 裂痕 Breach (32點)</button>
+        <button class="tab-btn" onclick="switchTab('sub', 'sub-expedition', this)">🟢 探險 Expedition (24點)</button>
+        <button class="tab-btn" onclick="switchTab('sub', 'sub-incursion', this)">🔴 瓦爾神廟 Incursion (36點)</button>
+      </div>
+
+      <!-- SUBTREE 1: ABYSS -->
+      <div class="tab-panel active" data-group="sub" data-panel="sub-abyss">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 深淵（Abyss）輿圖天賦樹・35 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_abyss.webp" decoding="async" alt="PoE 2 1.0 深淵 Abyss 輿圖天賦樹 35 點加點順序實圖">
+          <span class="zoom-hint">🔍 深淵 35 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal" style="margin-top:14px;"><strong>🟣 深淵（35 點）核心思路：</strong>先靠左/右搶滿<strong>坑洞數量（來自地底＋黑暗深淵）</strong>與<strong>遠古褻瀆骨頭（腐敗枯骨）</strong>，並用<strong>詭譎嫌忌＋力量平衡【烏拉曼】</strong>鎖死通貨寶箱與 13D 凝視！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–10 點</span>
+            <div class="step-main"><strong>來自地底 (#2) → 黑暗深淵 (#4) → 詭譎嫌忌 (#6) → 腐敗枯骨 (#8) → 力量平衡 (#10)</strong><span>單圖多 1～5 個坑洞＋遠古骨頭 +25%；多選「力量平衡」必選 <strong>烏拉曼</strong> 專噴通貨寶箱！</span></div>
+            <button class="copy-mini" onclick="copyText('來自地底')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 11–23 點</span>
+            <div class="step-main"><strong>卑劣珍寶 (#12) → 深淵之怒 (#13) → 接近地表 (#15) → 慘白遺物 (#17) → 坑洞之主 (#19) → 蔓延裂縫 (#21) → 暗血血統 (#23)</strong><span>多選「卑劣珍寶」選 <strong>徵兆</strong>（或深淵之眼）；「坑洞之主」選 <strong>+20% 額外 1 深淵</strong>；接近地表讓無盡深淵吃滿換界石詞綴！</span></div>
+            <button class="copy-mini" onclick="copyText('接近地表')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 24–35 點</span>
+            <div class="step-main"><strong>邪穢影響 (#25) → 邪惡軍備 (#27) → 攪動蟲群 (#29) → 無盡戰爭 (#31) → 不死之影 (#33) → 根源祝福 (#35)</strong><span>機體硬了再補 <code>邪穢影響</code>（+100% 深淵/巫妖詞綴），並用 <code>無盡戰爭</code>（50% 鄰圖續佔）無限連刷深淵！</span></div>
+            <button class="copy-mini" onclick="copyText('無盡戰爭')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTREE 2: RITUAL -->
+      <div class="tab-panel" data-group="sub" data-panel="sub-ritual">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 祭祀（Ritual）輿圖天賦樹・36 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_ritual.webp" loading="lazy" alt="PoE 2 1.0 祭祀 Ritual 輿圖天賦樹 36 點加點順序實圖">
+          <span class="zoom-hint">🔍 祭祀 36 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal g-gold" style="margin-top:14px;"><strong>🟡 祭祀（36 點・植物薩滿主場）核心思路：</strong>前 6 點立刻拿<strong>重骰＋半價推遲＋20% 免費重骰</strong>，確保看到 4D～41D 預兆買得起也不漏單；接著直衝<strong>神祕儀式（王后首頁 +10 預兆！）</strong>！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–12 點</span>
+            <div class="step-main"><strong>誘人提案 (#2) → 耐心奉獻 (#4) → 慷慨奉獻 (#6) → 生於影中 (#8) → 來自迷霧 (#10) → 重振活力的獻祭 (#12)</strong><span>多 1 次重骰＋推遲半價＆提早 50% 再現＋20% 白嫖重骰；多選「重振活力的獻祭」必選 <strong>+10% 恩惠之物數量</strong>！</span></div>
+            <button class="copy-mini" onclick="copyText('誘人提案')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 13–24 點</span>
+            <div class="step-main"><strong>旅者之禮 (#14) → 神祕儀式 (#16) → 祈禱和誓約 (#18) → 皇家什一稅 (#20) → 詠唱不絕 (#22) → 無名時刻 (#24)</strong><span><strong>神祕儀式</strong> 8% 出王后的祭祀（首頁直接送 10 預兆＋魔偶！），搭配「旅者之禮」選自己覺得地板技最不煩的祭祀類型（推壓抑的/擴染的）。</span></div>
+            <button class="copy-mini" onclick="copyText('神祕儀式')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 25–36 點</span>
+            <div class="step-main"><strong>幽影集結 (#26) → 皇家氣度 (#28) → 喚出隱匿之物 (#30) → 介於兩界 (#32) → 遠古宿怨 (#34) → 散播黑暗 (#36)</strong><span>補進召喚法陣額外頭目、阿茲莫里魂靈進壇 +25% 貢禮與無名之儀強化收滿 36 點。</span></div>
+            <button class="copy-mini" onclick="copyText('遠古宿怨')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTREE 3: DELIRIUM -->
+      <div class="tab-panel" data-group="sub" data-panel="sub-delirium">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 譫妄（Delirium）輿圖天賦樹・31 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_delirium.webp" loading="lazy" alt="PoE 2 1.0 譫妄 Delirium 輿圖天賦樹 31 點加點順序實圖">
+          <span class="zoom-hint">🔍 譫妄 31 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal" style="margin-top:14px;border-left-color:var(--sky);"><strong>🔵 譫妄（31 點）核心思路：</strong>起手 6 點直衝最外圈<strong>「這是關於我……還是你？」</strong>解鎖 Lv75+ 掉幻像斷片與 3 核心妄想症，再拿迷霧減緩 30%＋破裂之鏡翻倍！⚠️ <strong>「我知道你童年的恐懼…」</strong>會把 20% 情感轉成遠古情感，專賣普通孤立／苦難記得留到最後點！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–10 點</span>
+            <div class="step-main"><strong>無處可藏… (#2) → 你以為你自由了嗎？ (#4) → 這是關於我……還是你？ (#6) → 你不能就這樣醒來。 (#8) → 夢魘重現 (#10)</strong><span>解鎖幻像斷片掉落＋迷霧消散減慢 30%；多選「夢魘重現」日常鋪霧選 <strong>+4 擴散圖</strong>，機體夠硬刷肥切 <strong>+30% 額外譫妄</strong>！</span></div>
+            <button class="copy-mini" onclick="copyText('這是關於我')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 11–21 點</span>
+            <div class="step-main"><strong>你確定要那樣做嗎？ (#12) → 鏡子……鏡子！ (#14) → 我現在看清你的本性了！ (#16) → 這就是你的能耐嗎？！ (#18) → 來吧！面對我！ (#20)</strong><span>破裂之鏡 +50%、額外地圖頭目與增幅碎片 +50%，擊殺傳奇怪暫停迷霧 10 秒！</span></div>
+            <button class="copy-mini" onclick="copyText('鏡子')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 22–31 點</span>
+            <div class="step-main"><strong>你再也嚇不到我了！ (#23) → 這些惡魔是你的了... (#25) → 從我的頭裡滾出去！ (#27) → 我不再孤身一人！ (#29) → 我知道你童年的恐懼… (#31)</strong><span>補進傳奇怪 5% 掉增幅情感（憂鬱/蔑視/怨恨）與惡魔詞綴；遠古液態情感留最後點（或視市價不點）。</span></div>
+            <button class="copy-mini" onclick="copyText('夢魘重現')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTREE 4: BREACH -->
+      <div class="tab-panel" data-group="sub" data-panel="sub-breach">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 裂痕（Breach）輿圖天賦樹・32 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_breach.webp" loading="lazy" alt="PoE 2 1.0 裂痕 Breach 輿圖天賦樹 32 點加點順序實圖">
+          <span class="zoom-hint">🔍 裂痕 32 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal g-gold" style="margin-top:14px;"><strong>🟠 裂痕（32 點）核心思路：</strong>前 4 點唯一真理——直衝<strong>多樣控制（全母胎 +2 點）→ 增長財富（通貨母胎再 +5 點）</strong>，立刻讓你的<a href="poe2_1_0_conquerors_guide.html#genesis" style="font-weight:900;text-decoration:underline;">創生之樹</a>多出 7 點印鈔！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–10 點</span>
+            <div class="step-main"><strong>多樣控制 (#2) → 增長財富 (#4) → 育種計畫 (#6) → 風險時刻 (#8) → 鎖鏈塑形 (#10)</strong><span>創生之樹通貨母胎直接 +7 點！多選「育種計畫」必選 <strong>奢華之胎贈</strong>；「鎖鏈塑形」選 <strong>+15% 裂痕怪群大小</strong>！</span></div>
+            <button class="copy-mini" onclick="copyText('多樣控制')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 11–22 點</span>
+            <div class="step-main"><strong>現實之殤 (#12) → 撕開裂口 (#14) → 精緻設計 (#16) → 瘋狂入侵 (#18) → 血肉之花 (#20) → 枷鎖研習 (#22)</strong><span>不穩定裂痕滿計時後多撐 10 秒＋項鍊母胎 +5 點；擊殺弗倫解鎖創生之樹「攫掌蘭花」與 +50% 族裔輔助！</span></div>
+            <button class="copy-mini" onclick="copyText('增長財富')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 23–32 點</span>
+            <div class="step-main"><strong>腫脹巢穴 (#24) → 激惹巢群 (#26) → 唯一使命 (#28) → 反應性巢種 (#30) → 精髓移轉 (#32)</strong><span>強化裂痕巢穴艾里絲技能（多選「唯一使命」選 <strong>+50% 技能數量</strong>）與 20% 裂痕精髓收滿 32 點。</span></div>
+            <button class="copy-mini" onclick="copyText('育種計畫')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTREE 5: EXPEDITION -->
+      <div class="tab-panel" data-group="sub" data-panel="sub-expedition">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 探險（Expedition）輿圖天賦樹・24 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_expedition.webp" loading="lazy" alt="PoE 2 1.0 探險 Expedition 輿圖天賦樹 24 點加點順序實圖">
+          <span class="zoom-hint">🔍 探險 24 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal" style="margin-top:14px;"><strong>🟢 探險（24 點・最少點數滿盤）核心思路：</strong>探險開局最大瓶頸是探險日誌，前 6 點必搶<strong>「播種（每符文詞 +50% 掉日誌）」＋「好手氣（解鎖法羅賣液態維里西姆）」</strong>！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–10 點</span>
+            <div class="step-main"><strong>穩定開發 (#2) → 播種 (#4) → 好手氣 (#6) → 領土擴張 (#8) → 站穩腳跟 (#10)</strong><span>「穩定開發」前期選 <strong>+1 炸藥</strong>（熟手改遺物）；「領土擴張」選 <strong>+25% 探險機率</strong>（插碑牌改額外遺物）；法羅立刻開賣液態維里西姆！</span></div>
+            <button class="copy-mini" onclick="copyText('播種')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 11–18 點</span>
+            <div class="step-main"><strong>精算投資 (#12) → 戰略優勢 (#14) → 任務繼續 (#16) → 孤注一擲 (#18)</strong><span>「精算投資」選 <strong>每詞 +1% 物品數量</strong>；「戰略優勢」選 <strong>等 50% 怪死即續炸</strong>；「孤注一擲」機體硬了切 <strong>25% 額外 1 符文詞</strong>！</span></div>
+            <button class="copy-mini" onclick="copyText('精算投資')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 19–24 點</span>
+            <div class="step-main"><strong>海洋栽培 (#20) → 直面過往 (#22) → 深埋野心 (#24)</strong><span>「海洋栽培」必選 <strong>沼澤</strong>（吃核心 15% 崇高轉混沌）或 <strong>山地</strong>（+60% 碑牌），再補滿騎士之墓與維里西姆守望！</span></div>
+            <button class="copy-mini" onclick="copyText('海洋栽培')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTREE 6: INCURSION / TEMPLE -->
+      <div class="tab-panel" data-group="sub" data-panel="sub-incursion">
+        <div class="tree-frame" onclick="openLightbox(this.querySelector('img').src, 'PoE 2 1.0 瓦爾神廟（Incursion）輿圖天賦樹・36 點三階段加點順序全圖')">
+          <img src="assets/atlas_1_0/atlas_sub_incursion.webp" loading="lazy" alt="PoE 2 1.0 瓦爾神廟 Incursion 輿圖天賦樹 36 點加點順序實圖">
+          <span class="zoom-hint">🔍 瓦爾神廟 36 點實圖・點擊 1:1 放大</span>
+        </div>
+        <div class="phase-goal" style="margin-top:14px;border-left-color:var(--danger);"><strong>🔴 瓦爾神廟（36 點）核心思路：</strong>前 10 點火速解鎖<strong>超凡進展（房間升階級 4）＋擴充設計（殺建築師多放限制房）</strong>，接著馬上拿<strong>皇家特權（15% 防不穩定）＋帝國財富（15% 複製神廟通貨）</strong>！</div>
+        <div class="step-list">
+          <div class="step-row is-key">
+            <span class="step-range">① 1–12 點</span>
+            <div class="step-main"><strong>訓練和準備 (#2) → 高效動脈 (#4) → 超凡進展 (#6) → 受保護的寶藏 (#8) → 擴充設計 (#10) → 先行者的秘密 (#12)</strong><span>神廟 +1 區域等級、<strong>房間解鎖升至階級 4</strong>、擊敗建築師額外放 1 間限制房間，並開出改造研究所吃生物群系加成！</span></div>
+            <button class="copy-mini" onclick="copyText('超凡進展')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-gold">② 13–24 點</span>
+            <div class="step-main"><strong>皇家特權 (#14) → 血儀法衣 (#16) → 帝國財富 (#18) → 阿茲里的資產 (#20) → 賽匹卡托的機謀 (#22) → 電力中繼器 (#24)</strong><span>15% 防止限制房崩解、寶庫必掉獻祭法衣、<strong>神廟通貨 15% 雙倍複製</strong>；多選「阿茲里的資產」穩賺選 <strong>神廟通貨</strong>！</span></div>
+            <button class="copy-mini" onclick="copyText('帝國財富')">📋 複製名</button>
+          </div>
+          <div class="step-row">
+            <span class="step-range r-sky">③ 25–36 點</span>
+            <div class="step-main"><strong>竊取的權威 (#26) → 失落的建築師 (#28) → 獻給女王的祭品 (#30) → 巡邏軍團 (#32) → 忠誠大門守衛 (#34) → 軍事增援 (#36)</strong><span>補滿 +35% 聖徽、善堤比聖徽，以及瓦爾烽塔額外傳奇怪與精髓詞綴收滿 36 點。</span></div>
+            <button class="copy-mini" onclick="copyText('皇家特權')">📋 複製名</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 05: CLEAN TABBED TOOLBOX (NO MORE LONG SCROLL!)      -->
     <!-- ============================================================ -->
     <section id="toolbox" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num">04</span>進階速查百寶箱（需要時再點分頁看）</h2>
+        <h2 class="sec-title"><span class="sec-num">05</span>進階速查百寶箱（需要時再點分頁看）</h2>
         <p class="sec-sub">把多選天賦、六大聯盟樹與勾選清單整理成 3 個分頁，畫面乾淨不眼花。</p>
       </div>
 
@@ -1866,7 +2042,7 @@
     </section>
 
     <footer class="source-foot">
-      <span>資料查證來源：PoE2DB 1.0 官方 `atlas_tw.json` 81 節點・Maxroll 1.0 Atlas Guide・Mobalytics 1.0 Endgame Atlas Guide</span>
+      <span>資料查證來源：PoE2DB 1.0 官方 <code>atlas_tw.json</code>（核心 81 節點＋六大聯盟樹全 194 節點）・Maxroll 1.0 Atlas Guide・Mobalytics / ConquestCapped / Metabot 1.0 實測順序（2026/12/31 更新）</span>
       <span>PoE 2 1.0 瓦爾克拉斯征服者個人攻略站</span>
     </footer>
   </main>
