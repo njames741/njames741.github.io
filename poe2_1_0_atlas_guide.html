@@ -521,6 +521,9 @@
       border-color: var(--danger-border);
       background: color-mix(in srgb, var(--danger-soft) 55%, var(--bg-card));
     }
+    .step-row.no-icon {
+      grid-template-columns: 106px 1fr;
+    }
     .step-range {
       font-family: var(--font-mono);
       font-size: 12.6px;
@@ -537,8 +540,9 @@
     .step-range.r-purple { color: var(--purple); background: var(--purple-soft); border-color: var(--purple-border); }
     .step-range.r-danger { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
     .step-row img { width: 44px; height: 44px; object-fit: contain; }
-    .step-main strong { display: block; font-size: 14.8px; color: var(--text); }
-    .step-main span { display: block; font-size: 13.3px; color: var(--text-2); margin-top: 2px; }
+    .step-main > strong { display: block; font-size: 14.8px; color: var(--text); }
+    .step-main > span { display: block; font-size: 13.3px; color: var(--text-2); margin-top: 2px; }
+    .step-main span strong { display: inline; color: var(--text); }
     .copy-mini {
       font-family: var(--font-sans);
       font-size: 11.8px;
@@ -856,6 +860,7 @@
       .hero { padding: 20px 16px; }
       .beam-strip { grid-template-columns: 1fr; }
       .step-row { grid-template-columns: 64px 38px 1fr; }
+      .step-row.no-icon { grid-template-columns: 86px 1fr; }
       .step-row .copy-mini { grid-column: 1 / -1; justify-self: start; }
     }
   </style>
@@ -1603,20 +1608,17 @@
         </div>
         <div class="phase-goal" style="margin-top:14px;"><strong>🟣 深淵（35 點）核心思路：</strong>先靠左/右搶滿<strong>坑洞數量（來自地底＋黑暗深淵）</strong>與<strong>遠古褻瀆骨頭（腐敗枯骨）</strong>，並用<strong>詭譎嫌忌＋力量平衡【烏拉曼】</strong>鎖死通貨寶箱與 13D 凝視！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–10 點</span>
             <div class="step-main"><strong>來自地底 (#2) → 黑暗深淵 (#4) → 詭譎嫌忌 (#6) → 腐敗枯骨 (#8) → 力量平衡 (#10)</strong><span>單圖多 1～5 個坑洞＋遠古骨頭 +25%；多選「力量平衡」必選 <strong>烏拉曼</strong> 專噴通貨寶箱！</span></div>
-            <button class="copy-mini" onclick="copyText('來自地底')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 11–23 點</span>
             <div class="step-main"><strong>卑劣珍寶 (#12) → 深淵之怒 (#13) → 接近地表 (#15) → 慘白遺物 (#17) → 坑洞之主 (#19) → 蔓延裂縫 (#21) → 暗血血統 (#23)</strong><span>多選「卑劣珍寶」選 <strong>徵兆</strong>（或深淵之眼）；「坑洞之主」選 <strong>+20% 額外 1 深淵</strong>；接近地表讓無盡深淵吃滿換界石詞綴！</span></div>
-            <button class="copy-mini" onclick="copyText('接近地表')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 24–35 點</span>
             <div class="step-main"><strong>邪穢影響 (#25) → 邪惡軍備 (#27) → 攪動蟲群 (#29) → 無盡戰爭 (#31) → 不死之影 (#33) → 根源祝福 (#35)</strong><span>機體硬了再補 <code>邪穢影響</code>（+100% 深淵/巫妖詞綴），並用 <code>無盡戰爭</code>（50% 鄰圖續佔）無限連刷深淵！</span></div>
-            <button class="copy-mini" onclick="copyText('無盡戰爭')">📋 複製名</button>
           </div>
         </div>
       </div>
@@ -1629,20 +1631,17 @@
         </div>
         <div class="phase-goal g-gold" style="margin-top:14px;"><strong>🟡 祭祀（36 點・植物薩滿主場）核心思路：</strong>前 6 點立刻拿<strong>重骰＋半價推遲＋20% 免費重骰</strong>，確保看到 4D～41D 預兆買得起也不漏單；接著直衝<strong>神祕儀式（王后首頁 +10 預兆！）</strong>！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–12 點</span>
             <div class="step-main"><strong>誘人提案 (#2) → 耐心奉獻 (#4) → 慷慨奉獻 (#6) → 生於影中 (#8) → 來自迷霧 (#10) → 重振活力的獻祭 (#12)</strong><span>多 1 次重骰＋推遲半價＆提早 50% 再現＋20% 白嫖重骰；多選「重振活力的獻祭」必選 <strong>+10% 恩惠之物數量</strong>！</span></div>
-            <button class="copy-mini" onclick="copyText('誘人提案')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 13–24 點</span>
             <div class="step-main"><strong>旅者之禮 (#14) → 神祕儀式 (#16) → 祈禱和誓約 (#18) → 皇家什一稅 (#20) → 詠唱不絕 (#22) → 無名時刻 (#24)</strong><span><strong>神祕儀式</strong> 8% 出王后的祭祀（首頁直接送 10 預兆＋魔偶！），搭配「旅者之禮」選自己覺得地板技最不煩的祭祀類型（推壓抑的/擴染的）。</span></div>
-            <button class="copy-mini" onclick="copyText('神祕儀式')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 25–36 點</span>
             <div class="step-main"><strong>幽影集結 (#26) → 皇家氣度 (#28) → 喚出隱匿之物 (#30) → 介於兩界 (#32) → 遠古宿怨 (#34) → 散播黑暗 (#36)</strong><span>補進召喚法陣額外頭目、阿茲莫里魂靈進壇 +25% 貢禮與無名之儀強化收滿 36 點。</span></div>
-            <button class="copy-mini" onclick="copyText('遠古宿怨')">📋 複製名</button>
           </div>
         </div>
       </div>
@@ -1655,20 +1654,17 @@
         </div>
         <div class="phase-goal" style="margin-top:14px;border-left-color:var(--sky);"><strong>🔵 譫妄（31 點）核心思路：</strong>起手 6 點直衝最外圈<strong>「這是關於我……還是你？」</strong>解鎖 Lv75+ 掉幻像斷片與 3 核心妄想症，再拿迷霧減緩 30%＋破裂之鏡翻倍！⚠️ <strong>「我知道你童年的恐懼…」</strong>會把 20% 情感轉成遠古情感，專賣普通孤立／苦難記得留到最後點！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–10 點</span>
             <div class="step-main"><strong>無處可藏… (#2) → 你以為你自由了嗎？ (#4) → 這是關於我……還是你？ (#6) → 你不能就這樣醒來。 (#8) → 夢魘重現 (#10)</strong><span>解鎖幻像斷片掉落＋迷霧消散減慢 30%；多選「夢魘重現」日常鋪霧選 <strong>+4 擴散圖</strong>，機體夠硬刷肥切 <strong>+30% 額外譫妄</strong>！</span></div>
-            <button class="copy-mini" onclick="copyText('這是關於我')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 11–21 點</span>
             <div class="step-main"><strong>你確定要那樣做嗎？ (#12) → 鏡子……鏡子！ (#14) → 我現在看清你的本性了！ (#16) → 這就是你的能耐嗎？！ (#18) → 來吧！面對我！ (#20)</strong><span>破裂之鏡 +50%、額外地圖頭目與增幅碎片 +50%，擊殺傳奇怪暫停迷霧 10 秒！</span></div>
-            <button class="copy-mini" onclick="copyText('鏡子')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 22–31 點</span>
             <div class="step-main"><strong>你再也嚇不到我了！ (#23) → 這些惡魔是你的了... (#25) → 從我的頭裡滾出去！ (#27) → 我不再孤身一人！ (#29) → 我知道你童年的恐懼… (#31)</strong><span>補進傳奇怪 5% 掉增幅情感（憂鬱/蔑視/怨恨）與惡魔詞綴；遠古液態情感留最後點（或視市價不點）。</span></div>
-            <button class="copy-mini" onclick="copyText('夢魘重現')">📋 複製名</button>
           </div>
         </div>
       </div>
@@ -1681,20 +1677,17 @@
         </div>
         <div class="phase-goal g-gold" style="margin-top:14px;"><strong>🟠 裂痕（32 點）核心思路：</strong>前 4 點唯一真理——直衝<strong>多樣控制（全母胎 +2 點）→ 增長財富（通貨母胎再 +5 點）</strong>，立刻讓你的<a href="poe2_1_0_conquerors_guide.html#genesis" style="font-weight:900;text-decoration:underline;">創生之樹</a>多出 7 點印鈔！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–10 點</span>
             <div class="step-main"><strong>多樣控制 (#2) → 增長財富 (#4) → 育種計畫 (#6) → 風險時刻 (#8) → 鎖鏈塑形 (#10)</strong><span>創生之樹通貨母胎直接 +7 點！多選「育種計畫」必選 <strong>奢華之胎贈</strong>；「鎖鏈塑形」選 <strong>+15% 裂痕怪群大小</strong>！</span></div>
-            <button class="copy-mini" onclick="copyText('多樣控制')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 11–22 點</span>
             <div class="step-main"><strong>現實之殤 (#12) → 撕開裂口 (#14) → 精緻設計 (#16) → 瘋狂入侵 (#18) → 血肉之花 (#20) → 枷鎖研習 (#22)</strong><span>不穩定裂痕滿計時後多撐 10 秒＋項鍊母胎 +5 點；擊殺弗倫解鎖創生之樹「攫掌蘭花」與 +50% 族裔輔助！</span></div>
-            <button class="copy-mini" onclick="copyText('增長財富')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 23–32 點</span>
             <div class="step-main"><strong>腫脹巢穴 (#24) → 激惹巢群 (#26) → 唯一使命 (#28) → 反應性巢種 (#30) → 精髓移轉 (#32)</strong><span>強化裂痕巢穴艾里絲技能（多選「唯一使命」選 <strong>+50% 技能數量</strong>）與 20% 裂痕精髓收滿 32 點。</span></div>
-            <button class="copy-mini" onclick="copyText('育種計畫')">📋 複製名</button>
           </div>
         </div>
       </div>
@@ -1707,20 +1700,17 @@
         </div>
         <div class="phase-goal" style="margin-top:14px;"><strong>🟢 探險（24 點・最少點數滿盤）核心思路：</strong>探險開局最大瓶頸是探險日誌，前 6 點必搶<strong>「播種（每符文詞 +50% 掉日誌）」＋「好手氣（解鎖法羅賣液態維里西姆）」</strong>！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–10 點</span>
             <div class="step-main"><strong>穩定開發 (#2) → 播種 (#4) → 好手氣 (#6) → 領土擴張 (#8) → 站穩腳跟 (#10)</strong><span>「穩定開發」前期選 <strong>+1 炸藥</strong>（熟手改遺物）；「領土擴張」選 <strong>+25% 探險機率</strong>（插碑牌改額外遺物）；法羅立刻開賣液態維里西姆！</span></div>
-            <button class="copy-mini" onclick="copyText('播種')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 11–18 點</span>
             <div class="step-main"><strong>精算投資 (#12) → 戰略優勢 (#14) → 任務繼續 (#16) → 孤注一擲 (#18)</strong><span>「精算投資」選 <strong>每詞 +1% 物品數量</strong>；「戰略優勢」選 <strong>等 50% 怪死即續炸</strong>；「孤注一擲」機體硬了切 <strong>25% 額外 1 符文詞</strong>！</span></div>
-            <button class="copy-mini" onclick="copyText('精算投資')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 19–24 點</span>
             <div class="step-main"><strong>海洋栽培 (#20) → 直面過往 (#22) → 深埋野心 (#24)</strong><span>「海洋栽培」必選 <strong>沼澤</strong>（吃核心 15% 崇高轉混沌）或 <strong>山地</strong>（+60% 碑牌），再補滿騎士之墓與維里西姆守望！</span></div>
-            <button class="copy-mini" onclick="copyText('海洋栽培')">📋 複製名</button>
           </div>
         </div>
       </div>
@@ -1733,20 +1723,17 @@
         </div>
         <div class="phase-goal" style="margin-top:14px;border-left-color:var(--danger);"><strong>🔴 瓦爾神廟（36 點）核心思路：</strong>前 10 點火速解鎖<strong>超凡進展（房間升階級 4）＋擴充設計（殺建築師多放限制房）</strong>，接著馬上拿<strong>皇家特權（15% 防不穩定）＋帝國財富（15% 複製神廟通貨）</strong>！</div>
         <div class="step-list">
-          <div class="step-row is-key">
+          <div class="step-row no-icon is-key">
             <span class="step-range">① 1–12 點</span>
             <div class="step-main"><strong>訓練和準備 (#2) → 高效動脈 (#4) → 超凡進展 (#6) → 受保護的寶藏 (#8) → 擴充設計 (#10) → 先行者的秘密 (#12)</strong><span>神廟 +1 區域等級、<strong>房間解鎖升至階級 4</strong>、擊敗建築師額外放 1 間限制房間，並開出改造研究所吃生物群系加成！</span></div>
-            <button class="copy-mini" onclick="copyText('超凡進展')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-gold">② 13–24 點</span>
             <div class="step-main"><strong>皇家特權 (#14) → 血儀法衣 (#16) → 帝國財富 (#18) → 阿茲里的資產 (#20) → 賽匹卡托的機謀 (#22) → 電力中繼器 (#24)</strong><span>15% 防止限制房崩解、寶庫必掉獻祭法衣、<strong>神廟通貨 15% 雙倍複製</strong>；多選「阿茲里的資產」穩賺選 <strong>神廟通貨</strong>！</span></div>
-            <button class="copy-mini" onclick="copyText('帝國財富')">📋 複製名</button>
           </div>
-          <div class="step-row">
+          <div class="step-row no-icon">
             <span class="step-range r-sky">③ 25–36 點</span>
             <div class="step-main"><strong>竊取的權威 (#26) → 失落的建築師 (#28) → 獻給女王的祭品 (#30) → 巡邏軍團 (#32) → 忠誠大門守衛 (#34) → 軍事增援 (#36)</strong><span>補滿 +35% 聖徽、善堤比聖徽，以及瓦爾烽塔額外傳奇怪與精髓詞綴收滿 36 點。</span></div>
-            <button class="copy-mini" onclick="copyText('皇家特權')">📋 複製名</button>
           </div>
         </div>
       </div>
