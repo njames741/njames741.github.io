@@ -575,8 +575,137 @@
     table.poe-table tr:last-child td { border-bottom: none; }
     table.poe-table tr:hover td { background: color-mix(in srgb, var(--bg-soft) 45%, transparent); }
 
-    /* Masters & Leagues */
+    /* Masters 4x3 Grid & Leagues */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .master-preset-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .master-preset-label { font-size: 12.6px; font-weight: 800; color: var(--text-mute); margin-right: 4px; }
+    .preset-btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .preset-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+      box-shadow: 0 0 0 1px var(--emerald-border);
+    }
+    .master-preset-note {
+      width: 100%;
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+    .master-board {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tier-row {
+      display: grid;
+      grid-template-columns: 74px repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .tier-tag {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 13.5px;
+    }
+    .tier-tag small { font-size: 10.8px; font-weight: 700; color: var(--text-mute); margin-top: 2px; line-height: 1.25; }
+    .tier-row.is-t4 .tier-tag { border-color: var(--purple-border); color: var(--purple); background: var(--purple-soft); }
+    .m-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .m-cell.is-pick {
+      background: linear-gradient(155deg, color-mix(in srgb, var(--emerald-soft) 90%, var(--bg-card)), var(--bg-card));
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px var(--emerald-border), 0 8px 20px rgba(52, 211, 153, 0.12);
+    }
+    .m-cell.is-dim { opacity: 0.68; }
+    .m-cell.is-dim:hover { opacity: 0.96; border-color: var(--border-strong); }
+    .m-cell-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .m-cell-head img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: #080c0b;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .m-cell.is-pick .m-cell-head img { border-color: var(--emerald); box-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
+    .m-cell-title { min-width: 0; flex: 1; }
+    .m-cell-title strong { display: block; font-size: 14.2px; color: var(--text); line-height: 1.25; }
+    .m-cell-title code { font-size: 11px; padding: 1px 5px; margin-top: 2px; display: inline-block; color: var(--text-mute); }
+    .m-pick-pill {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #062117;
+    }
+    .m-cell.is-pick .m-pick-pill { display: inline-flex; }
+    .m-cell-stat {
+      font-size: 12.6px;
+      color: var(--text-2);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .m-cell-tip {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: auto;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+    .m-cell.is-warn .m-cell-tip { color: var(--danger); }
     .master-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -720,6 +849,8 @@
     @media (max-width: 920px) {
       .rule-strip, .flow-grid, .drawer-grid, .grid-3 { grid-template-columns: 1fr; }
       .beam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tier-row { grid-template-columns: 1fr; }
+      .tier-tag { flex-direction: row; gap: 8px; justify-content: flex-start; padding: 6px 12px; }
     }
     @media (max-width: 640px) {
       .hero { padding: 20px 16px; }
@@ -755,7 +886,8 @@
         <a href="#my-next-10" style="color:#fb7185;font-weight:800;">🎯 目前 45→55 補點實機圖</a>
         <a href="#order">01 四步驟開圖</a>
         <a href="#atlas-tree">02 兩張大字天賦圖（75 點）</a>
-        <a href="#toolbox">03 全部 47 顆多選天賦／最賺機制／三大師</a>
+        <a href="#masters" style="color:var(--emerald);font-weight:800;">🧙 03 希爾妲／多里亞尼 12 宮格</a>
+        <a href="#toolbox">04 47 顆多選天賦／最賺機制</a>
       </div>
     </div>
   </header>
@@ -1111,18 +1243,351 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- SECTION 03: CLEAN TABBED TOOLBOX (NO MORE LONG SCROLL!)      -->
+    <!-- SECTION 03: ATLAS MASTERS 4x3 (12-GRID) COMPLETE GUIDE       -->
+    <!-- ============================================================ -->
+    <section id="masters" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">03</span>三大輿圖大師「十二宮格」天賦全解（希爾妲・多里亞尼・賈多）</h2>
+        <p class="sec-sub">收錄 PoE2DB 1.0 全部 <strong>36 顆官方繁中節點＋實機圖示</strong>。點下方情境按鈕即可直接高亮「該點哪 4 格（或九宮格階段 3 格）」！</p>
+      </div>
+
+      <div class="rule-strip" style="margin-bottom:18px;">
+        <div class="rule-pill" style="border-color:var(--emerald-border);">
+          <strong style="color:var(--emerald);">① 可以隨時「免費」洗點＆切換大師！</strong>
+          <span><strong>完全不用金幣、不用後悔石！</strong>每次開圖前在地圖儀／大師介面直接改點、換人，零成本隨便試。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--gold-border);">
+          <strong style="color:var(--gold);">② 為什麼看到九宮格？滿盤是 4×3＝12 格</strong>
+          <span>解完前 3 個大師任務只開 T1–T3 就是 <strong>3×3 九宮格（拿 3 點）</strong>；解完第 4 階段會多開最下面 T4 列變成 <strong>4×3 十二宮格（滿 4 點）</strong>。</span>
+        </div>
+        <div class="rule-pill" style="border-color:var(--sky-border);">
+          <strong style="color:var(--sky);">③ 關鍵規則：可以「同一列複選」！</strong>
+          <span>沒規定每列只能點 1 格！只要該列已解鎖，4 點可自由複選同列（例如希爾妲 T1 同時點 <code>繁殖季節＋強悍獵物</code>）。</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('master', 'm-hilda', this)">🏹 希爾妲的狩獵（Hilda・12 格）</button>
+        <button class="tab-btn sky-tab" onclick="switchTab('master', 'm-doryani', this)">⚗️ 多里亞尼的科學（Doryani・12 格）</button>
+        <button class="tab-btn gold-tab" onclick="switchTab('master', 'm-jado', this)">🗡️ 賈多的諜報技術（Jado・12 格）</button>
+      </div>
+
+      <!-- MASTER 1: HILDA -->
+      <div class="tab-panel active" data-group="master" data-panel="m-hilda">
+        <div class="master-preset-bar" data-board="hilda">
+          <span class="master-preset-label">一鍵高亮推薦點法：</span>
+          <button class="preset-btn active" onclick="applyMasterPreset('hilda', ['h1','h2','h8','h12'], '<strong>滿 4 點通用最強（刷肥＋混搭碑牌）：</strong>T1 同列複選「繁殖季節＋強悍獵物」配 T3「遠古銘文」（3 種不同碑牌 +24% 效果！）＋ T4「宣示領地」（45% 雙倍保險箱／精髓）。', this)">🔥 滿 4 點通用（推薦）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('hilda', ['h1','h2','h8'], '<strong>剛開九宮格（只有 3 點）：</strong>先點 T1「繁殖季節＋強悍獵物」配 T3「遠古銘文」，等打完第 4 隻巨獸拿到第 4 點再補 T4 宣示領地或耐心圍獵。', this)">📐 九宮格階段（3 點）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('hilda', ['h1','h2','h8','h10'], '<strong>👑 頭目狂刷流（機體硬推薦）：</strong>把 T4 換成「耐心圍獵」，稀有怪 25% 機率變隨機地圖頭目，打寶超爽（盛怒薩滿硬扛完全不怕）。', this)">👑 頭目狂刷流（4 點）</button>
+          <div class="master-preset-note" id="note-hilda"><strong>滿 4 點通用最強（刷肥＋混搭碑牌）：</strong>T1 同列複選「繁殖季節＋強悍獵物」配 T3「遠古銘文」（3 種不同碑牌 +24% 效果！）＋ T4「宣示領地」（45% 雙倍保險箱／精髓）。</div>
+        </div>
+
+        <div class="master-board" id="board-hilda">
+          <div class="tier-row">
+            <div class="tier-tag">T1<small>第 1 隻巨獸</small></div>
+            <div class="m-cell is-pick" data-id="h1">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone1.webp" decoding="async" alt="繁殖季節"><div class="m-cell-title"><strong>繁殖季節</strong><code>Breeding Season</code></div></div>
+              <p class="m-cell-stat">增加 15% 稀有怪物；增加 25% 稀有怪物的怪物詞綴機率。</p>
+              <div class="m-cell-tip">★ 核心必點：免費拉滿稀有怪密度與掉落</div>
+            </div>
+            <div class="m-cell is-pick" data-id="h2">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone2.webp" decoding="async" alt="強悍獵物"><div class="m-cell-title"><strong>強悍獵物</strong><code>Mighty Prey</code></div></div>
+              <p class="m-cell-stat">有 25% 機率將地圖頭目升級為強大地圖頭目。</p>
+              <div class="m-cell-tip">★ 爬階＆續圖神技：強大頭目高機率掉高階換界石</div>
+            </div>
+            <div class="m-cell is-dim" data-id="h3">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone3.webp" decoding="async" alt="瘡痍之地"><div class="m-cell-title"><strong>瘡痍之地</strong><code>Contagious Carrion</code></div></div>
+              <p class="m-cell-stat">精髓有 25% 機率於精髓怪物被擊殺時轉移至一名隨機傳奇怪物。</p>
+              <div class="m-cell-tip">專精精髓流才點，一般刷圖跳過</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T2<small>第 2 隻巨獸</small></div>
+            <div class="m-cell is-dim" data-id="h4">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone4.webp" decoding="async" alt="危險獵局"><div class="m-cell-title"><strong>危險獵局</strong><code>Dangerous Game</code></div></div>
+              <p class="m-cell-stat">盜賊流亡者有 20% 機率逃亡至鄰近地圖並升級其裝備。</p>
+              <div class="m-cell-tip">流亡者專精才用，一般不點</div>
+            </div>
+            <div class="m-cell is-dim" data-id="h5">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone5.webp" decoding="async" alt="噬魂者"><div class="m-cell-title"><strong>噬魂者</strong><code>Soul Eaters</code></div></div>
+              <p class="m-cell-stat">區域中被擊殺的怪物每有 100 強度，地圖頭目即增加 2% 效用。</p>
+              <div class="m-cell-tip">全圖清完最後打王流可選，會大幅強化王</div>
+            </div>
+            <div class="m-cell is-dim" data-id="h6">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone6.webp" decoding="async" alt="魔幻之志"><div class="m-cell-title"><strong>魔幻之志</strong><code>Will of the Draíocht</code></div></div>
+              <p class="m-cell-stat">阿茲莫里魂靈無法附身稀有怪物（強迫只附身傳奇／頭目）。</p>
+              <div class="m-cell-tip">特定魂靈流搭配用，平常不點</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T3<small>第 3 隻巨獸</small></div>
+            <div class="m-cell is-dim" data-id="h7">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone7.webp" decoding="async" alt="靈魂呼喚"><div class="m-cell-title"><strong>靈魂呼喚</strong><code>Call of the Spirits</code></div></div>
+              <p class="m-cell-stat">被附身的傳奇怪物有 0.5% 機率會於死亡時釋放魂靈。</p>
+              <div class="m-cell-tip">機率極低，跳過</div>
+            </div>
+            <div class="m-cell is-pick" data-id="h8">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone8.webp" decoding="async" alt="遠古銘文"><div class="m-cell-title"><strong>遠古銘文</strong><code>Ancient Inscriptions</code></div></div>
+              <p class="m-cell-stat">地圖區域每被一種碑牌影響，即增加 8% 碑牌的固定詞綴效果。</p>
+              <div class="m-cell-tip">★ 必點：放 3 種不同碑牌直接白嫖 +24% 效果！</div>
+            </div>
+            <div class="m-cell is-dim" data-id="h9">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone9.webp" decoding="async" alt="致命適應"><div class="m-cell-title"><strong>致命適應</strong><code>Lethal Adaptation</code></div></div>
+              <p class="m-cell-stat">增加 40% 擁有詞綴的傳奇怪物效用。</p>
+              <div class="m-cell-tip">配「耐心圍獵／頭目流」才考慮</div>
+            </div>
+          </div>
+
+          <div class="tier-row is-t4">
+            <div class="tier-tag">T4<small>第 4 隻巨獸解鎖</small></div>
+            <div class="m-cell is-dim" data-id="h10">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone10.webp" decoding="async" alt="耐心圍獵"><div class="m-cell-title"><strong>耐心圍獵</strong><code>Patient Battue</code></div></div>
+              <p class="m-cell-stat">稀有怪物有 25% 機率被隨機地圖頭目取代；3 名額外稀有怪有 5% 機率變隨機地圖頭目。</p>
+              <div class="m-cell-tip">★ 頭目狂刷流首選：滿圖地圖王超肥！</div>
+            </div>
+            <div class="m-cell is-dim" data-id="h11">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone11.webp" decoding="async" alt="開膛剝皮"><div class="m-cell-title"><strong>開膛剝皮</strong><code>Gutting and Skinning</code></div></div>
+              <p class="m-cell-stat">巔峰頭目可搜屍並有 5% 機率額外掉 1 件傳奇；傳奇怪物 1% 機率額外掉傳奇。</p>
+              <div class="m-cell-tip">機率偏低，不如宣示領地或耐心圍獵</div>
+            </div>
+            <div class="m-cell is-pick" data-id="h12">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_hildakeystone12.webp" decoding="async" alt="宣示領地"><div class="m-cell-title"><strong>宣示領地</strong><code>Claimed Territories</code></div></div>
+              <p class="m-cell-stat">「領主影響」和「領主界域」輿圖天賦有 45% 機率新增兩倍的內容。</p>
+              <div class="m-cell-tip">★ 最穩收益：45% 機率直接雙倍保險箱與精髓！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MASTER 2: DORYANI -->
+      <div class="tab-panel" data-group="master" data-panel="m-doryani">
+        <div class="master-preset-bar" data-board="doryani">
+          <span class="master-preset-label">一鍵高亮推薦點法：</span>
+          <button class="preset-btn active" onclick="applyMasterPreset('doryani', ['d1','d3','d5','d9'], '<strong>🛡️ 推圖＆防暴斃萬用（4 點推薦）：</strong>T1 同列複選「血肉縫補（+1 復活）＋演化壓力」＋ T2「解除安全鎖（+1 圖等神技！）」＋ T3「隱藏規律（10% 揭露鄰圖找城塞）」。打族長／女族長大廳與封印寶庫必開這組！', this)">🛡️ 穩推＋防死萬用（推薦）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('doryani', ['d3','d4','d5','d9'], '<strong>🔥 盛怒薩滿極硬純刷肥（4 點）：</strong>機體不怕死時把「血肉縫補」換成 T2「進階校準」（換界石前綴或後綴 +25% 更多效果），把高詞 T15–T16 收益榨乾！', this)">🔥 極硬機體純刷肥（4 點）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('doryani', ['d1','d5','d9'], '<strong>📐 九宮格階段（只有 3 點）：</strong>T1「血肉縫補」（若完全不死改「演化壓力」）＋ T2「解除安全鎖（+1 圖等必點！）」＋ T3「隱藏規律」。', this)">📐 九宮格階段（3 點）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('doryani', ['d3','d5','d9','d12'], '<strong>💀 巔峰王賭傳奇＋找城塞（⚠️ 禁復活）：</strong>點出 T4「蛇首」讓強大頭目 5% 揭露城塞、巔峰王 25% 多掉 1 傳奇，但會<strong>禁止巔峰王戰復活</strong>，打完記得切回來！', this)">💀 找城塞／賭王傳奇</button>
+          <div class="master-preset-note" id="note-doryani"><strong>🛡️ 推圖＆防暴斃萬用（4 點推薦）：</strong>T1 同列複選「血肉縫補（+1 復活）＋演化壓力」＋ T2「解除安全鎖（+1 圖等神技！）」＋ T3「隱藏規律（10% 揭露鄰圖找城塞）」。打族長／女族長大廳與封印寶庫必開這組！</div>
+        </div>
+
+        <div class="master-board" id="board-doryani">
+          <div class="tier-row">
+            <div class="tier-tag">T1<small>第 1 個腐化聖域</small></div>
+            <div class="m-cell is-pick" data-id="d1">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone1.webp" decoding="async" alt="血肉縫補"><div class="m-cell-title"><strong>血肉縫補</strong><code>Stitch the Flesh</code></div></div>
+              <p class="m-cell-stat">你的地圖擁有額外一次復活，最多 6 次。</p>
+              <div class="m-cell-tip">★ 保命神點：打大廳／寶庫等「死即失敗圖」必開！</div>
+            </div>
+            <div class="m-cell is-dim" data-id="d2">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone2.webp" decoding="async" alt="古代腐化"><div class="m-cell-title"><strong>古代腐化</strong><code>Archaic Corruption</code></div></div>
+              <p class="m-cell-stat">腐化精髓時有 13% 機率額外汙染一次；從精髓釋放的怪物會被汙染。</p>
+              <div class="m-cell-tip">純瓦精髓農法才點</div>
+            </div>
+            <div class="m-cell is-pick" data-id="d3">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone3.webp" decoding="async" alt="演化壓力"><div class="m-cell-title"><strong>演化壓力</strong><code>Evolutionary Pressure</code></div></div>
+              <p class="m-cell-stat">地圖每有 1 條固定詞綴：+1% 怪物物品稀有度、+2% 怪物效用、+3% 稀有怪詞綴。</p>
+              <div class="m-cell-tip">★ 刷肥核心：6 詞滿圖直接白嫖大量效用與稀有度！</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T2<small>第 2 階段解鎖</small></div>
+            <div class="m-cell is-dim" data-id="d4">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone4.webp" decoding="async" alt="進階校準"><div class="m-cell-title"><strong>進階校準</strong><code>Improved Calibration</code></div></div>
+              <p class="m-cell-stat">開啟地圖時，換界石對前綴有 25% 更多效果，或對後綴有 25% 更多效果。</p>
+              <div class="m-cell-tip">★ 極硬機體刷肥神點：大幅放大換界石收益</div>
+            </div>
+            <div class="m-cell is-pick" data-id="d5">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone5.webp" decoding="async" alt="解除安全鎖"><div class="m-cell-title"><strong>解除安全鎖</strong><code>Disengaged Safeties</code></div></div>
+              <p class="m-cell-stat">地圖區域被照耀（區域等級直接 +1！）。</p>
+              <div class="m-cell-tip">★ 全遊戲最必點神技：白嫖直刷 80–82 等高物等圖！</div>
+            </div>
+            <div class="m-cell is-dim" data-id="d6">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone6.webp" decoding="async" alt="謹慎採購"><div class="m-cell-title"><strong>謹慎採購</strong><code>Careful Procurement</code></div></div>
+              <p class="m-cell-stat">魔法怪物群有 35% 機率擁有一條額外詞綴。</p>
+              <div class="m-cell-tip">收益不如 T2 另外兩顆，跳過</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T3<small>第 3 階段解鎖</small></div>
+            <div class="m-cell is-dim" data-id="d7">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone7.webp" decoding="async" alt="不穩定連結"><div class="m-cell-title"><strong>不穩定連結</strong><code>Volatile Connection</code></div></div>
+              <p class="m-cell-stat">區域有 15% 機率被淨化或汙染。</p>
+              <div class="m-cell-tip">想多打淨化／汙染圖可選，但不夠穩定</div>
+            </div>
+            <div class="m-cell is-dim" data-id="d8">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone8.webp" decoding="async" alt="機械守衛"><div class="m-cell-title"><strong>機械守衛</strong><code>Mechanical Guardians</code></div></div>
+              <p class="m-cell-stat">非傳奇保險箱由休眠稀有創造物看守，保險箱每有 1 條詞綴 +2% 物品數量。</p>
+              <div class="m-cell-tip">純保險箱流才點（保險箱流通常直接改掛賈多）</div>
+            </div>
+            <div class="m-cell is-pick" data-id="d9">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone9.webp" decoding="async" alt="隱藏規律"><div class="m-cell-title"><strong>隱藏規律</strong><code>Hidden Patterns</code></div></div>
+              <p class="m-cell-stat">完成地圖時有 10% 機率額外解鎖周遭一張地圖。</p>
+              <div class="m-cell-tip">★ 開霧推圖首選：極速翻開迷霧找城塞與大廳！</div>
+            </div>
+          </div>
+
+          <div class="tier-row is-t4">
+            <div class="tier-tag">T4<small>第 4 階段解鎖</small></div>
+            <div class="m-cell is-dim" data-id="d10">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone10.webp" decoding="async" alt="截流攔河"><div class="m-cell-title"><strong>截流攔河</strong><code>Dam the River</code></div></div>
+              <p class="m-cell-stat">阿茲莫里魂靈可影響稀有怪，但僅於滿強化時附身，且擊殺附身稀有怪強度加倍。</p>
+              <div class="m-cell-tip">魂靈專精用，平常不點</div>
+            </div>
+            <div class="m-cell is-dim" data-id="d11">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone11.webp" decoding="async" alt="偉大遺跡"><div class="m-cell-title"><strong>偉大遺跡</strong><code>Remnants of Greatness</code></div></div>
+              <p class="m-cell-stat">地圖頭目有 20% 機率看守先行者改造器，可更改周遭一片地圖的生物群系。</p>
+              <div class="m-cell-tip">想手動洗沼澤（崇高轉混沌）群系時再臨時切</div>
+            </div>
+            <div class="m-cell is-dim is-warn" data-id="d12">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_doryanikeystone12.webp" decoding="async" alt="蛇首"><div class="m-cell-title"><strong>蛇首</strong><code>Head of the Snake</code></div></div>
+              <p class="m-cell-stat">巔峰頭目 25% 額外掉 1 傳奇；強大頭目 5% 揭露周遭城塞；<strong>⚠️ 巔峰頭目戰無法復活！</strong></p>
+              <div class="m-cell-tip">⚠️ 注意禁復活！找城塞或極有把握打巔峰王再切</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MASTER 3: JADO -->
+      <div class="tab-panel" data-group="master" data-panel="m-jado">
+        <div class="master-preset-bar" data-board="jado">
+          <span class="master-preset-label">一鍵高亮推薦點法：</span>
+          <button class="preset-btn active" onclick="applyMasterPreset('jado', ['j1','j4','j9','j10'], '<strong>💰 終局打寶通用（4 點推薦）：</strong>「秘寶探求者（雙倍稀有＋傳奇保險箱）」＋「未知威脅（5% 揭露異常圖）」＋「漫長時日（+20% 隨機內容）」＋「敏銳鑑定（+50% 卓越基底）」。', this)">💰 終局打寶／卓越基底（推薦）</button>
+          <button class="preset-btn" onclick="applyMasterPreset('jado', ['j1','j7','j9','j10'], '<strong>📜 4 同款碑牌極限刷肥（4 點）：</strong>插 3–4 塊同類型高價碑牌（例如全祭祀／全深淵）時，改點 T3「殘缺譯本」（隨機 0–40% 碑牌增幅，平均 +20%！）。', this)">📜 同款碑牌增幅流（4 點）</button>
+          <div class="master-preset-note" id="note-jado"><strong>💰 終局打寶通用（4 點推薦）：</strong>「秘寶探求者（雙倍稀有＋傳奇保險箱）」＋「未知威脅（5% 揭露異常圖）」＋「漫長時日（+20% 隨機內容）」＋「敏銳鑑定（+50% 卓越基底）」。</div>
+        </div>
+
+        <div class="master-board" id="board-jado">
+          <div class="tier-row">
+            <div class="tier-tag">T1<small>封印寶庫解鎖</small></div>
+            <div class="m-cell is-pick" data-id="j1">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone1.webp" decoding="async" alt="秘寶探求者"><div class="m-cell-title"><strong>秘寶探求者</strong><code>Treasure Seeker</code></div></div>
+              <p class="m-cell-stat">增加 100% 稀有寶箱數量；增加 100% 保險箱為傳奇的機率。</p>
+              <div class="m-cell-tip">★ 核心必點：大幅增加傳奇保險箱出貨率！</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j2">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone2.webp" decoding="async" alt="落入敵手"><div class="m-cell-title"><strong>落入敵手</strong><code>In The Wrong Hands</code></div></div>
+              <p class="m-cell-stat">強大地圖頭目會掉落一個額外傳奇物品。</p>
+              <div class="m-cell-tip">刷圖頭目流可選</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j3">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone3.webp" decoding="async" alt="突發任務"><div class="m-cell-title"><strong>突發任務</strong><code>Sudden Assignment</code></div></div>
+              <p class="m-cell-stat">已汙染換界石開圖多 1 條變動詞綴，且會改開隨機地圖區域。</p>
+              <div class="m-cell-tip">會亂跳圖，通常不點</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T2<small>第 2 階段解鎖</small></div>
+            <div class="m-cell is-pick" data-id="j4">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone4.webp" decoding="async" alt="未知威脅"><div class="m-cell-title"><strong>未知威脅</strong><code>Unknown Threats</code></div></div>
+              <p class="m-cell-stat">完成地圖時有 5% 機率揭露周遭的一張異常地圖。</p>
+              <div class="m-cell-tip">★ 推薦：專農高價異常圖＆族裔輔助寶石</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j5">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone5.webp" decoding="async" alt="神秘饋贈"><div class="m-cell-title"><strong>神秘饋贈</strong><code>Mysterious Gift</code></div></div>
+              <p class="m-cell-stat">稀有保險箱 5% 掉晦澀之鑰；傳奇怪物 1% 掉晦澀之鑰。</p>
+              <div class="m-cell-tip">農鑰匙專精可選</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j6">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone6.webp" decoding="async" alt="阿茲莫里的秘密"><div class="m-cell-title"><strong>阿茲莫里的秘密</strong><code>Secrets of the Azmeri</code></div></div>
+              <p class="m-cell-stat">擊殺被附身怪物會由魂靈反附身玩家獲得增益，但減少 50% 魂靈最大強化量。</p>
+              <div class="m-cell-tip">玩具／特定速刷流，平常不點</div>
+            </div>
+          </div>
+
+          <div class="tier-row">
+            <div class="tier-tag">T3<small>第 3 階段解鎖</small></div>
+            <div class="m-cell is-dim" data-id="j7">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone7.webp" decoding="async" alt="殘缺譯本"><div class="m-cell-title"><strong>殘缺譯本</strong><code>Partial Translations</code></div></div>
+              <p class="m-cell-stat">隨機增加 0 至 40% 碑牌的固定詞綴效果（平均 +20%）。</p>
+              <div class="m-cell-tip">★ 同款 3–4 碑牌必點（比希爾妲遠古銘文高！）</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j8">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone8.webp" decoding="async" alt="失竊遺物"><div class="m-cell-title"><strong>失竊遺物</strong><code>Stolen Relics</code></div></div>
+              <p class="m-cell-stat">傳奇保險箱可為教團之遺，會掉落一個黎明寶庫鑰匙。</p>
+              <div class="m-cell-tip">配秘寶探求者賭黎明鑰匙用</div>
+            </div>
+            <div class="m-cell is-pick" data-id="j9">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone9.webp" decoding="async" alt="漫長時日"><div class="m-cell-title"><strong>漫長時日</strong><code>Long Days</code></div></div>
+              <p class="m-cell-stat">20% 更多隨機額外內容機率。</p>
+              <div class="m-cell-tip">★ 刷圖必點：額外聯盟事件多 20%</div>
+            </div>
+          </div>
+
+          <div class="tier-row is-t4">
+            <div class="tier-tag">T4<small>第 4 階段解鎖</small></div>
+            <div class="m-cell is-pick" data-id="j10">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone10.webp" decoding="async" alt="敏銳鑑定"><div class="m-cell-title"><strong>敏銳鑑定</strong><code>Keen Appraisal</code></div></div>
+              <p class="m-cell-stat">增加 50% 找到的卓越物品數量。</p>
+              <div class="m-cell-tip">★ 終局最賺：專門農高價卓越白底／多洞基底！</div>
+            </div>
+            <div class="m-cell is-dim is-warn" data-id="j11">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone11.webp" decoding="async" alt="未述歷史"><div class="m-cell-title"><strong>未述歷史</strong><code>Untold History</code></div></div>
+              <p class="m-cell-stat">+35% 族裔輔助掉落機率；巔峰頭目 +50% 掉族裔輔助，但承受 35% 更少傷害。</p>
+              <div class="m-cell-tip">⚠️ 會讓巔峰王硬 54%，DPS 夠再切來賭高價血脈</div>
+            </div>
+            <div class="m-cell is-dim" data-id="j12">
+              <span class="m-pick-pill">★ 推薦點</span>
+              <div class="m-cell-head"><img src="assets/atlas_1_0/master_jadokeystone12.webp" decoding="async" alt="遠古啟動"><div class="m-cell-title"><strong>遠古啟動</strong><code>Ancient Activation</code></div></div>
+              <p class="m-cell-stat">強大地圖頭目有 5% 機率為周遭一張地圖新增一條遠古詞綴。</p>
+              <div class="m-cell-tip">機率偏低，不如敏銳鑑定</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 04: CLEAN TABBED TOOLBOX (NO MORE LONG SCROLL!)      -->
     <!-- ============================================================ -->
     <section id="toolbox" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num">03</span>進階速查百寶箱（需要時再點分頁看）</h2>
-        <p class="sec-sub">把多選天賦、三大師切換、六大聯盟樹與勾選清單整理成 4 個分頁，畫面乾淨不眼花。</p>
+        <h2 class="sec-title"><span class="sec-num">04</span>進階速查百寶箱（需要時再點分頁看）</h2>
+        <p class="sec-sub">把多選天賦、六大聯盟樹與勾選清單整理成 3 個分頁，畫面乾淨不眼花。</p>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('tool', 't-choices', this)">🎯 核心 30 顆多選全指南</button>
         <button class="tab-btn sky-tab" onclick="switchTab('tool', 't-leagues', this)">💰 1.0 最賺機制排行＆17 顆聯盟多選</button>
-        <button class="tab-btn gold-tab" onclick="switchTab('tool', 't-masters', this)">🧙 三大輿圖大師</button>
         <button class="tab-btn purple-tab" onclick="switchTab('tool', 't-check', this)">✅ 開圖進度清單</button>
       </div>
 
@@ -1301,37 +1766,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: 3 ATLAS MASTERS -->
-      <div class="tab-panel" data-group="tool" data-panel="t-masters">
-        <div class="phase-goal g-gold" style="margin-bottom:14px;"><strong>一句話切換口訣（地圖儀可免費隨時換）：</strong>爬 T1→T15 掛<strong>希爾妲</strong> ｜ 打大廳防死＆照耀 +1 圖等掛<strong>多里亞尼</strong> ｜ 終局打寶開箱掛<strong>賈多</strong>。</div>
-        <div class="grid-3">
-          <div class="master-card" style="border-top:3px solid var(--emerald);">
-            <h3>🏹 希爾妲 <span class="badge badge-emerald">爬階首選</span></h3>
-            <div class="master-row"><img src="assets/atlas_1_0/master_hildakeystone2.webp" decoding="async" alt="強悍獵物"><div><strong>T1 強悍獵物（爬階必開）</strong><span>25% 升級強大頭目 → 必掉高 1 階換界石。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_hildakeystone1.webp" decoding="async" alt="繁殖季節"><div><strong>T1 繁殖季節（滿 T15 改這顆）</strong><span>+15% 稀有怪、+25% 稀有怪詞綴機率。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_hildakeystone8.webp" decoding="async" alt="遠古銘文"><div><strong>T3 遠古銘文</strong><span>每種碑牌 +8% 碑牌固定詞綴效果。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_hildakeystone12.webp" decoding="async" alt="宣示領地"><div><strong>T4 宣示領地</strong><span>領主影響／界域 45% 機率給雙倍保險箱與精髓。</span></div></div>
-          </div>
-
-          <div class="master-card" style="border-top:3px solid var(--sky);">
-            <h3>⚗️ 多里亞尼 <span class="badge badge-sky">防死＆+1等</span></h3>
-            <div class="master-row"><img src="assets/atlas_1_0/master_doryanikeystone1.webp" decoding="async" alt="血肉縫補"><div><strong>T1 血肉縫補（打大廳必開！）</strong><span>地圖額外 +1 次復活，防 1.0 死亡直接失敗。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_doryanikeystone3.webp" decoding="async" alt="演化壓力"><div><strong>T1 演化壓力（刷肥替換）</strong><span>每條固定詞綴 +2% 怪物效用與稀有度。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_doryanikeystone5.webp" decoding="async" alt="解除安全鎖"><div><strong>T2 解除安全鎖 ★神技</strong><span>地圖直接「照耀（+1 區域等）」直刷 80–82 等圖。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_doryanikeystone9.webp" decoding="async" alt="隱藏規律"><div><strong>T3 隱藏規律</strong><span>完圖 10% 額外揭露鄰圖，極速找城塞與大廳。</span></div></div>
-          </div>
-
-          <div class="master-card" style="border-top:3px solid var(--gold);">
-            <h3>🗡️ 賈多 <span class="badge badge-gold">終局打寶</span></h3>
-            <div class="master-row"><img src="assets/atlas_1_0/master_jadokeystone1.webp" decoding="async" alt="秘寶探求者"><div><strong>T1 秘寶探求者</strong><span>+100% 稀有寶箱數量、+100% 傳奇保險箱機率。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_jadokeystone2.webp" decoding="async" alt="落入敵手"><div><strong>T2 未知威脅</strong><span>完圖 5% 揭露異常地圖，專農高價族裔輔助。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_jadokeystone9.webp" decoding="async" alt="漫長時日"><div><strong>T3 漫長時日 / 殘缺譯本</strong><span>+20% 更多隨機內容；4 碑牌流可切 0–40% 碑牌增幅。</span></div></div>
-            <div class="master-row"><img src="assets/atlas_1_0/master_jadokeystone10.webp" decoding="async" alt="敏銳鑑定"><div><strong>T4 敏銳鑑定</strong><span>+50% 卓越物品掉落數量，農高價終局基底。</span></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: 1.0 PROFITABILITY RANKING + ALL 17 SUBTREE CHOICE NODES -->
+      <!-- TAB 2: 1.0 PROFITABILITY RANKING + ALL 17 SUBTREE CHOICE NODES -->
       <div class="tab-panel" data-group="tool" data-panel="t-leagues">
         <div class="phase-goal g-gold" style="margin-bottom:14px;"><strong>💰 1.0 瓦爾克拉斯征服者「現在哪個機制最賺？」（依 <code>poe.ninja</code> 國際服即時行情）：</strong><br>
           <strong>🥇 T0 雙冠王：深淵 ＋ 祭祀</strong>（最推植物先知直接農 <strong>祭祀＋譫妄</strong>，或機體硬了改 <strong>深淵＋譫妄</strong>）！六條聯盟樹各自獨立點數，前期專精 1～2 條就好。
@@ -1466,6 +1901,20 @@
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(p => {
         p.classList.toggle('active', p.getAttribute('data-panel') === panelId);
+      });
+    }
+
+    function applyMasterPreset(boardKey, picks, noteHtml, btn) {
+      const bar = btn.closest('.master-preset-bar');
+      bar.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const noteEl = document.getElementById('note-' + boardKey);
+      if (noteEl) noteEl.innerHTML = noteHtml;
+      const pickSet = new Set(picks);
+      document.querySelectorAll('#board-' + boardKey + ' .m-cell').forEach(cell => {
+        const hit = pickSet.has(cell.getAttribute('data-id'));
+        cell.classList.toggle('is-pick', hit);
+        cell.classList.toggle('is-dim', !hit);
       });
     }
 
